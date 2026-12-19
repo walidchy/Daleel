@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#074c45">
+  <title>Daleel · Guide pratique du Maroc</title>
+  <meta name="description" content="Huit guides en français et darija pour les démarches, le travail, les études et les déplacements au Maroc.">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+<svg width="0" height="0" class="symbols" aria-hidden="true">
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+  <symbol id="pages" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></symbol>
+  <symbol id="printer" viewBox="0 0 24 24"><path d="M7 8V3h10v5M6 17H3V8h18v9h-3M7 14h10v7H7zM17 11h1"/></symbol>
+  <symbol id="undo" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8 8 0 1 1 1 7"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 4 5v7q0 6 8 10 8-4 8-10V5ZM8.5 12l2.4 2.4 5-5"/></symbol>
+  <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+</svg>
+<a class="skip-link" href="#main-content" data-key="skip">Aller au contenu</a>
+<header>
+  <div class="brand" dir="ltr"><img src="mark.svg" width="38" height="38" alt=""> Daleel <span lang="ary">دليل</span></div>
+  <button id="language" type="button"><svg aria-hidden="true"><use href="#globe"/></svg><span></span></button>
+</header>
+<noscript>Activez JavaScript pour personnaliser votre liste. <a href="https://www.passeport.ma/Home/PiecesAuMaroc">Pièces à fournir</a></noscript>
+<main id="main-content">
+  <a id="back" href="#" hidden><span aria-hidden="true">←</span> <span data-key="back"></span></a>
+  <div class="intro">
+    <div class="titles">
+      <small data-key="scope"></small>
+      <h1 tabindex="-1" data-key="title">Quelle démarche ?</h1>
+      <p data-key="subtitle"></p>
+    </div>
+  </div>
+  <p id="offline" data-key="offline" role="status" hidden></p>
+  <div id="directory">
+    <input id="query" type="search" autocomplete="off" dir="auto">
+    <template id="tile">
+      <a class="tile">
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg><small></small></div>
+        <strong></strong><p></p>
+      </a>
+    </template>
+    <div id="cards"></div>
+    <p id="empty" role="status" data-key="empty" hidden></p>
+  </div>
+  <div class="layout" hidden>
+    <aside aria-labelledby="profile-title">
+      <h2 id="profile-title"><b aria-hidden="true">01</b><span data-key="profile"></span></h2>
+      <p id="caution" data-key="caution"></p>
+      <div id="options">
+      <label for="kind" data-key="type"></label>
+      <div class="select"><select id="kind"></select><svg aria-hidden="true"><use href="#chevron"/></svg></div>
+      <label for="guardian" data-key="person"></label>
+      <div class="select"><select id="guardian"></select><svg aria-hidden="true"><use href="#chevron"/></svg></div>
+      </div>
+      <p id="profile-print"></p>
+      <a class="primary" href="https://www.passeport.ma/FormDemande/FormDemande" target="_blank" rel="noopener noreferrer">
+        <span data-key="formLink"></span><svg aria-hidden="true"><use href="#external"/></svg>
+      </a>
+      <details>
+        <summary data-key="help"></summary>
+        <p id="recovery" data-key="recovery"></p>
+        <a data-key="home" href="https://www.passeport.ma/" target="_blank" rel="noopener noreferrer"></a>
+      </details>
+    </aside>
+    <section aria-labelledby="list-title">
+      <div class="heading">
+        <h2 id="list-title"><b aria-hidden="true">02</b><span data-key="list"></span></h2>
+        <output id="count" aria-live="polite" dir="auto"></output>
+      </div>
+      <progress id="bar" aria-labelledby="list-title"></progress>
+      <div class="tools">
+        <div class="filter">
+          <button type="button" id="all" data-key="all" aria-pressed="true"></button>
+          <button type="button" id="remaining" aria-pressed="false"><span data-key="remaining"></span> <span id="left"></span></button>
+        </div>
+        <button id="reset" type="button"><svg aria-hidden="true"><use href="#undo"/></svg><span data-key="resetLabel"></span></button>
+      </div>
+      <div id="items"></div>
+      <div id="done" hidden>
+        <svg aria-hidden="true"><use href="#shield"/></svg>
+        <div><strong data-key="complete"></strong><p data-key="notice"></p></div>
+      </div>
+      <div class="actions">
+        <button id="print" type="button"><svg aria-hidden="true"><use href="#printer"/></svg><span data-key="printLabel"></span></button>
+        <button id="download" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span data-key="download"></span></button>
+        <button id="copy" type="button"><svg aria-hidden="true"><use href="#pages"/></svg><span data-key="copyLabel" role="status"></span></button>
+      </div>
+    </section>
+    <div class="source">
+      <svg aria-hidden="true"><use href="#shield"/></svg>
+      <div>
+        <small data-key="source"></small>
+        <a href="https://www.passeport.ma/Home/PiecesAuMaroc" target="_blank" rel="noopener noreferrer" dir="ltr">passeport.ma <svg aria-hidden="true"><use href="#external"/></svg></a>
+        <p data-key="review"></p>
+      </div>
+    </div>
+  </div>
+  <footer><span data-key="notice"></span><span id="storage"></span></footer>
+</main>
+</body>
+</html>
