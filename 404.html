@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Page introuvable · Daleel</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script>
+    try { document.documentElement.dataset.light = localStorage.getItem('daleel.light') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day'); } catch (error) { /* Storage is blocked. */ }
+  </script>
+  <script defer src="/doors.js"></script>
+  <script defer src="/missing.js"></script>
+</head>
+<body data-guide="missing">
+<header>
+  <a class="brand" href="/" dir="ltr"><img src="/mark.svg" width="40" height="40" alt=""><span>Daleel</span><span lang="ary">دليل</span></a>
+</header>
+<main>
+  <div id="doorway"></div>
+  <div id="content">
+    <div class="titles">
+      <h1>Cette porte reste fermée.</h1>
+      <p id="other-title" lang="ary" dir="rtl">هاد الباب مسدود.</p>
+      <p id="subtitle">L’adresse est incorrecte ou la page n’existe plus.</p>
+      <p class="second" lang="ary" dir="rtl">العنوان غالط ولا الصفحة ما بقاتش.</p>
+    </div>
+    <div class="actions"><a class="primary" href="/">Voir les huit guides</a></div>
+  </div>
+</main>
+</body>
+</html>
