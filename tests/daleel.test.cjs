@@ -2,12 +2,32 @@ const { test, before, after } = require('node:test');
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright-core');
 const { pathToFileURL } = require('node:url');
+const fs = require('node:fs');
+const http = require('node:http');
 const path = require('node:path');
 
-const app = pathToFileURL(path.resolve(__dirname, '../index.html')).href;
+const root = path.resolve(__dirname, '..');
+const types = { html:'text/html', css:'text/css', js:'text/javascript', svg:'image/svg+xml', png:'image/png', ico:'image/x-icon', woff2:'font/woff2', webmanifest:'application/manifest+json' };
+let app;
 let browser;
-before(async () => { browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH }); });
-after(async () => browser?.close());
+
+// A static host that answers unknown addresses with 404.html, as the public one does.
+const server = http.createServer((req, res) => {
+  const name = req.url === '/' ? 'index.html' : req.url.split('?')[0].slice(1);
+  const type = types[/^(?:fonts\/)?[a-z0-9-]+\.([a-z0-9]+)$/.exec(name)?.[1]];
+  const known = type && fs.existsSync(path.join(root, name));
+  res.writeHead(known ? 200 : 404, {'Content-Type': known ? type : 'text/html'});
+  res.end(fs.readFileSync(path.join(root, known ? name : '404.html')));
+});
+before(async () => {
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  app = `http://127.0.0.1:${server.address().port}/`;
+  browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
+});
+after(async () => {
+  await browser?.close();
+  server.close();
+});
 
 async function open(t, setup) {
   const context = await browser.newContext({ reducedMotion: 'reduce' });
@@ -147,18 +167,7 @@ test('two tabs share changes and keep different situations separate', async t =>
 });
 
 test('reload offline and export the complete Darija list without a connection', {timeout:15000}, async t => {
-  const fs = require('node:fs');
-  const server = require('node:http').createServer((req,res) => {
-    const file = req.url === '/' ? 'index.html' : req.url.slice(1);
-    const types = { html:'text/html', css:'text/css', js:'text/javascript', svg:'image/svg+xml' };
-    if (!/^[a-z]+\.(html|css|js|svg)$/.test(file) || !fs.existsSync(file)) return res.writeHead(404).end();
-    res.writeHead(200, {'Content-Type':types[file.split('.')[1]]+'; charset=utf-8'});
-    res.end(fs.readFileSync(file));
-  });
-  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
-  t.after(() => server.close());
   const p = await open(t);
-  await p.goto('http://127.0.0.1:'+server.address().port+'/#passport');
   await p.waitForFunction(() => navigator.serviceWorker.controller);
   await p.click('#language');
   await p.check('input[value=photo]');
@@ -210,4 +219,73 @@ test('directory search in both languages and independent progress across all gui
   await p.reload();
   assert.equal(await p.textContent('#count'),'1 / 3');
   assert.equal(await p.getAttribute('.primary','href'),'https://www.oncf-voyages.ma/');
+});
+
+test('a door opens with each finished step and shows it in the directory', async t => {
+  const p = await open(t);
+  const share = selector => p.locator(selector).evaluate(door => Number(door.style.getPropertyValue('--open')));
+  assert.equal(await share('#doorway .door'),0);
+  await p.check('input[value=form]');
+  assert.equal((await share('#doorway .door')).toFixed(2),'0.33');
+  await p.check('input[value=identity]');
+  await p.check('input[value=photo]');
+  assert.equal(await share('#doorway .door'),1);
+  assert.match(await p.textContent('#done'),/La porte est ouverte/);
+  await p.click('#back');
+  assert.equal(await share('.tile[href="#passport"] .door'),1);
+  assert.equal(await p.textContent('.tile[href="#passport"] b'),'Liste complétée');
+  assert.equal(await share('.tile[href="#train"] .door'),0);
+});
+
+test('every step has a picture, both titles and a way back from a wrong address', async t => {
+  const p = await open(t);
+  for (const slug of await p.evaluate(() => Object.keys(guides))) {
+    await p.goto(app+'#'+slug);
+    await p.waitForFunction(slug => document.body.dataset.guide === slug,slug);
+    assert.ok(await p.locator('#items use').evaluateAll(uses => uses.length && uses.every(use => document.querySelector(use.getAttribute('href')))),slug);
+    assert.equal(await p.getAttribute('#other-title','lang'),'ary');
+    assert.ok((await p.textContent('#other-title')).trim());
+  }
+  await p.goto(app+'#unknown');
+  await p.waitForFunction(() => !document.body.dataset.guide);
+  assert.match(await p.textContent('#lost'),/n’existe pas/);
+  assert.equal(await p.locator('.tile:visible').count(),8);
+  await p.fill('#query','boraq');
+  await p.press('#query','Enter');
+  await p.waitForFunction(() => document.body.dataset.guide === 'train');
+});
+
+test('day and night are remembered and leave no sideways scroll', async t => {
+  const p = await open(t);
+  await p.click('#light');
+  await p.reload();
+  assert.equal(await p.getAttribute('html','data-light'),'night');
+  assert.equal(await p.getAttribute('#light','aria-label'),'Mode jour');
+  assert.equal(await p.getAttribute('meta[name=theme-color]','content'),'#0d162c');
+  for (const hash of ['#passport','#']) for (const width of [320,390,700,820,1024,1440]) {
+    await p.goto(app+hash);
+    await p.setViewportSize({width,height:800});
+    assert.equal(await p.evaluate(() => document.documentElement.scrollWidth),width,hash+' '+width);
+  }
+});
+
+test('an unknown address shows a closed door and the way back', async t => {
+  const p = await open(t);
+  const answer = await p.goto(app+'guides/passport');
+  assert.equal(answer.status(),404);
+  assert.match(await p.textContent('h1'),/reste fermée/);
+  assert.ok(await p.isVisible('#doorway [data-door=casier]'));
+  await p.click('main a');
+  await p.waitForSelector('.tile');
+  assert.equal(p.url(),app);
+});
+
+test('index.html opens from its folder without a server', async t => {
+  const p = await open(t);
+  await p.goto(pathToFileURL(path.join(root,'index.html')).href+'#train');
+  await p.check('input[value=route]');
+  assert.equal(await p.textContent('#count'),'1 / 3');
+  assert.ok(await p.isVisible('#doorway [data-door=train]'));
+  await p.evaluate(() => document.fonts.ready);
+  assert.ok(await p.evaluate(() => document.fonts.check('700 20px Alexandria') && [...document.fonts].some(font => font.status === 'loaded')));
 });
