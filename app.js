@@ -6,7 +6,7 @@ const copy = {
   skip: ['Aller au contenu', 'دوز للمحتوى'],
   all: ['Tout', 'الكل'],
   remaining: ['À préparer', 'اللي باقي'],
-  scope: ['Maroc  /  Documents de voyage', 'المغرب  /  وثائق السفر'],
+  scope: ['Documents de voyage', 'وثائق السفر'],
   title: ['Passeport marocain', 'الباسبور المغربي'],
   subtitle: ['Préparez les pièces pour une demande au Maroc, pour une personne majeure.', 'وجد الوثائق باش تدفع طلب الباسبور فالمغرب لشخص بالغ.'],
   profile: ['Votre situation', 'الحالة ديالك'],
@@ -32,6 +32,10 @@ const copy = {
   saved: ['Progression enregistrée sur cet appareil.', 'التقدم ديالك محفوظ فهاد الجهاز.'],
   temporary: ['Sauvegarde indisponible sur cet appareil.', 'ما قدرناش نحفظو التقدم فهاد الجهاز.'],
   complete: ['Liste complétée', 'كملتي اللائحة'],
+  ready: ['La porte est ouverte. Vérifiez une dernière fois les exigences sur le portail officiel.', 'الباب محلول. شوف الشروط مرة أخيرة فالموقع الرسمي.'],
+  lost: ['Ce guide n’existe pas. Choisissez une porte ci-dessous.', 'هاد الدليل ما كاينش. اختار شي باب من هاد الأبواب.'],
+  night: ['Mode nuit', 'الوضع الليلي'],
+  day: ['Mode jour', 'الوضع النهاري'],
   form: ['Formulaire de demande', 'استمارة الطلب'],
   self: ['Remplissez, datez et signez la demande. Utilisez le code e-timbre à 16 chiffres pour les droits de timbre.', 'عمر الاستمارة ودير التاريخ ووقّعها. استعمل كود التمبر الإلكتروني ديال 16 رقم باش تخلص الرسوم.'],
   proxy: ['Un parent ou, à défaut, le représentant légal remplit, date et signe la demande. Le paiement utilise un e-timbre à 16 chiffres.', 'الأب ولا الأم، وإلا الممثل القانوني، كيعمر الاستمارة وكيدير التاريخ وكيوقّع. الأداء بتمبر إلكتروني ديال 16 رقم.'],
@@ -52,11 +56,11 @@ const copy = {
 // Each guide has a stable URL and its own local checklist. Keep step IDs stable.
 const guides = {
   passport: { title: copy.title, subtitle: copy.subtitle, scope: copy.scope,
-    url: 'https://www.passeport.ma/Home/PiecesAuMaroc', tags: 'passeport passport baspor باسبور جواز السفر', icon: 'M5 3h14v18H5z M8 17h8 M16 10a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M8 10h8' },
+    url: 'https://www.passeport.ma/Home/PiecesAuMaroc', tags: 'passeport passport baspor باسبور جواز السفر' },
   naissance: {
     title: ['Acte de naissance', 'عقد الازدياد'], scope: ['État civil', 'الحالة المدنية'],
     subtitle: ['Commander un extrait ou une copie intégrale sur Watiqa.', 'طلب نسخة موجزة ولا كاملة من رسم الولادة فوثيقة.'],
-    url: 'https://www.watiqa.ma/index.php?page=citoyen.GuichetActe', tags: 'watiqa extrait وثيقة ازدياد', icon: 'M5 3h10l4 4v14H5z M14 3v6h5 M9 13h6 M9 17h4',
+    url: 'https://www.watiqa.ma/index.php?page=citoyen.GuichetActe', tags: 'watiqa extrait وثيقة ازدياد',
     steps: [
       ['format','Choisir la bonne version','اختار النسخة','Demandez au destinataire s’il attend un extrait ou une copie intégrale.','سول الجهة اللي طلبات منك الوثيقة واش خاصها نسخة موجزة ولا كاملة.'],
       ['office','Identifier le bureau','قلب على المكتب','Repérez le bureau où la naissance a été enregistrée. Vérifiez sa disponibilité dans Watiqa avant de continuer.','قلب على مكتب الحالة المدنية اللي تسجلت فيه الولادة وشوف واش كاين فوثيقة.'],
@@ -67,7 +71,7 @@ const guides = {
   casier: {
     title: ['Casier judiciaire', 'السجل العدلي'], scope: ['Justice', 'العدل'],
     subtitle: ['Demander et suivre un extrait auprès du ministère de la Justice.', 'طلب نسخة من السجل العدلي وتبعها فبوابة وزارة العدل.'],
-    url: 'https://casierjudiciaire.justice.gov.ma/', tags: 'tribunal sijil المحكمة', icon: 'M12 3v18 M6 21h12 M3 6h18 M6 6l-4 9h8z M18 6l-4 9h8z',
+    url: 'https://casierjudiciaire.justice.gov.ma/', tags: 'tribunal sijil المحكمة',
     steps: [
       ['place','Indiquer le lieu de naissance','حدد فين تزاديتي','Lancez une nouvelle demande et sélectionnez votre lieu de naissance.','بدا طلب جديد واختار مكان الازدياد ديالك.'],
       ['method','Choisir le mode de réception','اختار كيفاش توصل بالوثيقة','Comparez retrait au tribunal, courrier recommandé et e-mail. Pour l’e-mail, vérifiez la compatibilité NFC du téléphone et préparez votre carte nationale.','قارن بين المحكمة والبريد المضمون والإيميل. للإيميل وجد البطاقة الوطنية وتأكد باللي التيليفون فيه NFC.'],
@@ -77,7 +81,7 @@ const guides = {
   concours: {
     title: ['Concours publics', 'مباريات التوظيف'], scope: ['Emploi', 'الخدمة'],
     subtitle: ['Repérer une offre et préparer sa candidature dans le secteur public.', 'قلب على مباراة فالقطاع العام ووجد الترشيح ديالك.'],
-    url: 'https://www.emploi-public.ma/fr/concours-liste', tags: 'emploi travail job fonction publique خدمة وضيفة وظيفة', icon: 'M3 7h18v13H3z M8 7V4h8v3 M3 12h18 M12 11v3',
+    url: 'https://www.emploi-public.ma/fr/concours-liste', tags: 'emploi travail job fonction publique خدمة وضيفة وظيفة',
     steps: [
       ['posting','Lire l’avis complet','قرا الإعلان كامل','Ouvrez l’avis du recruteur. Comparez le grade, le diplôme et la spécialité demandés avec votre profil.','حل الإعلان وشوف الدرجة والدبلوم والتخصص واش مناسبين ليك.'],
       ['date','Noter les deux dates','قيد التاريخين','Notez l’heure limite de dépôt séparément du jour du concours. Prévoyez une marge pour l’envoi.','قيد آخر نهار وساعة لدفع الملف ونهار المباراة بوحدو. ما تخليش الدفع لآخر لحظة.'],
@@ -87,7 +91,7 @@ const guides = {
   formation: {
     title: ['Formation OFPPT', 'التكوين المهني'], scope: ['Études', 'القراية'],
     subtitle: ['Comparer les filières et préparer une inscription.', 'قارن بين الشعب ووجد التسجيل ديالك.'],
-    url: 'https://www.ofppt.ma/', tags: 'myway etudes inscription école takwin تكوين', icon: 'M2 9l10-5 10 5-10 5z M6 11v6q6 5 12 0v-6 M22 9v8',
+    url: 'https://www.ofppt.ma/', tags: 'myway etudes inscription école takwin تكوين',
     steps: [
       ['course','Comparer deux filières','قارن بين جوج شعب','Dans le catalogue OFPPT, comparez le programme, la ville et le type de formation.','شوف فدليل التكوين البرنامج والمدينة ونوع التكوين لكل شعبة.'],
       ['entry','Vérifier les conditions d’accès','شوف شروط الولوج','Consultez les conditions du niveau choisi et confirmez les dates auprès de l’établissement.','راجع الشروط ديال المستوى اللي ختاريتي وتأكد من التواريخ مع المؤسسة.'],
@@ -97,7 +101,7 @@ const guides = {
   train: {
     title: ['Voyage en train', 'السفر بالتران'], scope: ['Transport', 'النقل'],
     subtitle: ['Préparer un trajet et retrouver son billet ONCF.', 'وجد الرحلة ديالك وخلي التذكرة قريبة ليك.'],
-    url: 'https://www.oncf-voyages.ma/', tags: 'oncf tgv boraq horaires قطار البراق', icon: 'M5 5q0-3 7-3t7 3v12H5z M5 11h14 M12 3v8 M8 14h1 M15 14h1 M8 17l-3 5 M16 17l3 5',
+    url: 'https://www.oncf-voyages.ma/', tags: 'oncf tgv boraq horaires قطار البراق',
     steps: [
       ['route','Vérifier les gares','تأكد من المحطات','Sélectionnez la date et les gares exactes. À Casablanca, distinguez Casa Port et Casa Voyageurs.','اختار التاريخ والمحطات بالضبط. فكازا رد البال للفرق بين كازا پور وكازا ڤواياجور.'],
       ['time','Comparer les trajets','قارن بين الرحلات','Regardez les correspondances, l’heure d’arrivée et les conditions du tarif avant l’achat.','شوف فين غتبدل التران ووقت الوصول وشروط الثمن قبل ما تشري.'],
@@ -107,7 +111,7 @@ const guides = {
   chikaya: {
     title: ['Réclamation', 'تقديم شكاية'], scope: ['Administration', 'الإدارة'],
     subtitle: ['Signaler un problème avec un service public et suivre la réponse.', 'بلغ على مشكل مع إدارة عمومية وتبع الجواب.'],
-    url: 'https://chikaya.ma/', tags: 'chikaya plainte شكاية', icon: 'M3 4h18v13H9l-6 4z M7 9h10 M7 13h6',
+    url: 'https://chikaya.ma/', tags: 'chikaya plainte شكاية',
     steps: [
       ['facts','Résumer les faits','لخص الوقائع','Notez le service concerné, le lieu, la date et la réponse attendue.','كتب الإدارة المعنية والمكان والتاريخ وشنو كتسنى منهم.'],
       ['send','Envoyer sur Chikaya','صيفط الشكاية','Choisissez l’administration concernée. Joignez uniquement les justificatifs utiles et vérifiez vos coordonnées.','اختار الإدارة وزيد غير المرفقات الضرورية وراجع معلومات التواصل ديالك.'],
@@ -117,7 +121,7 @@ const guides = {
   consulat: {
     title: ['Rendez-vous consulaire', 'موعد فالقنصلية'], scope: ['Marocains du monde', 'مغاربة العالم'],
     subtitle: ['Préparer une visite au consulat marocain à l’étranger.', 'وجد الزيارة ديالك للقنصلية المغربية فالخارج.'],
-    url: 'https://www.consulat.ma/', tags: 'mre rdv étranger جالية الخارج', icon: 'M4 5h16v16H4z M8 3v4 M16 3v4 M4 10h16 M8 15l3 3 5-5',
+    url: 'https://www.consulat.ma/', tags: 'mre rdv étranger جالية الخارج',
     steps: [
       ['locate','Identifier le consulat','حدد القنصلية','Vérifiez quel consulat couvre votre lieu de résidence et consultez la fiche de la prestation souhaitée.','شوف القنصلية اللي تابعة لمكان السكن ديالك وقرا المعلومات ديال الخدمة اللي بغيتي.'],
       ['request','Créer la demande','دير الطلب','Depuis le portail consulaire, ouvrez le service de rendez-vous et connectez-vous. Indiquez les bénéficiaires et les prestations.','دخل لخدمة المواعيد من البوابة القنصلية ودخل لحسابك. حدد المستافدين والخدمات.'],
@@ -126,11 +130,24 @@ const guides = {
   }
 };
 
+// The picture beside each paper or step. The keys are the step IDs.
+const icons = {
+  form: 'file-pen-line', identity: 'id-card', photo: 'portrait', authority: 'users-round', previous: 'book-x', loss: 'shield-alert',
+  format: 'files', office: 'building-2', delivery: 'package-check', track: 'route',
+  place: 'map-pin', method: 'mail', receipt: 'list-checks',
+  posting: 'file-search', date: 'calendar-clock', submit: 'send',
+  course: 'arrow-left-right', entry: 'badge-check', apply: 'pen-line',
+  route: 'map-pinned', time: 'clock-3', ticket: 'ticket',
+  facts: 'pen-line', send: 'send', follow: 'messages-square',
+  locate: 'landmark', request: 'file-plus', visit: 'calendar-check'
+};
+
 const byId = id => document.getElementById(id);
+const still = matchMedia('(prefers-reduced-motion: reduce)');
 const kinds = ['first', 'renew', 'local', 'abroad'];
 const people = ['adult', 'protected'];
 const storageKey = 'daleel.passport.v1';
-const listKey = () => isPassport() ? state.kind + '-' + state.guardian : current;
+const listKey = (id = current) => id === 'passport' ? state.kind + '-' + state.guardian : id;
 let state = { kind: 'first', guardian: 'adult', lang: 'fr', checked: [], lists: {} };
 let pendingOnly = false;
 let copyTimer;
@@ -157,7 +174,6 @@ try {
 }
 
 const general = {
-  scope: ['Maroc  /  Guide pratique', 'المغرب  /  دليل عملي'],
   title: ['Quelle démarche ?', 'شنو بغيتي تدير؟'],
   subtitle: ['Trouvez votre démarche, préparez chaque étape et accédez au service officiel.', 'قلب على الخدمة، وجد كل مرحلة ودخل للموقع الرسمي.'],
   search: ['Rechercher un service…', 'قلب على شي خدمة…'],
@@ -175,18 +191,36 @@ const general = {
 };
 let current;
 const isPassport = () => current === 'passport';
-function route() {
-  document.querySelector('aside details').open = false;
-  const slug = location.hash.slice(1);
+
+function enter(slug) {
   try { if (persistent) state.lists = {...state.lists, ...readLists()}; } catch { persistent = false; }
   current = Object.hasOwn(guides, slug) ? slug : null;
   pendingOnly = false;
   state.checked = state.lists[listKey()] || [];
+  document.querySelector('.guide details').open = false;
   render();
+  byId('lost').hidden = !slug || !!current || slug === 'main-content';
   if (slug !== 'main-content') {
     window.scrollTo(0, 0);
     document.querySelector('h1').focus({ preventScroll: true });
   }
+}
+
+// The door that a visitor picks grows into the large one, and shrinks back on the way out.
+function route() {
+  const slug = location.hash.slice(1);
+  const left = current;
+  if (left === undefined || !document.startViewTransition || still.matches) return enter(slug);
+  const small = id => byId('cards').querySelector(`[data-door="${CSS.escape(id || '-')}"]`);
+  const from = left ? null : small(slug);
+  if (from) from.style.viewTransitionName = 'door';
+  document.startViewTransition(() => {
+    enter(slug);
+    const to = current ? null : small(left);
+    if (to) to.style.viewTransitionName = 'door';
+  }).finished.then(() => {
+    for (const door of byId('cards').querySelectorAll('.door')) door.style.viewTransitionName = '';
+  });
 }
 
 function normalize(value) {
@@ -194,35 +228,58 @@ function normalize(value) {
 }
 
 function filterCards() {
-  const terms = normalize(byId('query').value).split(/\s+/);
+  const query = byId('query');
+  query.dir = query.value ? 'auto' : document.documentElement.dir;
+  const terms = normalize(query.value).split(/\s+/);
   for (const card of byId('cards').children) {
     card.hidden = !terms.every(term => card.dataset.search.includes(term));
   }
   byId('empty').hidden = !!byId('cards').querySelector('a:not([hidden])');
 }
 
+// How far a guide has come, from 0 to 1. Its door stands open by the same share.
+function progressOf(id) {
+  const keys = requirements(id).map(([key]) => key);
+  const checked = state.lists[listKey(id)] || [];
+  return { count: keys.filter(key => checked.includes(key)).length, total: keys.length };
+}
+
 function renderDirectory() {
   byId('query').placeholder = t('search');
   byId('query').setAttribute('aria-label', t('search'));
   byId('cards').replaceChildren(...Object.entries(guides).map(([id, guide]) => {
-    const card = byId('tile').content.firstElementChild.cloneNode(true);
+    const card = document.createElement('a');
+    const { count, total } = progressOf(id);
+    card.className = 'tile';
     card.href = '#' + id;
     card.dataset.search = normalize([guide.tags, ...guide.title, ...guide.scope, ...guide.subtitle].join(' '));
-    card.querySelector('path').setAttribute('d', guide.icon);
-    card.querySelector('small').textContent = local(id === 'passport' ? ['Voyage','السفر'] : guide.scope);
-    const key = id === 'passport' ? state.kind + '-' + state.guardian : id;
-    if (state.lists[key]?.length) {
-      const badge = document.createElement('b');
-      badge.textContent = local(['Reprendre', 'كمل منين وقفتي']);
-      card.append(badge);
-    }
+    card.innerHTML = Doors.door(id, count / total) + '<span class="caption"><strong></strong><span class="other"></span><span class="about"></span></span>';
     card.querySelector('strong').textContent = local(guide.title);
-    card.querySelector('p').textContent = local(guide.subtitle);
+    showOther(card.querySelector('.other'), guide.title);
+    card.querySelector('.about').textContent = local(guide.subtitle);
+    if (count) {
+      const badge = document.createElement('b');
+      badge.textContent = count === total ? t('complete') : `${count} / ${total} · ${local(['Reprendre', 'كمل'])}`;
+      card.querySelector('.caption').append(badge);
+    }
     return card;
   }));
   filterCards();
 }
+
+// The same title in the second language, because papers and offices use both.
+function showOther(element, pair) {
+  const french = state.lang === 'fr';
+  element.lang = french ? 'ary' : 'fr';
+  element.dir = french ? 'rtl' : 'ltr';
+  element.textContent = pair[french ? 1 : 0];
+}
+
 byId('query').oninput = filterCards;
+byId('query').onkeydown = event => {
+  const found = byId('cards').querySelectorAll('a:not([hidden])');
+  if (event.key === 'Enter' && event.target.value.trim() && found.length === 1) found[0].click();
+};
 window.addEventListener('hashchange', route);
 document.querySelector('.skip-link').onclick = event => {
   event.preventDefault();
@@ -237,19 +294,19 @@ function t(key) {
   return local(guide?.[key] || (!isPassport() && general[key]) || copy[key] || general[key]);
 }
 
-function requirements() {
-  if (!current) return [];
-  if (!isPassport()) return guides[current].steps.map(([key,,,fr,ary]) => [key, local([fr,ary])]);
+function requirements(id = current) {
+  if (!id) return [];
+  if (id !== 'passport') return guides[id].steps.map(([key,,,fr,ary]) => [key, local([fr,ary])]);
   const represented = state.guardian === 'protected';
   const rows = [
-    ['form', t(represented ? 'proxy' : 'self')],
-    ['identity', t('identityText')],
-    ['photo', t('photoText')]
+    ['form', local(copy[represented ? 'proxy' : 'self'])],
+    ['identity', local(copy.identityText)],
+    ['photo', local(copy.photoText)]
   ];
-  if (represented) rows.push(['authority', t('authorityText')]);
-  if (state.kind === 'renew') rows.push(['previous', t('previousText')]);
+  if (represented) rows.push(['authority', local(copy.authorityText)]);
+  if (state.kind === 'renew') rows.push(['previous', local(copy.previousText)]);
   if (['local', 'abroad'].includes(state.kind)) {
-    rows.push(['loss', t(state.kind + 'Text') + (represented ? ' ' + t('representative') : '')]);
+    rows.push(['loss', local(copy[state.kind + 'Text']) + (represented ? ' ' + local(copy.representative) : '')]);
   }
   return rows;
 }
@@ -286,7 +343,9 @@ function updateProgress(save = true) {
   byId('bar').setAttribute('aria-valuetext', progressText);
   byId('count').textContent = progressText;
   byId('left').textContent = total - count;
+  byId('bar').style.setProperty('--steps', total);
   byId('done').hidden = count !== total;
+  openDoor(count / total, save);
   byId('profile-print').textContent = profileText();
   byId('reset').disabled = !count;
   updateFilter();
@@ -304,6 +363,24 @@ function updateProgress(save = true) {
   byId('storage').textContent = t(persistent ? 'saved' : 'temporary');
 }
 
+function openDoor(share, celebrate) {
+  const doorway = byId('doorway');
+  const door = doorway.firstElementChild;
+  if (!door) return;
+  const before = Number(door.style.getPropertyValue('--open'));
+  door.style.setProperty('--open', share);
+  if (!celebrate || share < 1 || before === 1 || still.matches) return;
+  const stars = document.createElement('span');
+  stars.className = 'stars';
+  for (let i = 0; i < 14; i++) {
+    const star = document.createElement('i');
+    star.style.cssText = `--turn:${i * 360 / 14}deg;--far:${i % 2 ? 1 : .7};--late:${i % 3 * 60}ms`;
+    stars.append(star);
+  }
+  doorway.append(stars);
+  setTimeout(() => stars.remove(), 1800);
+}
+
 function render() {
   const french = state.lang === 'fr';
   document.documentElement.lang = state.lang;
@@ -315,9 +392,13 @@ function render() {
   document.querySelectorAll('[data-key]').forEach(node => {
     node.textContent = t(node.dataset.key);
   });
+  document.body.dataset.guide = current || '';
   byId('directory').hidden = !!current;
   byId('back').hidden = !current;
-  document.querySelector('.layout').hidden = !current;
+  byId('doorway').hidden = !current;
+  document.querySelector('.guide').hidden = !current;
+  byId('other-title').hidden = !current;
+  showLight();
   refreshConnection();
   if (!current) {
     renderDirectory();
@@ -326,13 +407,19 @@ function render() {
     catch { persistent = false; }
     return;
   }
+  if (byId('doorway').firstElementChild?.dataset.door !== current) {
+    const { count, total } = progressOf(current);
+    byId('doorway').innerHTML = Doors.door(current, count / total);
+    ['', '-dark', '-light'].forEach((name, i) => document.body.style.setProperty('--tone' + name, Doors.tone(current)[i]));
+  }
+  showOther(byId('other-title'), guides[current].title);
   const source = document.querySelector('.source a');
   source.href = guides[current].url;
-  source.firstChild.nodeValue = source.hostname.replace(/^www[.]/, '') + ' ';
+  source.textContent = source.hostname.replace(/^www[.]/, '');
   document.querySelector('.primary').href = isPassport()
     ? 'https://www.passeport.ma/FormDemande/FormDemande' : source.href;
   byId('options').hidden = !isPassport();
-  document.querySelector('aside details a').hidden = !isPassport();
+  document.querySelector('.guide details a').hidden = !isPassport();
   byId('recovery').hidden = isPassport();
   byId('caution').hidden = isPassport();
   for (const [id, options] of [['kind', kinds], ['guardian', people]]) {
@@ -363,6 +450,7 @@ function render() {
     title.textContent = t(key);
     text.append(title, detail);
     label.append(input, text);
+    label.insertAdjacentHTML('beforeend', `<svg aria-hidden="true"><use href="#i-${icons[key]}"/></svg>`);
     return label;
   }));
   refreshConnection();
@@ -405,6 +493,20 @@ for (const id of ['kind', 'guardian']) {
 byId('language').onclick = () => {
   state.lang = state.lang === 'fr' ? 'ary' : 'fr';
   render();
+};
+function showLight() {
+  const night = document.documentElement.dataset.light === 'night';
+  const label = t(night ? 'day' : 'night');
+  byId('light').setAttribute('aria-label', label);
+  byId('light').title = label;
+  byId('light').querySelector('use').setAttribute('href', night ? '#i-sun' : '#i-moon');
+  document.querySelector('meta[name=theme-color]').content = night ? '#0d162c' : '#ffffff';
+}
+byId('light').onclick = () => {
+  const light = document.documentElement.dataset.light === 'night' ? 'day' : 'night';
+  document.documentElement.dataset.light = light;
+  try { localStorage.setItem('daleel.light', light); } catch { /* It lasts until the page is reloaded. */ }
+  showLight();
 };
 byId('reset').onclick = () => {
   if (confirm(t('confirm'))) {

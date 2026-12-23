@@ -1,7 +1,8 @@
 // Cache only this guide, never the portfolio or government portal.
 const prefix = 'daleel-' + self.registration.scope + '-';
-const cacheName = prefix + 'v3';
-const assets = ['./', './index.html', './style.css', './app.js', './mark.svg', './medina.svg']
+const cacheName = prefix + 'v4';
+const assets = ['./', './index.html', './style.css', './doors.js', './app.js', './mark.svg', './site.webmanifest', './icon-192.png',
+  './fonts/alexandria-latin.woff2', './fonts/alexandria-arabic.woff2', './fonts/readex-latin.woff2', './fonts/readex-arabic.woff2']
   .map(file => new URL(file, self.registration.scope).href);
 
 self.addEventListener('install', event => {

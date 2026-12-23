@@ -3,104 +3,151 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#074c45">
   <title>Daleel · Guide pratique du Maroc</title>
   <meta name="description" content="Huit guides en français et darija pour les démarches, le travail, les études et les déplacements au Maroc.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://walidchyboub.com/demos/daleel/">
+  <meta property="og:title" content="Daleel · دليل">
+  <meta property="og:description" content="Huit démarches au Maroc, étape par étape, en français et en darija.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://walidchyboub.com/demos/daleel/">
+  <meta property="og:image" content="https://walidchyboub.com/demos/daleel/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <script>
+    // Before the first paint: the chosen light, and the opening doors once in each visit.
+    (function (root) {
+      var night, seen;
+      try {
+        night = localStorage.getItem('daleel.light');
+        seen = sessionStorage.getItem('daleel.seen');
+        sessionStorage.setItem('daleel.seen', '1');
+      } catch (error) { /* Storage is blocked. */ }
+      root.dataset.light = night || (matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day');
+      if (!seen && !location.hash) root.classList.add('is-opening');
+    })(document.documentElement);
+  </script>
   <link rel="stylesheet" href="style.css">
+  <script defer src="doors.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
+<!-- Icons: Lucide, ISC license -->
 <svg width="0" height="0" class="symbols" aria-hidden="true">
-  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
-  <symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
-  <symbol id="pages" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></symbol>
-  <symbol id="printer" viewBox="0 0 24 24"><path d="M7 8V3h10v5M6 17H3V8h18v9h-3M7 14h10v7H7zM17 11h1"/></symbol>
-  <symbol id="undo" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8 8 0 1 1 1 7"/></symbol>
-  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 4 5v7q0 6 8 10 8-4 8-10V5ZM8.5 12l2.4 2.4 5-5"/></symbol>
-  <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-file-pen-line" viewBox="0 0 24 24"><path d="m18 5-2.414-2.414A2 2 0 0 0 14.172 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2"/><path d="M21.378 12.626a1 1 0 0 0-3.004-3.004l-4.01 4.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/><path d="M8 18h1"/></symbol>
+  <symbol id="i-id-card" viewBox="0 0 24 24"><path d="M16 10h2"/><path d="M16 14h2"/><path d="M6.17 15a3 3 0 0 1 5.66 0"/><circle cx="9" cy="11" r="2"/><rect x="2" y="5" width="20" height="14" rx="2"/></symbol>
+  <symbol id="i-users-round" viewBox="0 0 24 24"><path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/></symbol>
+  <symbol id="i-book-x" viewBox="0 0 24 24"><path d="m14.5 7-5 5"/><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/><path d="m9.5 7 5 5"/></symbol>
+  <symbol id="i-shield-alert" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4"/><path d="M12 16h.01"/></symbol>
+  <symbol id="i-files" viewBox="0 0 24 24"><path d="M20 7h-3a2 2 0 0 1-2-2V2"/><path d="M9 18a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h7l4 4v10a2 2 0 0 1-2 2Z"/><path d="M3 7.6v12.8A1.6 1.6 0 0 0 4.6 22h9.8"/></symbol>
+  <symbol id="i-building-2" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></symbol>
+  <symbol id="i-package-check" viewBox="0 0 24 24"><path d="m16 16 2 2 4-4"/><path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14"/><path d="m7.5 4.27 9 5.15"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" x2="12" y1="22" y2="12"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></symbol>
+  <symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+  <symbol id="i-list-checks" viewBox="0 0 24 24"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></symbol>
+  <symbol id="i-file-search" viewBox="0 0 24 24"><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M4.268 21a2 2 0 0 0 1.727 1H18a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v3"/><path d="m9 18-1.5-1.5"/><circle cx="5" cy="14" r="3"/></symbol>
+  <symbol id="i-calendar-clock" viewBox="0 0 24 24"><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h5"/><path d="M17.5 17.5 16 16.3V14"/><circle cx="16" cy="16" r="6"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></symbol>
+  <symbol id="i-arrow-left-right" viewBox="0 0 24 24"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></symbol>
+  <symbol id="i-badge-check" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-pen-line" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></symbol>
+  <symbol id="i-map-pinned" viewBox="0 0 24 24"><path d="M18 8c0 3.613-3.869 7.429-5.393 8.795a1 1 0 0 1-1.214 0C9.87 15.429 6 11.613 6 8a6 6 0 0 1 12 0"/><circle cx="12" cy="8" r="2"/><path d="M8.714 14h-3.71a1 1 0 0 0-.948.683l-2.004 6A1 1 0 0 0 3 22h18a1 1 0 0 0 .948-1.316l-2-6a1 1 0 0 0-.949-.684h-3.712"/></symbol>
+  <symbol id="i-clock-3" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16.5 12"/></symbol>
+  <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></symbol>
+  <symbol id="i-messages-square" viewBox="0 0 24 24"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/></symbol>
+  <symbol id="i-landmark" viewBox="0 0 24 24"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></symbol>
+  <symbol id="i-file-plus" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M9 15h6"/><path d="M12 18v-6"/></symbol>
+  <symbol id="i-calendar-check" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-languages" viewBox="0 0 24 24"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></symbol>
+  <symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+  <symbol id="i-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M12 20h.01"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/><path d="M5 12.859a10 10 0 0 1 5.17-2.69"/><path d="M19 12.859a10 10 0 0 0-2.007-1.523"/><path d="M2 8.82a15 15 0 0 1 4.177-2.643"/><path d="M22 8.82a15 15 0 0 0-11.288-3.764"/><path d="m2 2 20 20"/></symbol>
+  <symbol id="i-portrait" viewBox="0 0 24 24"><rect x="4.5" y="2" width="15" height="20" rx="2"/><circle cx="12" cy="9.5" r="3.2"/><path d="M7 19.5c.4-3.4 2.300-5 5-5s4.6 1.6 5 5"/></symbol>
 </svg>
+<div class="curtain" aria-hidden="true"><i></i><i></i></div>
 <a class="skip-link" href="#main-content" data-key="skip">Aller au contenu</a>
 <header>
-  <div class="brand" dir="ltr"><img src="mark.svg" width="38" height="38" alt=""> Daleel <span lang="ary">دليل</span></div>
-  <button id="language" type="button"><svg aria-hidden="true"><use href="#globe"/></svg><span></span></button>
+  <a class="brand" href="#" dir="ltr"><img src="mark.svg" width="40" height="40" alt=""><span>Daleel</span><span lang="ary">دليل</span></a>
+  <div>
+    <button id="light" type="button"><svg aria-hidden="true"><use href="#i-moon"/></svg></button>
+    <button id="language" type="button"><svg aria-hidden="true"><use href="#i-languages"/></svg><span></span></button>
+  </div>
 </header>
-<noscript>Activez JavaScript pour personnaliser votre liste. <a href="https://www.passeport.ma/Home/PiecesAuMaroc">Pièces à fournir</a></noscript>
+<noscript><p>Activez JavaScript pour personnaliser votre liste. <a href="https://www.passeport.ma/Home/PiecesAuMaroc">Pièces à fournir</a></p></noscript>
 <main id="main-content">
-  <a id="back" href="#" hidden><span aria-hidden="true">←</span> <span data-key="back"></span></a>
-  <div class="intro">
+  <div id="doorway" hidden></div>
+  <div id="content">
+    <p id="offline" role="status" hidden><svg aria-hidden="true"><use href="#i-wifi-off"/></svg><span data-key="offline"></span></p>
+    <p id="lost" role="status" data-key="lost" hidden></p>
+    <a id="back" href="#" hidden><svg aria-hidden="true"><use href="#i-arrow-left"/></svg><span data-key="back"></span></a>
     <div class="titles">
-      <small data-key="scope"></small>
-      <h1 tabindex="-1" data-key="title">Quelle démarche ?</h1>
-      <p data-key="subtitle"></p>
+      <h1 tabindex="-1"><span data-key="title">Quelle démarche ?</span></h1>
+      <p id="other-title"></p>
+      <p id="subtitle" data-key="subtitle"></p>
     </div>
-  </div>
-  <p id="offline" data-key="offline" role="status" hidden></p>
-  <div id="directory">
-    <input id="query" type="search" autocomplete="off" dir="auto">
-    <template id="tile">
-      <a class="tile">
-        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg><small></small></div>
-        <strong></strong><p></p>
-      </a>
-    </template>
-    <div id="cards"></div>
-    <p id="empty" role="status" data-key="empty" hidden></p>
-  </div>
-  <div class="layout" hidden>
-    <aside aria-labelledby="profile-title">
-      <h2 id="profile-title"><b aria-hidden="true">01</b><span data-key="profile"></span></h2>
-      <p id="caution" data-key="caution"></p>
-      <div id="options">
-      <label for="kind" data-key="type"></label>
-      <div class="select"><select id="kind"></select><svg aria-hidden="true"><use href="#chevron"/></svg></div>
-      <label for="guardian" data-key="person"></label>
-      <div class="select"><select id="guardian"></select><svg aria-hidden="true"><use href="#chevron"/></svg></div>
-      </div>
+    <div id="directory">
+      <div class="search"><svg aria-hidden="true"><use href="#i-search"/></svg><input id="query" type="search" autocomplete="off" dir="auto"></div>
+      <div id="cards"></div>
+      <p id="empty" role="status" data-key="empty" hidden></p>
+    </div>
+    <div class="guide" hidden>
+      <p class="source">
+        <svg aria-hidden="true"><use href="#i-shield-check"/></svg>
+        <span><span data-key="source"></span> <a href="https://www.passeport.ma/Home/PiecesAuMaroc" target="_blank" rel="noopener noreferrer" dir="ltr">passeport.ma</a> <span data-key="review"></span></span>
+      </p>
+      <fieldset id="options">
+        <legend data-key="profile"></legend>
+        <label><span data-key="type"></span><span class="select"><select id="kind"></select><svg aria-hidden="true"><use href="#i-chevron-down"/></svg></span></label>
+        <label><span data-key="person"></span><span class="select"><select id="guardian"></select><svg aria-hidden="true"><use href="#i-chevron-down"/></svg></span></label>
+      </fieldset>
       <p id="profile-print"></p>
-      <a class="primary" href="https://www.passeport.ma/FormDemande/FormDemande" target="_blank" rel="noopener noreferrer">
-        <span data-key="formLink"></span><svg aria-hidden="true"><use href="#external"/></svg>
-      </a>
+      <section aria-labelledby="list-title">
+        <div class="heading">
+          <h2 id="list-title" data-key="list"></h2>
+          <output id="count" aria-live="polite" dir="auto"></output>
+        </div>
+        <progress id="bar" aria-labelledby="list-title"></progress>
+        <div class="tools">
+          <div class="filter">
+            <button type="button" id="all" data-key="all" aria-pressed="true"></button>
+            <button type="button" id="remaining" aria-pressed="false"><span data-key="remaining"></span> <span id="left"></span></button>
+          </div>
+          <button id="reset" type="button"><svg aria-hidden="true"><use href="#i-rotate-ccw"/></svg><span data-key="resetLabel"></span></button>
+        </div>
+        <div id="items"></div>
+        <div id="done" hidden>
+          <svg aria-hidden="true"><use href="#i-badge-check"/></svg>
+          <div><strong data-key="complete"></strong><p data-key="ready"></p></div>
+        </div>
+      </section>
+      <div class="actions">
+        <a class="primary" href="https://www.passeport.ma/FormDemande/FormDemande" target="_blank" rel="noopener noreferrer"><span data-key="formLink"></span><svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+        <button id="print" type="button"><svg aria-hidden="true"><use href="#i-printer"/></svg><span data-key="printLabel"></span></button>
+        <button id="download" type="button"><svg aria-hidden="true"><use href="#i-download"/></svg><span data-key="download"></span></button>
+        <button id="copy" type="button"><svg aria-hidden="true"><use href="#i-copy"/></svg><span data-key="copyLabel" role="status"></span></button>
+      </div>
       <details>
         <summary data-key="help"></summary>
         <p id="recovery" data-key="recovery"></p>
         <a data-key="home" href="https://www.passeport.ma/" target="_blank" rel="noopener noreferrer"></a>
       </details>
-    </aside>
-    <section aria-labelledby="list-title">
-      <div class="heading">
-        <h2 id="list-title"><b aria-hidden="true">02</b><span data-key="list"></span></h2>
-        <output id="count" aria-live="polite" dir="auto"></output>
-      </div>
-      <progress id="bar" aria-labelledby="list-title"></progress>
-      <div class="tools">
-        <div class="filter">
-          <button type="button" id="all" data-key="all" aria-pressed="true"></button>
-          <button type="button" id="remaining" aria-pressed="false"><span data-key="remaining"></span> <span id="left"></span></button>
-        </div>
-        <button id="reset" type="button"><svg aria-hidden="true"><use href="#undo"/></svg><span data-key="resetLabel"></span></button>
-      </div>
-      <div id="items"></div>
-      <div id="done" hidden>
-        <svg aria-hidden="true"><use href="#shield"/></svg>
-        <div><strong data-key="complete"></strong><p data-key="notice"></p></div>
-      </div>
-      <div class="actions">
-        <button id="print" type="button"><svg aria-hidden="true"><use href="#printer"/></svg><span data-key="printLabel"></span></button>
-        <button id="download" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span data-key="download"></span></button>
-        <button id="copy" type="button"><svg aria-hidden="true"><use href="#pages"/></svg><span data-key="copyLabel" role="status"></span></button>
-      </div>
-    </section>
-    <div class="source">
-      <svg aria-hidden="true"><use href="#shield"/></svg>
-      <div>
-        <small data-key="source"></small>
-        <a href="https://www.passeport.ma/Home/PiecesAuMaroc" target="_blank" rel="noopener noreferrer" dir="ltr">passeport.ma <svg aria-hidden="true"><use href="#external"/></svg></a>
-        <p data-key="review"></p>
-      </div>
+      <p id="caution" data-key="caution"></p>
     </div>
+    <footer><span data-key="notice"></span> <span id="storage"></span></footer>
   </div>
-  <footer><span data-key="notice"></span><span id="storage"></span></footer>
 </main>
 </body>
 </html>
