@@ -1,55 +1,78 @@
 # Daleel · دليل
 
-A French and Moroccan Darija guide to everyday services. Search in either language for passports, birth records, criminal records, public recruitment, vocational training, train journeys, complaints and consular appointments. Each guide links to its official service.
+[![CI](https://github.com/walidchy/Daleel/actions/workflows/ci.yml/badge.svg)](https://github.com/walidchy/Daleel/actions/workflows/ci.yml)
 
-[Open the official requirements](https://www.passeport.ma/Home/PiecesAuMaroc) · [Official application form](https://www.passeport.ma/FormDemande/FormDemande)
+A guide to eight everyday procedures in Morocco, in French and Darija: passport, birth certificate, criminal record, public recruitment, vocational training, train travel, complaints and consular appointments.
 
-## Follow a checklist
+[Open the guide](https://walidchyboub.com/demos/daleel/) · [Case study](https://walidchyboub.com/projects/daleel/)
 
-Open the passport guide, select renewal and switch to Darija. Mark documents as ready, then show the remaining items on a phone. Progress is specific to the browser.
+![Eight Moroccan doors in a row, one for each procedure. Three of them stand open](docs/screenshots/directory.webp)
 
-![French directory of Moroccan public services](docs/screenshots/directory.webp)
+Each procedure is a door. It opens a little further with every paper you tick, and stands wide open when the list is complete.
 
-## Try it
+| | |
+| --- | --- |
+| ![Passport renewal in French with three of four papers ready](docs/screenshots/checklist.webp) | ![Train travel in Darija, read from right to left, with every step done](docs/screenshots/darija.webp) |
+| ![Public recruitment with one of three steps done](docs/screenshots/jobs.webp) | ![A complaint in night mode](docs/screenshots/night.webp) |
 
-[Try the live guide](https://walidchyboub.com/demos/daleel/) without installing anything. To run a local copy with offline support, use Git and Python 3.
+![The directory, a passport list, the same list in Darija and a birth certificate at night, on phones](docs/screenshots/phone.webp)
+
+## What it does
+
+- Finds a procedure in either language, also by a word people really use, such as "baspor" or "boraq".
+- Adapts the passport list to eight situations: first request, renewal, loss or theft in Morocco or abroad, each with or without a legal guardian.
+- Shows both titles, because offices and papers use both languages.
+- Remembers your progress in this browser. Open tabs share it.
+- Prints on one page, downloads as a text file or copies the full list with its official source.
+- Works offline after the first visit.
+
+Nothing is sent anywhere. The guide asks for no identity number and no document. On a shared device, clear the site data to remove your lists.
+
+## Run it
+
+There is nothing to build or to configure.
 
 ```sh
 git clone https://github.com/walidchy/Daleel.git
 cd Daleel
-python -m http.server 8080 --bind 127.0.0.1
+python3 -m http.server 8080 --bind 127.0.0.1
 ```
 
-Open http://127.0.0.1:8080. On Windows you can use `py -3` instead of `python`. For a quick preview, open `index.html` directly. No build step or account is required.
+Open <http://127.0.0.1:8080>. On Windows, use `py -3` instead of `python3`. You can also open `index.html` directly, without offline support.
 
-Choose a guide. For passports, choose a first application, renewal, or replacement following loss or theft in Morocco or abroad. Select whether the adult is under guardianship. Check off documents as you prepare them, switch languages, or print the checklist.
+To publish it, upload everything except `tests`, `docs` and `.github` to any static host. `404.html` expects the guide at the root of its domain.
 
-Progress is stored separately for each situation in this browser when local storage is available. The app collects no identity numbers or document scans. On a shared device, clear site data to remove all saved lists.
+## Edit the guides
 
-Choose **À préparer** to focus on unfinished items. Copy, text download and print always include the full list with checkmarks, the selected situation, the review date and the official source. Use the print dialog to save a PDF.
+| File | What it holds |
+| --- | --- |
+| `app.js` | Every text in both languages, the passport rules and the steps of the guides |
+| `doors.js` | The eight doors: arch, colour, carving and what waits behind them |
+| `index.html`, `style.css` | The page, the day and night colours and the print layout |
+| `sw.js` | The files kept for offline use. Raise the version when you add one |
 
-After the first successful visit over HTTPS or localhost, supported browsers cache the guide for offline use. The government portal still needs a connection. The text download works without clipboard access and includes the full checklist even when filtering. Open tabs share checkmarks on the same origin. If browser storage is disabled, keep a download before closing the tab.
+Keep the IDs of guides and steps, because bookmarks and saved progress depend on them. A new guide needs an entry in `guides` in `app.js`, a look in `doors.js` and a picture for each step in `icons`.
 
-Deploy the six public files together, including `sw.js` beside `index.html`. Use a dedicated directory for Daleel to scope the service worker. Opening the local file directly works without a service worker.
+## Sources
 
-## Edit the guide
+Passport requirements for adults who apply in Morocco were checked on 15 December 2026 against [passeport.ma](https://www.passeport.ma/Home/PiecesAuMaroc). The place of a loss or theft changes where it has to be declared. For minors and for applications abroad, use the official portal.
 
-The page structure lives in `index.html`, layout and print rules in `style.css`, and translations and checklist rules in `app.js`. If you add assets, update the list in `sw.js` and bump the cache version. Run the tests from the repository root.
+The other seven guides were written on 18 December 2026. They help you find your way: check fees, dates and conditions on the official site that each guide links to. Daleel is independent and not a government service.
 
-## Scope and sources
+Before you change a requirement, check it for both kinds of applicant, update both languages and the date of the review.
 
-Passport requirements for adults applying in Morocco were reviewed on 15 December 2026 against the Moroccan passport portal linked above. The location of a loss or theft changes where it must be declared. The application itself is assumed to be filed in Morocco. For minors or applications filed abroad, consult the official portal.
+## Tests
 
-The additional guides are navigation aids. Check the source linked in each guide for current availability, fees and eligibility. The directory, official URLs and translated steps live in the guides object in app.js. Keep guide and step IDs stable to preserve bookmarks and progress.
+Use Node.js 22 or later.
 
-Before changing requirements, verify both adult categories against the official source, update both languages in `app.js`, and revise the review date. Check all four request types for each category in French and Darija, including print and progress after reload.
+```sh
+npm install --no-save --package-lock=false playwright-core
+npx playwright-core install chromium
+node --test tests/daleel.test.cjs
+```
 
-## Offline checks
+The tests cover all eight passport situations in both languages, progress across reloads and tabs, print, download, offline use, the doors and every screen width from 320 px. They submit nothing. `CHROMIUM_PATH` can name an installed Chromium.
 
-Open the served page once while connected. In the same browser, disconnect and reload the guide. Change a checklist item and refresh again to verify local progress. External official forms still need a network connection. This static app requires no API credentials or database.
+## Credits
 
-[Darija mobile view](https://walidchyboub.com/projects/daleel/#screen/4)
-
-## Browser tests
-
-Use Node.js 20 or later. Install the test dependency with `npm install --no-save --package-lock=false playwright-core` and Chromium with `npx playwright-core install chromium`, or set `CHROMIUM_PATH` to an existing Chromium executable. Run `node --test tests/daleel.test.cjs`. The tests open the local app and do not submit any application.
+The doors are drawn in code for this project. [Alexandria](https://github.com/Gue3bara/Alexandria) and [Readex Pro](https://github.com/ThomasJockin/readexpro) are used under the SIL Open Font License, and icons come from [Lucide](https://lucide.dev/license) under the ISC license.
