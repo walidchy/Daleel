@@ -1,4 +1,4 @@
-// Eight Moroccan doors, one for each guide. Every drawing shares one grid of
+// Sixteen Moroccan doors, one for each guide. Every drawing shares one grid of
 // 160 by 230 units with the ground at the bottom. A door stands further open
 // with each finished step, and what the visitor came for waits behind it.
 (() => {
@@ -23,7 +23,9 @@
   const colors = {
     green: ['#0f7f5a', '#0a5c41', '#17a274'], sky: ['#58abe6', '#2f7fc0', '#8fcbf5'], navy: ['#2c3b8f', '#1c2766', '#4356b8'],
     saffron: ['#dd8d1e', '#a9620e', '#f3b04a'], teal: ['#12a19c', '#0b7370', '#35c5bd'], red: ['#d23c35', '#982420', '#ec6a5c'],
-    violet: ['#6a4fd4', '#4833a0', '#8f78ef'], rose: ['#dc4f82', '#a32f5c', '#f487ad']
+    violet: ['#6a4fd4', '#4833a0', '#8f78ef'], rose: ['#dc4f82', '#a32f5c', '#f487ad'],
+    ocean: ['#1a78b4', '#0f5480', '#45a6dd'], olive: ['#74902f', '#51681c', '#9fbd53'], coral: ['#e8674a', '#ae4229', '#ff977c'], plum: ['#8a3f96', '#602a69', '#b76ac3'],
+    mint: ['#25a071', '#187350', '#58cc9c'], brick: ['#b04f38', '#7d3422', '#d67c62'], indigo: ['#4355c6', '#2d3a90', '#7182ea'], honey: ['#c2951a', '#8c690e', '#e4bf47']
   };
   const brass = '#ffd06b';
 
@@ -58,6 +60,21 @@
       for (const y of [96, 188]) out += `<path fill="${brass}" d="M22 ${y}h38q10 0 12 4-2 4-12 4H22ZM138 ${y}h-38q-10 0-12 4 2 4 12 4h38Z"/>`;
       for (let y = 118; y < 180; y += 14) for (const x of [36, 48.5, 61, 99, 111.5, 124]) out += `<path d="${star(x, y, 3.4, 4, .45)}" fill="${light}"/>`;
       return out;
+    },
+    // Fish-scale zellige, row over row, under a studded band.
+    scales([, dark, light]) {
+      let out = '';
+      for (let row = 0; row < 11; row++) for (let i = 0; i < 9; i++) {
+        const x = 16 + i * 16 + row % 2 * 8, y = 222 - row * 13;
+        out = `<path d="M${x - 8} ${y}v-6a8 8 0 0 1 16 0v6q0 7-8 9-8-2-8-9Z" fill="${(row + i) % 3 === 1 ? light : dark}" stroke="${brass}" stroke-width=".7"/>` + out;
+      }
+      for (let x = 32; x < 134; x += 12) if (Math.abs(x - 80) > 4) out += `<circle cx="${x}" cy="76" r="2.1" fill="${brass}"/>`;
+      return out;
+    },
+    // A half sun over plain panels, as on the doors of the kasbahs.
+    sun([, dark, light]) {
+      const rays = Array.from({ length: 9 }, (_, i) => { const a = Math.PI + (i + .5) * Math.PI / 9; return `<path fill="${i % 2 ? light : brass}" d="M80 128L${polar(50, a - .13, 80, 128)}L${polar(56, a, 80, 128)}L${polar(50, a + .13, 80, 128)}Z"/>`; }).join('');
+      return `${rays}<circle cx="80" cy="128" r="15" fill="${dark}" stroke="${brass}" stroke-width="2"/><path d="M20 128h120" stroke="${brass}" stroke-width="2.4"/>${[34, 92].map(x => `<rect x="${x}" y="138" width="34" height="32" rx="3" fill="${dark}"/><path d="${star(x + 17, 154, 11, 4, .5)}" fill="${light}"/><rect x="${x}" y="178" width="34" height="40" rx="3" fill="${dark}"/><path d="${star(x + 17, 198, 13, 4, .5)}" fill="${light}"/>`).join('')}`;
     }
   };
   const knocker = `<g fill="none" stroke="${brass}" stroke-width="2.6"><circle cx="69" cy="146" r="6.5"/><circle cx="91" cy="146" r="6.5"/></g><g fill="${brass}"><circle cx="69" cy="138.5" r="2.9"/><circle cx="91" cy="138.5" r="2.9"/></g>`;
@@ -71,7 +88,15 @@
     formation: `<g transform="translate(80 176)"><path fill="#5f7bb0" d="${Array.from({ length: 10 }, (_, i) => { const a = i * Math.PI / 5; return `M${polar(20, a - .2, 0, 0)}L${polar(31, a - .13, 0, 0)}L${polar(31, a + .13, 0, 0)}L${polar(20, a + .2, 0, 0)}Z`; }).join('')}"/><circle r="24" fill="#5f7bb0"/><circle r="10" fill="#ffe2a0"/></g><path d="M58 138v16q22 12 44 0v-16Z" fill="#1c2766"/><path d="M80 112 122 132 80 152 38 132Z" fill="#2c3b8f"/><path d="M116 134v20" stroke="${brass}" stroke-width="3"/><path d="M116 152l5 14h-10Z" fill="${brass}"/>`,
     train: `<path d="M34 214h92" stroke="#7d4a12" stroke-width="5"/><path d="M50 206q-8-40 6-76 6-16 24-16t24 16q14 36 6 76Z" fill="#fff"/><path d="M58 140q4-18 22-18t22 18l3 18q-25 8-50 0Z" fill="#17305f"/><path d="M50 178q30 14 60 0l1 14q-31 14-62 0Z" fill="#d23c35"/><path d="M50 192q30 14 60 0v14H50Z" fill="#118259"/><circle cx="60" cy="172" r="4" fill="${brass}"/><circle cx="100" cy="172" r="4" fill="${brass}"/>`,
     chikaya: `<path d="M40 116h66q10 0 10 10v34q0 10-10 10H70l-18 16v-16H40q-6 0-6-8v-38q0-8 6-8Z" fill="#fff"/><path d="M46 132h54M46 144h54M46 156h30" stroke="#8f78ef" stroke-width="4" stroke-linecap="round"/><g transform="rotate(-12 100 190)"><path d="M84 184l26-12v32l-26-10Z" fill="#dc4f82"/><rect x="74" y="182" width="14" height="13" rx="4" fill="#a32f5c"/><path d="M80 194h7l3 14h-7Z" fill="#a32f5c"/><path d="M116 180v14" stroke="${brass}" stroke-width="4" stroke-linecap="round"/></g>`,
-    consulat: `<circle cx="80" cy="162" r="37" fill="#3d8ee0"/><path fill="#5cc58a" d="M58 134q14-10 24-4 0 9-9 11-2 9-11 9-10 6-9-3 0-9 5-13ZM92 148q14-6 22 4 2 14-8 24-10 2-12-9-8-10-2-19ZM64 168q12 0 14 10-2 12-10 14-12-12-4-24Z"/><path d="M47 176q34 16 68-6" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="1 7" stroke-linecap="round"/><path d="M96 116l22-10-8 22-6-7Z" fill="#dc4f82"/><path d="M57 206h46" stroke="#a9620e" stroke-width="5" stroke-linecap="round"/><path d="M80 199v7" stroke="#a9620e" stroke-width="5"/>`
+    consulat: `<circle cx="80" cy="162" r="37" fill="#3d8ee0"/><path fill="#5cc58a" d="M58 134q14-10 24-4 0 9-9 11-2 9-11 9-10 6-9-3 0-9 5-13ZM92 148q14-6 22 4 2 14-8 24-10 2-12-9-8-10-2-19ZM64 168q12 0 14 10-2 12-10 14-12-12-4-24Z"/><path d="M47 176q34 16 68-6" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="1 7" stroke-linecap="round"/><path d="M96 116l22-10-8 22-6-7Z" fill="#dc4f82"/><path d="M57 206h46" stroke="#a9620e" stroke-width="5" stroke-linecap="round"/><path d="M80 199v7" stroke="#a9620e" stroke-width="5"/>`,
+    cnie: `<g transform="translate(80 160) rotate(-7) scale(.86) translate(-80 -156)"><rect x="36" y="124" width="88" height="60" rx="7" fill="#0f5480"/><rect x="36" y="120" width="88" height="60" rx="7" fill="#fff"/><path d="M36 127q0-7 7-7h74q7 0 7 7v7H36Z" fill="#118259"/><path d="${star(48, 127, 4.6, 5, .45)}" fill="${brass}"/><rect x="43" y="141" width="25" height="31" rx="3" fill="#cfe2f5"/><circle cx="55.5" cy="151" r="5.5" fill="#1a78b4"/><path d="M45 172q1-13 10.5-13T66 172Z" fill="#1a78b4"/><path d="M76 145h38M76 153h26" stroke="#b9c8e6" stroke-width="3" stroke-linecap="round"/><rect x="96" y="160" width="19" height="13" rx="3" fill="${brass}"/><path d="M96 166.5h19M105.5 160v13" stroke="#a9620e" stroke-width="1.2"/></g><path d="M66 200q14 8 28 0" fill="none" stroke="#a9620e" stroke-width="4" stroke-linecap="round"/>`,
+    permis: `<circle cx="80" cy="158" r="34" fill="none" stroke="#33421a" stroke-width="9"/><path d="M80 158V190M80 158 50 146M80 158l30-12" stroke="#33421a" stroke-width="8"/><circle cx="80" cy="158" r="11" fill="#51681c"/><path d="${star(80, 158, 6)}" fill="${brass}"/><g transform="translate(-8 0) rotate(9 100 196)"><rect x="74" y="178" width="50" height="32" rx="5" fill="#fff"/><path d="M74 183q0-5 5-5h40q5 0 5 5v4H74Z" fill="#dc4f82"/><rect x="79" y="191" width="12" height="14" rx="2" fill="#f7c6d8"/><path d="M96 193h22M96 200h14" stroke="#b9c8e6" stroke-width="2.6" stroke-linecap="round"/></g>`,
+    vignette: `<path d="M38 206v-26q0-7 6-9l8-20q3-8 12-8h32q9 0 12 8l8 20q6 2 6 9v26q0 3-3 3h-10q-3 0-3-3v-5H54v5q0 3-3 3H41q-3 0-3-3Z" fill="#d23c35"/><path d="m56 169 6-15q1-3 5-3h26q4 0 5 3l6 15Z" fill="#cfe2f5"/><circle cx="50" cy="183" r="5.5" fill="#fff3c9"/><circle cx="110" cy="183" r="5.5" fill="#fff3c9"/><path d="M66 184h28" stroke="#982420" stroke-width="4" stroke-linecap="round"/><g transform="translate(103 128)"><path d="${star(0, 0, 21, 12, .86)}" fill="#118259"/><path d="m-9 0 6 7 12-13" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g>`,
+    autoentrepreneur: `<path d="M44 150h72v56H44Z" fill="#fff"/><rect x="52" y="164" width="22" height="42" rx="2" fill="#602a69"/><rect x="82" y="164" width="28" height="22" rx="2" fill="#cfe2f5"/><path d="M88 186v-7q0-4 4-4t4 4v7ZM99 186v-10h7v10Z" fill="#dd8d1e"/><path d="M38 128h84l6 20q0 8-8 8t-9-8q0 8-8.5 8t-8.5-8q0 8-8.5 8T77 148q0 8-8.5 8t-8.5-8q0 8-9 8-10 0-12-8 0-2 1-4Z" fill="#fff"/><path d="M46 128h12l-1 20q0 8-9 8t-10-8ZM70 128h10v20q0 8-8.5 8T63 148ZM92 128h10l5 20q0 8-7 8t-7-8ZM114 128h8l6 20q0 8-8 8l-1-8Z" fill="#b76ac3"/><path d="M38 128h84" stroke="#602a69" stroke-width="5" stroke-linecap="round"/><path d="M40 206h80" stroke="#7d3f0c" stroke-width="5" stroke-linecap="round"/>`,
+    aides: `<path d="M80 108v84q0 12 11 12t11-11" fill="none" stroke="#7d3f0c" stroke-width="4.5" stroke-linecap="round"/><path d="M34 152a46 42 0 0 1 92 0q-7-8-15-8t-15 8q-8-8-16-8t-16 8q-7-8-15-8t-15 8Z" fill="#25a071"/><path d="M64 152q-3-30 16-42 19 12 16 42-8-8-16-8t-16 8Z" fill="#58cc9c"/><g><circle cx="52" cy="176" r="7" fill="#a24a1c"/><path d="M40 206q0-20 12-20t12 20Z" fill="#2c3b8f"/><circle cx="110" cy="180" r="6" fill="#a24a1c"/><path d="M100 206q0-17 10-17t10 17Z" fill="#dc4f82"/></g>`,
+    logement: `<path d="M50 150h60v56H50Z" fill="#fff"/><path d="M42 154 80 118l38 36Z" fill="#b04f38"/><path d="M98 122h9v17l-9-8Z" fill="#7d3422"/><path d="M71 206v-24a9 9 0 0 1 18 0v24Z" fill="#7d3422"/><rect x="56" y="162" width="11" height="12" rx="1.5" fill="#8fcbf5"/><rect x="93" y="162" width="11" height="12" rx="1.5" fill="#8fcbf5"/><g transform="translate(-20 4) rotate(-28 112 192)" fill="none" stroke="#dd8d1e" stroke-width="5"><circle cx="100" cy="194" r="8"/><path d="M108 194h26M126 194v8M133 194v7" stroke-linecap="round"/></g>`,
+    bourse: `<g stroke-linejoin="round"><path d="M42 188h72v16H42q-5 0-5-8t5-8Z" fill="#d23c35"/><path d="M44 192h70v8H44q-3 0-3-4t3-4Z" fill="#fff"/><path d="M48 170h68v16H48q-5 0-5-8t5-8Z" fill="#118259"/><path d="M50 174h66v8H50q-3 0-3-4t3-4Z" fill="#fff"/><path d="M44 152h66v16H44q-5 0-5-8t5-8Z" fill="#4355c6"/><path d="M46 156h64v8H46q-3 0-3-4t3-4Z" fill="#fff"/></g><g><ellipse cx="78" cy="148" rx="17" ry="5" fill="#a9620e"/><ellipse cx="78" cy="144" rx="17" ry="5" fill="${brass}"/><ellipse cx="78" cy="139" rx="17" ry="5" fill="#a9620e"/><ellipse cx="78" cy="135" rx="17" ry="5" fill="${brass}"/><ellipse cx="82" cy="130" rx="17" ry="5" fill="#a9620e"/><ellipse cx="82" cy="126" rx="17" ry="5" fill="${brass}"/><path d="${star(82, 126, 3.6, 5, .45)}" fill="#a9620e"/></g>`,
+    postbac: `<path d="M77 112h6v96h-6Z" fill="#7d3f0c"/><path d="M50 124h50l12 11-12 11H50Z" fill="#118259"/><path d="M110 152H62l-12 10 12 10h48Z" fill="#4355c6"/><path d="M52 178h44l11 9-11 9H52Z" fill="#d23c35"/><path d="M60 135h28M72 162h28M62 187h24" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/><path d="M80 96 106 108 80 120 54 108Z" fill="#2c3b8f"/><path d="M102 110v13" stroke="${brass}" stroke-width="2.6"/><circle cx="102" cy="125" r="3.4" fill="${brass}"/><path d="M62 208h36" stroke="#7d3f0c" stroke-width="5" stroke-linecap="round"/>`
   };
 
   const looks = {
@@ -82,7 +107,15 @@
     formation: { arch: 'lobed', color: 'teal', leaf: 'lattice', frame: 'tiles' },
     train: { arch: 'round', color: 'red', leaf: 'planks', frame: 'band' },
     chikaya: { arch: 'keel', color: 'violet', leaf: 'rosette', frame: 'tiles' },
-    consulat: { arch: 'lobed', color: 'rose', leaf: 'panels', frame: 'band' }
+    consulat: { arch: 'lobed', color: 'rose', leaf: 'panels', frame: 'band' },
+    cnie: { arch: 'horseshoe', color: 'coral', leaf: 'scales', frame: 'tiles' },
+    permis: { arch: 'round', color: 'olive', leaf: 'planks', frame: 'tiles' },
+    vignette: { arch: 'keel', color: 'ocean', leaf: 'lattice', frame: 'band' },
+    autoentrepreneur: { arch: 'lobed', color: 'plum', leaf: 'studs', frame: 'tiles' },
+    aides: { arch: 'round', color: 'mint', leaf: 'sun', frame: 'band' },
+    logement: { arch: 'keel', color: 'brick', leaf: 'scales', frame: 'band' },
+    bourse: { arch: 'horseshoe', color: 'indigo', leaf: 'rosette', frame: 'band' },
+    postbac: { arch: 'lobed', color: 'honey', leaf: 'sun', frame: 'tiles' }
   };
 
   let serial = 0;
