@@ -67,7 +67,7 @@ header svg { width: 19px; height: 19px }
 #language:lang(ary) { font: 600 1rem/1 Alexandria, sans-serif }
 header button:hover, .actions button:hover { border-color: var(--ink) }
 
-/* First page: eight doors on one street */
+/* First page: sixteen doors along the street */
 #content { width: min(1480px, 100% - 2 * var(--edge)); margin: auto; container-type: inline-size }
 h1 { font: 700 clamp(2rem, 1.3rem + 2.4vw, 3.4rem)/1.08 Alexandria, sans-serif; letter-spacing: -.032em; text-wrap: balance }
 #subtitle { max-width: 56ch; margin-top: 12px; color: var(--muted); font-size: 1.0625rem; text-wrap: pretty }
@@ -104,6 +104,31 @@ body:not([data-guide]) .titles, body[data-guide=""] .titles { padding-top: clamp
 .caption b { margin-top: 7px; padding: 3px 9px; border-radius: 7px; background: var(--sun); color: #3a2500; font-size: .8125rem; font-weight: 600 }
 .tile:hover strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px }
 #empty { padding-block: 32px; font-size: 1.125rem }
+#themes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px }
+#themes button { min-height: 42px; padding: 0 16px; border: 1.5px solid var(--field); border-radius: 12px; background: none; font-size: .9375rem; font-weight: 500 }
+#themes button:hover { border-color: var(--ink) }
+#themes [aria-pressed=true] { border-color: var(--blue); background: var(--blue); color: var(--on-blue) }
+#directory section { margin-top: 30px }
+#directory section h2 { font: 680 1.125rem/1.3 Alexandria, sans-serif }
+#directory ul { margin: 12px 0 0; padding: 0; list-style: none }
+#dates ul { display: flex; flex-wrap: wrap; gap: 10px }
+#dates a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 22px; padding: 12px 16px; border: 1.5px solid var(--line); border-radius: 13px; color: inherit; text-decoration: none }
+#dates a:hover { border-color: var(--ink) }
+#dates strong { font: 620 1rem/1.4 Alexandria, sans-serif }
+#dates span { grid-row: 2; color: var(--muted); font-size: .9063rem }
+#dates b { grid-row: 1 / 3; align-self: center; padding: 4px 10px; border-radius: 8px; background: var(--soft); font-size: .875rem; font-weight: 600; white-space: nowrap }
+#dates .soon b { background: var(--sun); color: #3a2500 }
+#dates .past { color: var(--muted) }
+#numbers { padding-top: 26px; border-top: 1px solid var(--line) }
+#numbers ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 24px }
+#numbers a { display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: 0 13px; min-height: 60px; color: inherit; text-decoration: none }
+#numbers svg { box-sizing: border-box; width: 44px; height: 44px; padding: 11px; border-radius: 12px; background: color-mix(in oklab, #d23c35 12%, var(--paper)); color: #d23c35 }
+[data-light=night] #numbers svg { color: #ff9a92 }
+#numbers b { font: 700 1.6875rem/1 Alexandria, sans-serif; letter-spacing: -.02em }
+#numbers span { display: grid; font-size: .9375rem; line-height: 1.35 }
+#numbers strong { font-weight: 600 }
+#numbers small { color: var(--muted); font-size: .8438rem }
+#numbers a:hover strong { text-decoration: underline; text-underline-offset: 3px }
 #offline, #lost { display: flex; align-items: center; gap: 10px; width: fit-content; margin-bottom: 18px; padding: 10px 16px; border-radius: 11px; background: color-mix(in srgb, var(--sun) 24%, var(--paper)); font-size: .9375rem }
 #offline svg { width: 19px; height: 19px }
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; margin-block: 28px 32px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem }
@@ -127,6 +152,37 @@ body[data-guide]:not([data-guide=""]) #content { container-type: normal; width: 
 .source a { color: var(--accent); font-weight: 600; text-underline-offset: 3px }
 .source [data-key=review] { color: var(--muted) }
 .source [data-key=review]::before { content: "· " }
+#facts { display: flex; flex-wrap: wrap; gap: 14px 38px; margin: 22px 0 0 }
+#facts dt { color: var(--muted); font-size: .875rem }
+#facts dd { margin: 1px 0 0; font: 620 1.0313rem/1.4 Alexandria, sans-serif }
+#tool { margin-top: 28px; padding: 22px 24px 20px; border-radius: 18px; background: color-mix(in oklab, var(--tone) 8%, var(--paper)) }
+#tool legend { float: left; width: 100%; margin-bottom: 14px; padding: 0; font: 680 1.1875rem/1.3 Alexandria, sans-serif }
+#fields { clear: both; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); align-items: end; gap: 10px 12px }
+#fields label > span:first-child { display: block; margin-bottom: 5px; color: var(--muted); font-size: .875rem }
+#fields input, #day { width: 100%; min-height: 48px; padding: 0 14px; border: 1.5px solid var(--field); border-radius: 12px; background: var(--paper) }
+[dir=rtl] #fields input { text-align: right }
+.sum { margin-top: 18px }
+#sum { display: block; font: 700 2.125rem/1.15 Alexandria, sans-serif; letter-spacing: -.02em }
+#share { display: block; width: 100%; height: 7px; margin: 12px 0 0; border: 0; border-radius: 4px; appearance: none; background: color-mix(in oklab, var(--tone) 20%, var(--paper)); -webkit-mask: none; mask: none; overflow: hidden }
+#share[hidden] { display: none }
+#share::-webkit-progress-bar { background: none }
+#share::-webkit-progress-value { background: var(--accent); border-radius: 4px }
+#share::-moz-progress-bar { background: var(--accent) }
+#sum-text { margin-top: 8px }
+.sum .note { margin-top: 4px; color: var(--muted); font-size: .875rem }
+#reminder { margin-top: 32px }
+#reminder > p { margin-top: 5px; color: var(--muted); font-size: .9688rem }
+.when { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-top: 14px }
+.when > label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+#day { width: 178px }
+.when button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 16px; border: 1px solid var(--field); border-radius: 12px; background: none; font-size: .9375rem; font-weight: 500 }
+.when button:enabled:hover { border-color: var(--ink) }
+.when button:disabled { opacity: .45; cursor: default }
+.when svg { width: 19px; height: 19px }
+#suggest { border-style: dashed; color: var(--accent) }
+#forget { width: 48px; padding: 0 }
+#countdown { margin-top: 12px; color: var(--accent); font-weight: 600 }
+#countdown:empty { display: none }
 #options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 14px; margin-top: 28px }
 #options legend { margin-bottom: 8px; padding: 0; font: 650 1.0625rem/1.3 Alexandria, sans-serif }
 #options label > span:first-child { display: block; margin-bottom: 5px; color: var(--muted); font-size: .875rem }
@@ -185,7 +241,7 @@ details p, details a { display: block; margin-top: 8px; color: var(--muted) }
 [dir=rtl] .caption .other { text-align: right }
 [dir=rtl] { line-height: 1.75 }
 [dir=rtl] h1 { line-height: 1.3; letter-spacing: 0 }
-[dir=rtl] :is(h2, #items strong, .caption strong) { line-height: 1.5; letter-spacing: 0 }
+[dir=rtl] :is(h2, legend, #items strong, .caption strong, #sum, #numbers b) { line-height: 1.5; letter-spacing: 0 }
 [dir=rtl] progress { transform: scaleX(1) }
 
 /* The doors that open once at the start of a visit */
@@ -213,6 +269,7 @@ details p, details a { display: block; margin-top: 8px; color: var(--muted) }
 @media screen and (max-width: 1100px) {
   #cards { --column: calc((100cqw - 3 * 20px) / 4); grid-template-columns: repeat(4, var(--column)); column-gap: 20px }
   .caption .about { display: block }
+  #numbers ul { grid-template-columns: repeat(2, minmax(0, 1fr)) }
 }
 @media screen and (max-width: 820px) {
   body:not([data-guide=""])[data-guide] main { grid-template-columns: minmax(0, 1fr); margin-top: 0 }
@@ -232,6 +289,18 @@ details p, details a { display: block; margin-top: 8px; color: var(--muted) }
   body[data-guide]:not([data-guide=""]) #content { padding-inline: 16px }
   #cards { --column: calc((100cqw - 18px) / 2); grid-template-columns: repeat(2, var(--column)); column-gap: 18px }
   .caption { padding-bottom: 22px }
+  #themes { flex-wrap: nowrap; margin-inline: calc(var(--edge) * -1); padding: 2px var(--edge) 4px; overflow-x: auto; scrollbar-width: none }
+  #themes button { flex: none }
+  #dates li { flex: 1 1 100% }
+  #numbers ul { gap: 8px 14px }
+  #numbers a { grid-template-columns: auto minmax(0, 1fr); gap: 0 12px; align-content: center }
+  #numbers svg { grid-row: 1 / 3 }
+  #numbers b { font-size: 1.5rem }
+  #numbers a span { grid-column: 2 }
+  #facts { gap: 12px 26px }
+  #tool { margin-inline: -4px; padding: 20px 18px 18px }
+  #day { flex: 1 1 150px }
+  #calendar { flex: 1 1 100% }
   #options { grid-template-columns: minmax(0, 1fr) }
   #items label { grid-template-columns: 34px minmax(0, 1fr) 42px; column-gap: 12px; padding-block: 17px }
   #items svg { width: 42px; height: 42px; padding: 10px }
@@ -246,10 +315,11 @@ details p, details a { display: block; margin-top: 8px; color: var(--muted) }
 @page { size: A4; margin: 16mm }
 @media print {
   :root { --ink: #000; --muted: #222; --paper: #fff; --line: #999; --accent: #000; font-size: 10.5pt; line-height: 1.4 }
-  header button, #doorway, #back, #offline, #lost, #options, .tools, progress, #done, .actions, details, #caution, #storage, .source svg, #items svg, .opening, .skip-link { display: none !important }
+  header button, #doorway, #back, #offline, #lost, #options, #tool, #reminder, .tools, progress, #done, .actions, details, #caution, #storage, .source svg, #items svg, .opening, .skip-link { display: none !important }
   header, #content { width: 100% !important; margin: 0; padding: 0 !important }
   header { min-height: 0; margin-bottom: 12pt }
   h1 { font-size: 24pt }
+  #facts { margin-top: 8pt }
   #profile-print { display: block; margin-top: 8pt; font-weight: 600 }
   .guide section { margin-top: 14pt }
   #items label { grid-template-columns: 20pt 1fr; padding: 9pt 0 }
