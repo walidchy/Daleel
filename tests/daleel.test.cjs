@@ -29,6 +29,11 @@ after(async () => {
   server.close();
 });
 
+// The directory is drawn on the hash change, after the click has returned.
+async function home(page) {
+  await page.click('#back');
+  await page.waitForFunction(() => !document.body.dataset.guide && document.querySelector('.tile'));
+}
 async function open(t, setup) {
   const context = await browser.newContext({ reducedMotion: 'reduce' });
   const page = await context.newPage();
@@ -184,7 +189,7 @@ test('reload offline and export the complete Darija list without a connection', 
   assert.ok(body.includes('[x] تصويرة'));
   assert.ok(body.includes('\u206635 × 45\u2069'));
   assert.ok(body.includes('passeport.ma/Home/PiecesAuMaroc'));
-  await p.click('#back');
+  await home(p);
   await p.click('[href="#concours"]');
   await p.reload();
   assert.ok(await p.isVisible('#offline'));
@@ -195,7 +200,7 @@ test('reload offline and export the complete Darija list without a connection', 
 test('directory search in both languages and independent progress across all guides', async t => {
   const p = await open(t);
   await p.setViewportSize({width:320,height:780});
-  await p.click('#back');
+  await home(p);
   const links = await p.locator('.tile').evaluateAll(nodes => nodes.map(n => n.hash));
   assert.equal(links.length,16);
   for (const term of ['قطار','train']) {
@@ -212,7 +217,7 @@ test('directory search in both languages and independent progress across all gui
     assert.equal(await p.locator('#items input:checked').count(),1);
     assert.ok((await p.getAttribute('.source a','href')).startsWith('https://'));
     assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),320,link);
-    await p.click('#back');
+    await home(p);
     await p.waitForSelector('.tile[href="'+link+'"] b');
   }
   await p.click('[href="#train"]');
@@ -231,7 +236,7 @@ test('a door opens with each finished step and shows it in the directory', async
   await p.check('input[value=photo]');
   assert.equal(await share('#doorway .door'),1);
   assert.match(await p.textContent('#done'),/La porte est ouverte/);
-  await p.click('#back');
+  await home(p);
   assert.equal(await share('.tile[href="#passport"] .door'),1);
   assert.equal(await p.textContent('.tile[href="#passport"] b'),'Liste complétée');
   assert.equal(await share('.tile[href="#train"] .door'),0);
@@ -257,7 +262,7 @@ test('every step has a picture, both titles and a way back from a wrong address'
 
 test('a theme narrows the street and a search ignores it', async t => {
   const p = await open(t);
-  await p.click('#back');
+  await home(p);
   await p.click('#themes button[value=road]');
   const road = await p.locator('.tile:visible').evaluateAll(nodes => nodes.map(n => n.hash).sort());
   assert.deepEqual(road, ['#permis', '#train', '#vignette']);
@@ -305,7 +310,7 @@ test('a date is remembered, counted down, listed and exported', async t => {
   assert.match(ics, /BEGIN:VEVENT/);
   assert.match(ics, /RRULE:FREQ=YEARLY/);
   assert.match(ics, /BEGIN:VALARM/);
-  await p.click('#back');
+  await home(p);
   await p.waitForFunction(() => !document.body.dataset.guide);
   assert.ok(await p.isVisible('#dates'));
   assert.equal(await p.locator('#dates a').getAttribute('href'), '#vignette');
@@ -317,7 +322,7 @@ test('a date is remembered, counted down, listed and exported', async t => {
 
 test('the emergency numbers dial out in both languages', async t => {
   const p = await open(t);
-  await p.click('#back');
+  await home(p);
   const dials = await p.locator('#numbers a').evaluateAll(nodes => nodes.map(n => n.getAttribute('href')));
   assert.deepEqual(dials, ['tel:19', 'tel:177', 'tel:15', 'tel:141']);
   await p.click('#language');
