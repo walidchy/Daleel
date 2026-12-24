@@ -125,8 +125,8 @@ body:not([data-guide]) .titles, body[data-guide=""] .titles { padding-top: clamp
 #numbers svg { box-sizing: border-box; width: 44px; height: 44px; padding: 11px; border-radius: 12px; background: color-mix(in oklab, #d23c35 12%, var(--paper)); color: #d23c35 }
 [data-light=night] #numbers svg { color: #ff9a92 }
 #numbers b { font: 700 1.6875rem/1 Alexandria, sans-serif; letter-spacing: -.02em }
-#numbers span { display: grid; font-size: .9375rem; line-height: 1.35 }
-#numbers strong { font-weight: 600 }
+#numbers span { display: grid; min-width: 0; font-size: .9375rem; line-height: 1.35 }
+#numbers strong { min-width: 0; font-weight: 600; hyphens: auto; overflow-wrap: anywhere }
 #numbers small { color: var(--muted); font-size: .8438rem }
 #numbers a:hover strong { text-decoration: underline; text-underline-offset: 3px }
 #offline, #lost { display: flex; align-items: center; gap: 10px; width: fit-content; margin-bottom: 18px; padding: 10px 16px; border-radius: 11px; background: color-mix(in srgb, var(--sun) 24%, var(--paper)); font-size: .9375rem }
@@ -329,5 +329,10 @@ details p, details a { display: block; margin-top: 8px; color: var(--muted) }
   #items input:checked::after { left: 3pt; top: 0; width: 4pt; height: 8pt; border-color: #000; rotate: 45deg }
   .source a::after { content: " (" attr(href) ")"; font-weight: 400; overflow-wrap: anywhere }
 }
-@media screen and (max-width: 345px) { .brand [lang=ary] { display: none } }
+@media screen and (max-width: 345px) {
+  .brand [lang=ary] { display: none }
+  #numbers a { gap: 0 9px }
+  #numbers svg { width: 38px; height: 38px; padding: 9px }
+  #numbers span { font-size: .875rem }
+}
 .second { margin-top: 4px; color: var(--muted); font-size: 1.0625rem }
