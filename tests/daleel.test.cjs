@@ -197,7 +197,7 @@ test('directory search in both languages and independent progress across all gui
   await p.setViewportSize({width:320,height:780});
   await p.click('#back');
   const links = await p.locator('.tile').evaluateAll(nodes => nodes.map(n => n.hash));
-  assert.equal(links.length,8);
+  assert.equal(links.length,16);
   for (const term of ['قطار','train']) {
     await p.fill('#query',term);
     assert.equal(await p.locator('.tile:visible').getAttribute('href'),'#train');
@@ -249,10 +249,80 @@ test('every step has a picture, both titles and a way back from a wrong address'
   await p.goto(app+'#unknown');
   await p.waitForFunction(() => !document.body.dataset.guide);
   assert.match(await p.textContent('#lost'),/n’existe pas/);
-  assert.equal(await p.locator('.tile:visible').count(),8);
+  assert.equal(await p.locator('.tile:visible').count(),16);
   await p.fill('#query','boraq');
   await p.press('#query','Enter');
   await p.waitForFunction(() => document.body.dataset.guide === 'train');
+});
+
+test('a theme narrows the street and a search ignores it', async t => {
+  const p = await open(t);
+  await p.click('#back');
+  await p.click('#themes button[value=road]');
+  const road = await p.locator('.tile:visible').evaluateAll(nodes => nodes.map(n => n.hash).sort());
+  assert.deepEqual(road, ['#permis', '#train', '#vignette']);
+  assert.equal(await p.getAttribute('#themes [aria-pressed=true]', 'value'), 'road');
+  await p.fill('#query', 'passeport');
+  assert.equal(await p.locator('.tile:visible').getAttribute('href'), '#passport');
+  assert.equal(await p.getAttribute('#themes [aria-pressed=true]', 'value'), 'every');
+  await p.fill('#query', '');
+  assert.equal(await p.locator('.tile:visible').count(), 16);
+});
+
+test('a calculator answers and keeps its values across languages', async t => {
+  const p = await open(t);
+  await p.goto(app + '#vignette');
+  await p.waitForSelector('#tool:not([hidden])');
+  assert.match(await p.textContent('#sum'), /350/);
+  await p.selectOption('select[name=power]', '2');
+  await p.selectOption('select[name=fuel]', 'diesel');
+  assert.match(await p.textContent('#sum'), /6[\s\u202f]?000/);
+  await p.selectOption('select[name=month]', '3');
+  assert.match(await p.textContent('#sum-text'), /majoration/);
+  await p.selectOption('select[name=fuel]', 'clean');
+  assert.match(await p.textContent('#sum-text'), /exonéré/);
+  await p.click('#language');
+  assert.equal(await p.getAttribute('select[name=power]', 'dir') ?? 'ltr', 'ltr');
+  assert.equal(await p.locator('select[name=power]').inputValue(), '2');
+  await p.goto(app + '#autoentrepreneur');
+  await p.waitForSelector('#tool:not([hidden])');
+  await p.fill('input[name=cashed]', '220000');
+  assert.match(await p.textContent('#sum'), /السقف|dépassé/i);
+});
+
+test('a date is remembered, counted down, listed and exported', async t => {
+  const p = await open(t);
+  await p.goto(app + '#vignette');
+  assert.ok(await p.isVisible('#suggest'));
+  await p.click('#suggest');
+  assert.match(await p.textContent('#countdown'), /janvier/);
+  assert.ok(await p.isEnabled('#calendar'));
+  const down = p.waitForEvent('download');
+  await p.click('#calendar');
+  const file = await down;
+  assert.equal(file.suggestedFilename(), 'daleel-vignette.ics');
+  const ics = fs.readFileSync(await file.path(), 'utf8');
+  assert.match(ics, /BEGIN:VEVENT/);
+  assert.match(ics, /RRULE:FREQ=YEARLY/);
+  assert.match(ics, /BEGIN:VALARM/);
+  await p.click('#back');
+  await p.waitForFunction(() => !document.body.dataset.guide);
+  assert.ok(await p.isVisible('#dates'));
+  assert.equal(await p.locator('#dates a').getAttribute('href'), '#vignette');
+  await p.goto(app + '#vignette');
+  await p.click('#forget');
+  assert.equal(await p.textContent('#countdown'), '');
+  assert.ok(!await p.isEnabled('#calendar'));
+});
+
+test('the emergency numbers dial out in both languages', async t => {
+  const p = await open(t);
+  await p.click('#back');
+  const dials = await p.locator('#numbers a').evaluateAll(nodes => nodes.map(n => n.getAttribute('href')));
+  assert.deepEqual(dials, ['tel:19', 'tel:177', 'tel:15', 'tel:141']);
+  await p.click('#language');
+  assert.match(await p.textContent('#numbers'), /الشرطة/);
+  assert.equal(await p.locator('#numbers a').count(), 4);
 });
 
 test('day and night are remembered and leave no sideways scroll', async t => {
