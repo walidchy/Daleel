@@ -1,4 +1,4 @@
-// Sixteen Moroccan doors, one for each guide. Every drawing shares one grid of
+// Moroccan doors, one for each guide. Every drawing shares one grid of
 // 160 by 230 units with the ground at the bottom. A door stands further open
 // with each finished step, and what the visitor came for waits behind it.
 (() => {
@@ -100,6 +100,22 @@
   };
 
   const looks = {
+    rnp: { arch: 'keel', color: 'ocean', leaf: 'studs', frame: 'tiles', emblem: 'fingerprint' },
+    rsu: { arch: 'round', color: 'rose', leaf: 'lattice', frame: 'band', emblem: 'users-round' },
+    cite: { arch: 'horseshoe', color: 'teal', leaf: 'sun', frame: 'tiles', emblem: 'building-2' },
+    restaurant: { arch: 'lobed', color: 'brick', leaf: 'rosette', frame: 'band', emblem: 'meal' },
+    massar: { arch: 'round', color: 'indigo', leaf: 'panels', frame: 'tiles', emblem: 'school' },
+    mutation: { arch: 'keel', color: 'honey', leaf: 'planks', frame: 'tiles', emblem: 'car' },
+    infractions: { arch: 'horseshoe', color: 'red', leaf: 'scales', frame: 'band', emblem: 'gauge' },
+    autoroute: { arch: 'lobed', color: 'green', leaf: 'panels', frame: 'tiles', emblem: 'route' },
+    vol: { arch: 'round', color: 'sky', leaf: 'rosette', frame: 'band', emblem: 'plane' },
+    apostille: { arch: 'horseshoe', color: 'plum', leaf: 'planks', frame: 'tiles', emblem: 'stamp' },
+    nationalite: { arch: 'keel', color: 'coral', leaf: 'lattice', frame: 'band', emblem: 'file-badge' },
+    mahakim: { arch: 'round', color: 'navy', leaf: 'sun', frame: 'tiles', emblem: 'landmark' },
+    propriete: { arch: 'lobed', color: 'saffron', leaf: 'scales', frame: 'band', emblem: 'key-round' },
+    consommateur: { arch: 'horseshoe', color: 'mint', leaf: 'panels', frame: 'band', emblem: 'messages-square' },
+    entreprise: { arch: 'keel', color: 'violet', leaf: 'sun', frame: 'tiles', emblem: 'file-search' },
+    nom: { arch: 'lobed', color: 'olive', leaf: 'rosette', frame: 'tiles', emblem: 'signature' },
     passport: { arch: 'keel', color: 'green', leaf: 'rosette', frame: 'tiles' },
     naissance: { arch: 'round', color: 'sky', leaf: 'studs', frame: 'band' },
     casier: { arch: 'horseshoe', color: 'navy', leaf: 'studs', frame: 'tiles' },
@@ -125,7 +141,12 @@
     if (frame === 'tiles') return `<defs>${pattern}</defs><path fill="#fff" d="M5 230V14q0-4 4-4h142q4 0 4 4v216Z"/><path fill="${light}" d="M9 230V16q0-2 2-2h138q2 0 2 2v214Z"/><path fill="url(#${id})" d="M13 230V18h134v212Z"/><path d="${path}" fill="#fff" stroke="#fff" stroke-width="13"/><path d="${path}" fill="none" stroke="${dark}" stroke-width="5"/>`;
     return `<defs>${pattern}</defs><path d="${path}" fill="#fff" stroke="#fff" stroke-width="34"/><path d="${path}" fill="none" stroke="url(#${id})" stroke-width="26"/><path d="${path}" fill="none" stroke="#fff" stroke-width="9"/><path d="${path}" fill="none" stroke="${dark}" stroke-width="4"/>`;
   }
-  const room = id => `<defs><radialGradient id="lit${++serial}" cx=".5" cy=".55" r=".75"><stop stop-color="#fffbe6"/><stop offset=".45" stop-color="#ffdc85"/><stop offset="1" stop-color="#ef9a35"/></radialGradient></defs><path fill="url(#lit${serial})" d="M0 0h160v230H0Z"/><path fill="#c8701f" d="M0 230 34 204h92l34 26Z"/><path stroke="#ffdc85" stroke-width="1.5" d="M20 214h120M80 204v26M57 204l-14 26M103 204l14 26"/><ellipse cx="80" cy="209" rx="42" ry="6" fill="#7d3f0c" opacity=".35"/>${things[id]}`;
+  // A ceramic medallion for each of the new services.
+  function medallion({ color, emblem }) {
+    const [base, dark] = colors[color];
+    return `<path d="${star(80, 162, 47, 12, .86)}" fill="${dark}"/><path d="${star(80, 158, 47, 12, .86)}" fill="${base}"/><circle cx="80" cy="158" r="35" fill="#fff" stroke="${brass}" stroke-width="4"/><use href="#i-${emblem}" x="58" y="136" width="44" height="44" color="${dark}" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`;
+  }
+  const room = id => `<defs><radialGradient id="lit${++serial}" cx=".5" cy=".55" r=".75"><stop stop-color="#fffbe6"/><stop offset=".45" stop-color="#ffdc85"/><stop offset="1" stop-color="#ef9a35"/></radialGradient></defs><path fill="url(#lit${serial})" d="M0 0h160v230H0Z"/><path fill="#c8701f" d="M0 230 34 204h92l34 26Z"/><path stroke="#ffdc85" stroke-width="1.5" d="M20 214h120M80 204v26M57 204l-14 26M103 204l14 26"/><ellipse cx="80" cy="209" rx="42" ry="6" fill="#7d3f0c" opacity=".35"/>${things[id] ?? medallion(looks[id])}`;
 
   /** Markup for one door. `open` runs from 0 to 1 and can be changed later through --open. */
   function door(id, open = 0) {

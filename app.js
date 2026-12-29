@@ -324,7 +324,7 @@ function render() {
   source.href = guides[current].url;
   source.textContent = source.hostname.replace(/^www[.]/, '');
   document.querySelector('.primary').href = isPassport()
-    ? 'https://www.passeport.ma/FormDemande/FormDemande' : source.href;
+    ? 'https://www.passeport.ma/FormDemande/FormDemande' : guides[current].service || source.href;
   byId('options').hidden = !isPassport();
   document.querySelector('.guide details a').hidden = !isPassport();
   byId('recovery').hidden = isPassport();

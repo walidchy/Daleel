@@ -1,0 +1,187 @@
+// Each URL points to the issuing body or its guidance. When different, service is the action link.
+const decemberReview = ['Guide du 29 décembre 2026', 'دليل 29 دجنبر 2026'];
+const registers = 'https://anss.gov.ma/fr/etapes-de-demande-de-benefice';
+const services = {
+  rnp: {
+    theme: 'rights', title: ['Inscription au RNP', 'السجل الوطني للسكان'], scope: ['Identité sociale', 'الهوية الاجتماعية'],
+    subtitle: ['Obtenir un identifiant civil et social pour chaque membre de la famille.', 'خرج المعرّف الرقمي المدني والاجتماعي لكل واحد فالدار.'],
+    url: registers, service: 'https://www.rnp.ma/', tags: 'rnp idcs identifiant preinscription السجل الوطني للسكان المعرف الرقمي السوسيال رقم التسجيل',
+    facts: [[['Pour qui ?', 'لمن؟'], ['Chaque personne, enfants compris', 'كل واحد حتى الدراري']], [['Sur place', 'فين تمشي؟'], ['Centre de services aux citoyens', 'مركز خدمات المواطنين']]],
+    steps: [
+      ['household','Faire le point en famille','شوف شكون باقي ما تسجلش','Vérifiez qui a déjà son IDCS. Chaque enfant a besoin du sien pour la suite au RSU.','شوف شكون عندو المعرّف ديالو. حتى الدراري خاص كل واحد فيهم يكون عندو المعرّف باش تسجلو فالسجل الاجتماعي.'],
+      ['prerequest','Préparer la visite','وجد للزيارة','Sur rnp.ma, faites la préinscription et choisissez un rendez-vous au centre de services aux citoyens.','دير التسجيل المسبق فالموقع ديال السجل وخذ موعد فمركز خدمات المواطنين.'],
+      ['visit','Passer au centre','سير للمركز','Relevez la liste de pièces donnée pour chaque personne. Présentez-vous au centre avec ces documents.','شوف الوثائق المطلوبة لكل واحد ومشي للمركز ومعاك هاد الوثائق.'],
+      ['receipt','Conserver les identifiants','خبي المعرّفات','Surveillez vos SMS, vos e-mails ou votre courrier. Gardez les identifiants reçus pour la déclaration du foyer.','راقب الميساجات والإيميل والبريد. احتافظ بالمعرّفات باش تصرّح بالأسرة.']
+    ]
+  },
+  rsu: {
+    theme: 'rights', title: ['Inscription au RSU', 'السجل الاجتماعي الموحد'], scope: ['Foyer', 'الأسرة'],
+    subtitle: ['Déclarer son foyer pour obtenir son indice socio-économique.', 'سجل الأسرة باش تعرف المؤشر الاجتماعي والاقتصادي ديالها.'],
+    url: registers, service: 'https://www.rsu.ma/', tags: 'rsu idcs indice foyer moachir السجل الاجتماعي الموحد مؤشر تنقيط الأسرة',
+    facts: [[['Avant de commencer', 'قبل ما تبدا'], ['IDCS de chacun', 'المعرّف ديال كل واحد']], [['Dépôt', 'الدفع'], ['En ligne ou au centre', 'أونلاين ولا فالمركز']]],
+    steps: [
+      ['rnp','Réunir les IDCS','جمع المعرّفات','Vérifiez que toutes les personnes du foyer sont inscrites au RNP avant de commencer la demande.','تأكد باللي كلشي فالدار مسجل فالسجل الوطني للسكان قبل ما تبدا الطلب.'],
+      ['login','Choisir le déclarant','اختارو شكون غيصرّح','La personne qui déclare le foyer se connecte sur rsu.ma avec son propre identifiant.','اللي غيصرّح بالأسرة كيدخل لموقع السجل الاجتماعي بالمعرّف ديالو.'],
+      ['household','Décrire le foyer','عمر المعلومات ديال الأسرة','Préparez la composition du ménage, ses revenus et ses conditions de vie. Relisez les réponses ensemble.','وجد شكون ساكن معاكم والمداخيل وظروف العيش وراجعو الأجوبة مجموعين.'],
+      ['submit','Envoyer et consulter l’indice','صيفط وشوف المؤشر','Validez en ligne ou au centre de services aux citoyens. Consultez ensuite les critères du programme d’aide choisi.','أكد الطلب فالموقع ولا فمركز خدمات المواطنين. من بعد شوف المؤشر والشروط ديال الدعم اللي بغيتي.']
+    ]
+  },
+  cite: {
+    theme: 'school', title: ['Cité universitaire', 'الحي الجامعي'], scope: ['Vie étudiante', 'الحياة الجامعية'],
+    subtitle: ['Préparer une demande de logement étudiant auprès de l’ONOUSC.', 'وجد طلب السكن فالحي الجامعي.'],
+    url: 'https://www.onousc.ma/etudiant-marocain', service: 'https://logement.onousc.ma/', tags: 'hay jami3i l7ay cité universitaire campus internat logement sakan onousc السكن الجامعي الحي الجامعي ليحي',
+    facts: [[['Public', 'الفئة'], ['Étudiants marocains', 'الطلبة المغاربة']], [['Sélection', 'الانتقاء'], ['Critères sociaux', 'حسب الوضعية الاجتماعية']]],
+    steps: [
+      ['eligible','Vérifier les conditions','راجع الشروط','Vérifiez que vous résidez hors de la ville d’études, sans emploi, et que votre établissement supérieur public n’a pas d’internat.','تأكد بلي ساكن خارج المدينة فين كتقرا وما خدامش، وأن المؤسسة العمومية ديال التعليم العالي ديالك ما فيهاش داخلية.'],
+      ['date','Vérifier la campagne','شوف فترة التسجيل','Consultez l’année et les dates sur le portail. Notez la clôture de la campagne qui vous concerne.','شوف العام الجامعي وفترة الترشيح فالموقع وقيد آخر أجل اللي كينطبق عليك.'],
+      ['household','Préparer les renseignements sociaux','وجد المعلومات العائلية','Rassemblez les informations sur la situation de vos parents, leurs revenus et le nombre d’enfants à charge.','وجد الوضعية ديال الوالدين والمداخيل ديالهم وشحال من ولد كيتكلفو بيه.'],
+      ['submit','Déposer et suivre','دفع وتبع','Suivez la liste des pièces de la campagne. Gardez la preuve de candidature et consultez les consignes de la cité en cas d’admission.','تبع لائحة الوثائق ديال هاد العام. خبي ما يثبت الترشيح وإلا تقبلتي شوف تعليمات الحي.']
+    ]
+  },
+  restaurant: {
+    theme: 'school', title: ['Restaurant universitaire', 'المطعم الجامعي'], scope: ['Vie étudiante', 'الحياة الجامعية'], tool: 'meals',
+    subtitle: ['Prévoir les repas du mois et vérifier les heures de service.', 'حسب مصروف الماكلة فالشهر وشوف فوقاش كيحل المطعم.'],
+    url: 'https://www.onousc.ma/Acces-aux-restaurants-universitaires', tags: 'resto restau onousc mat3am makla repas ticket déjeuner diner الماكلة الريسطو المطعم تذكرة الغدا العشا',
+    facts: [[['Repas', 'الوجبة'], ['1,40 DH', '1,40 درهم']], [['Déjeuner', 'الغدا'], ['11 h – 14 h', 'من 11 حتى 14']], [['Dîner', 'العشا'], ['18 h – 21 h', 'من 18 حتى 21']]],
+    steps: [
+      ['locate','Vérifier l’accès','تأكد كيفاش تدخل','Demandez à la cité quel restaurant dessert votre établissement et quel justificatif présenter.','سول فالحي على المطعم اللي تابع للمؤسسة ديالك وشنو توري باش تدخل.'],
+      ['time','Choisir les jours de présence','اختار الأيام','Comptez les jours où vous mangerez sur place. Excluez les dimanches et jours fériés, puis vérifiez les horaires locaux.','حسب شحال من نهار غتاكل تما وحيد نهار الحد وأيام العطل الرسمية. تأكد من التوقيت فالمطعم ديالك.'],
+      ['amount','Prévoir le budget','حسب المصروف','Indiquez le nombre de jours et choisissez un ou deux repas par jour. Confirmez le tarif et le mode de paiement sur place.','دخل عدد الأيام واختار وجبة ولا جوج فالنهار. تأكد من الثمن وطريقة الخلاص فالمطعم.']
+    ]
+  },
+  massar: {
+    theme: 'school', title: ['Massar élève', 'مسار متمدرس'], scope: ['Scolarité', 'التمدرس'],
+    subtitle: ['Retrouver les notes, l’emploi du temps et les dates d’examen.', 'شوف النقط واستعمال الزمن والتواريخ ديال الامتحانات.'],
+    url: 'https://www.men.gov.ma/fr/', service: 'https://massarservice.men.gov.ma/moutamadris', tags: 'massar moutamadris motamadris notes résultats bulletin waliye no9at masar نقط مسار نتائج فروض ولي',
+    steps: [
+      ['account','Ouvrir le bon espace','دخل للفضاء المناسب','Utilisez Moutamadris pour votre compte élève. Pour le suivi par un parent, choisissez Massar Waliye sur le site du ministère.','إلا كنت تلميذ دخل لمتمدرس. إلا كنتي ولي الأمر اختار مسار ولي من موقع الوزارة.'],
+      ['login','Se connecter','دخل لحسابك','Préparez vos accès scolaires. En cas de blocage, demandez de l’aide à votre établissement.','وجد معلومات الدخول ديال المدرسة. إلا ما قدرتيش تدخل سول الإدارة ديال المؤسسة.'],
+      ['choices','Choisir la période','اختار الدورة','Vérifiez l’année et la période des notes. Signalez à l’établissement toute différence avec votre bulletin.','راجع العام والدورة ديال النقط. إلا كان شي فرق مع بيان النقط تاصل بالمؤسسة.'],
+      ['date','Noter le prochain examen','قيد الامتحان الجاي','Comparez l’emploi du temps et les examens programmés. Gardez la prochaine date ci-dessous.','قارن استعمال الزمن مع مواعيد الامتحانات وقيد أقرب تاريخ لتحت.']
+    ]
+  },
+  mutation: {
+    theme: 'road', title: ['Carte grise et vente', 'تحويل ملكية السيارة'], scope: ['Véhicule d’occasion', 'طوموبيل مستعملة'],
+    subtitle: ['Acheter ou vendre un véhicule déjà immatriculé au Maroc.', 'شري ولا بيع طوموبيل مسجلة فالمغرب وبدل الملكية.'],
+    url: 'https://www.narsa.ma/fr/lancement-du-portail-mutation-des-vehicules', service: 'https://www.mutationvehicule.ma/', tags: 'carte grise lacarte griza mutation véhicule achat vente occasion narsa tomobil sayara لاكارط كريز لكارط گريز بيع شرا طوموبيل نقل ملكية',
+    facts: [[['Série', 'الترقيم'], ['Normale', 'عادي']], [['Dépôt', 'الدفع'], ['Agence agréée', 'وكالة معتمدة']]],
+    steps: [
+      ['registration','Identifier le véhicule','تأكد من الطوموبيل','Comparez la carte grise avec les informations du véhicule et du vendeur. Vérifiez que le véhicule relève de la série normale.','قارن لاكارط گريز مع معلومات الطوموبيل والمول ديالها. شوف واش الترقيم عادي.'],
+      ['rights','Vérifier les oppositions','شوف واش كاين تعرض','En cas d’opposition, demandez la mainlevée à l’organisme qui l’a émise avant de déposer le dossier.','إلا كان تعرض على الطوموبيل، طلب رفع اليد من الجهة اللي دارتو قبل دفع الملف.'],
+      ['declare','Déclarer la transaction','صرحو بالبيع والشرا','Vendeur et acheteur complètent chacun leur partie sur le portail de mutation. Suivez les consignes de signature et de légalisation.','البايع والشاري كل واحد كيعمر الجزء ديالو فبوابة التحويل. تبعو تعليمات التوقيع وتصحيح الإمضاء.'],
+      ['deposit','Déposer dans les délais','دفع فالوقت','Préparez les pièces indiquées. La NARSA prévoit le dépôt en agence agréée Al Barid Bank ou Barid Cash dans les 30 jours après légalisation de la signature de vente. Gardez le récépissé.','وجد الوثائق المطلوبة. حسب نارسا دفع فوكالة معتمدة ديال البريد بنك ولا بريد كاش فـ30 يوم من تصحيح الإمضاء ديال البيع. خبي الوصل.']
+    ]
+  },
+  infractions: {
+    theme: 'road', title: ['Infractions routières', 'مخالفات السير'], scope: ['Permis à points', 'رخصة السياقة بالنقط'],
+    subtitle: ['Consulter les infractions et le solde de points auprès de la NARSA.', 'شوف المخالفات وشحال بقا ليك من نقطة فالبيرمي.'],
+    url: 'https://infractionsroutieres.narsa.gov.ma/', tags: 'narsa amende radar pv permis points mokhalafat gharama غرامة رادار مخالفات السير بلاكة النقط',
+    steps: [
+      ['login','Accéder au service NARSA','دخل لخدمة نارسا','Ouvrez directement le portail officiel. Utilisez le mode d’accès correspondant à votre situation.','دخل مباشرة للموقع الرسمي واختار طريقة الدخول المناسبة للحالة ديالك.'],
+      ['posting','Comparer les informations','قارن المعلومات','Consultez le relevé et le solde de points. Pour chaque avis, comparez la date et le véhicule avec vos documents.','شوف لائحة المخالفات ورصيد النقط. قارن التاريخ والطوموبيل فكل إشعار مع الأوراق ديالك.'],
+      ['pay','Vérifier les suites possibles','شوف شنو تقدر تدير','Pour un radar automatique, vérifiez si le portail propose le paiement. Consultez les instructions de l’avis en cas de désaccord.','إلا كانت مخالفة ديال الرادار شوف واش كاين الخلاص فالموقع. إلا ما متافقش مع المخالفة راجع التعليمات فالإشعار.'],
+      ['proof','Conserver le justificatif','خبي التوصيل','Après un règlement, gardez le reçu et vérifiez le statut avant tout nouveau paiement.','من بعد الخلاص خبي الوصل وشوف حالة المخالفة قبل ما تعاود تخلص.']
+    ]
+  },
+  autoroute: {
+    theme: 'road', title: ['Budget autoroute', 'مصاريف لوطوروت'], scope: ['Trajet en voiture', 'السفر بالطوموبيل'], tool: 'trip',
+    subtitle: ['Estimer le carburant et les péages, puis partager les frais.', 'حسب المازوط ولا ليصانص والپياج وقسم المصاريف.'],
+    url: 'https://www.adm.co.ma/fr/faq/comment-planifier-mon-voyage-a-lavance', service: 'https://www.admtrafic.ma/', tags: 'adm trafic autoroute jawaz péage carburant trajet essence diesel cout prix covoiturage lotoroute tri9 لوطوروت الطريق السيار جواز المازوط لصانص بياج',
+    steps: [
+      ['route','Définir le trajet','حدد الطريق','Repérez les échangeurs d’entrée et de sortie et la distance totale, retour compris si besoin.','حدد منين غتدخل وفين غتخرج وحسب المسافة كاملة، حتى الرجعة إلا كنتي غترجع.'],
+      ['amount','Relever les péages','شوف ثمن الپياج','Consultez ADM Trafic pour votre classe de véhicule. Additionnez les péages de tous les tronçons retenus.','شوف فـ ADM Trafic الثمن حسب الصنف ديال الطوموبيل وجمع الپياج ديال الطريق كاملة.'],
+      ['payment','Partager le budget','قسم المصاريف','Indiquez la consommation moyenne aux 100 km, le prix du litre et le nombre de personnes qui paient, conducteur inclus s’il participe.','دخل الاستهلاك فـ100 كلم وثمن اللتر وشحال من واحد غيخلص، حسب حتى السائق إلا كان مشارك.'],
+      ['time','Vérifier le trafic','تأكد من حالة الطريق','Avant de partir, consultez le trafic et les aires de service sur votre trajet.','قبل ما تشد الطريق شوف حركة السير وفين كاينين باحات الاستراحة.']
+    ]
+  },
+  vol: {
+    theme: 'road', title: ['Horaires des vols', 'مواقيت الطيارات'], scope: ['Aéroport', 'المطار'],
+    subtitle: ['Vérifier un départ ou une arrivée dans un aéroport marocain.', 'تأكد من وقت الإقلاع ولا الوصول فمطار مغربي.'],
+    url: 'https://www.onda.ma/mobile/Site-Mobile/Recherche', tags: 'onda aeroport avion vol tayara matar arrivée départ terminal horaire طيارة مطار رحلة إقلاع وصول',
+    steps: [
+      ['ticket','Relever le numéro de vol','قيد رقم الرحلة','Gardez la date, la compagnie et la référence du vol figurant sur le billet. Attention au changement de jour après minuit.','وجد التاريخ والشركة ورقم الرحلة اللي فالتذكرة. رد البال لتبديل النهار من بعد نص الليل.'],
+      ['place','Choisir le bon aéroport','اختار المطار الصحيح','Sur le site de l’ONDA, indiquez l’aéroport puis le départ ou l’arrivée. Sélectionnez la date et la tranche horaire.','فموقع المكتب الوطني للمطارات، اختار المطار ومن بعد الإقلاع ولا الوصول. حدد النهار والفترة ديال الوقت.'],
+      ['time','Confirmer avec la compagnie','تأكد مع الشركة','Repérez le bon vol dans les résultats. Avant le déplacement, revérifiez l’horaire et les consignes d’enregistrement auprès de la compagnie.','قلب على الرحلة ديالك فالنتائج. قبل ما تمشي، عاود تأكد من الوقت وتعليمات التسجيل مع شركة الطيران.']
+    ]
+  },
+  apostille: {
+    theme: 'papers', title: ['Apostille', 'الأبوستيل'], scope: ['Documents à l’étranger', 'وثائق للخارج'],
+    subtitle: ['Préparer un acte marocain demandé par une administration étrangère.', 'وجد وثيقة مغربية طلباتها منك إدارة فالخارج.'],
+    url: 'https://www.apostille.ma/fr/index.aspx', service: 'https://www.apostille.ma/fr/deposer_demande.aspx', tags: 'apostil apostille legalisation étranger convention la haye تصديق المصادقة ابوستيل ابوسطيل أبوستيل',
+    facts: [[['À préciser', 'حدد'], ['Pays destinataire', 'البلد اللي غتستعمل فيه الوثيقة']], [['Portée', 'الدور'], ['Origine de l’acte', 'مصدر الوثيقة']]],
+    steps: [
+      ['case','Confirmer la demande','تأكد شنو مطلوب','Demandez au destinataire quel acte présenter. Vérifiez sur le portail que le pays et le document relèvent de l’apostille.','سول الجهة اللي غتعطيها الوثيقة شنو بغات بالضبط. تأكد فالموقع واش البلد والوثيقة كيدخلو فالأبوستيل.'],
+      ['format','Identifier le document','حدد الوثيقة','Relevez l’autorité qui a signé ou légalisé l’acte. Précisez si vous présentez un original ou une copie légalisée.','شوف شكون وقّع الوثيقة ولا صادق عليها. حدد واش عندك الأصل ولا نسخة مصادق عليها.'],
+      ['register','Remplir la demande','عمر الطلب','Renseignez les coordonnées de la personne qui dépose, ajoutez les documents et indiquez le pays de destination.','دخل معلومات اللي غيدفع الطلب وزيد الوثائق وحدد البلد اللي غتستعمل فيه الأوراق.'],
+      ['office','Repérer le guichet compétent','شوف فين تدفع','Suivez les indications du portail pour le dépôt auprès de l’autorité compétente. Conservez la référence pour vérifier l’apostille délivrée.','تبع تعليمات البوابة باش تدفع عند الجهة المختصة. خبي المرجع باش تقدر تتأكد من الأبوستيل ملي تخرج.']
+    ]
+  },
+  nationalite: {
+    theme: 'papers', title: ['Certificat de nationalité', 'شهادة الجنسية'], scope: ['Justice', 'العدل'],
+    subtitle: ['Demander et suivre une attestation de nationalité marocaine d’origine.', 'طلب شهادة الجنسية المغربية الأصلية وتبع الملف ديالك.'],
+    url: 'https://nationalitemarocaine.justice.gov.ma/Pages', tags: 'nationalite certificat marocain jinsia jinsiya جنسية مغربية الجنسية شهادة',
+    facts: [[['Suivi', 'التتبع'], ['N° de demande et date de naissance', 'رقم الطلب وتاريخ الازدياد']]],
+    steps: [
+      ['case','Identifier le service','تأكد من الخدمة','Vérifiez que le destinataire demande bien un certificat de nationalité d’origine. Ouvrez une nouvelle demande sur le portail de la Justice.','تأكد باللي طلبو منك شهادة الجنسية الأصلية. حل طلب جديد فبوابة وزارة العدل.'],
+      ['papers','Comparer avec les pièces','راجع الوثائق','Suivez les rubriques du formulaire. Vérifiez l’orthographe des noms et la date de naissance sur vos documents avant de confirmer.','تبع الخانات ديال الاستمارة. قارن السميات وتاريخ الازدياد مع الوثائق قبل ما تأكد.'],
+      ['track','Suivre la demande','تبع الطلب','Conservez le numéro attribué. Dans le suivi, saisissez-le avec la date de naissance de la personne concernée.','خبي رقم الطلب. فخانة التتبع دخل هاد الرقم مع تاريخ الازدياد ديال المعني بالأمر.']
+    ]
+  },
+  mahakim: {
+    theme: 'papers', title: ['Suivi au tribunal', 'تتبع ملف فالمحكمة'], scope: ['Justice', 'العدل'],
+    subtitle: ['Retrouver un dossier et sa prochaine audience sur Mahakim.', 'قلب على الملف ديالك ووقت الجلسة الجاية فبوابة محاكم.'],
+    url: 'https://www.mahakim.ma/suivi/dossier-suivi', tags: 'mahakim ma7akim mahkama justice audience affaire tribunal dossier plainte محاكم قضية قضايا المحكمة جلسة ملف',
+    facts: [[['Référence', 'المرجع'], ['Numéro, code, année', 'الرقم والرمز والسنة']]],
+    steps: [
+      ['format','Choisir la recherche','اختار نوع البحث','Sur Mahakim, distinguez le dossier, le procès-verbal, la plainte et le tableau des audiences.','فبوابة محاكم فرق بين الملف والمحضر والشكاية وجدول الجلسات.'],
+      ['posting','Reprendre la référence complète','نقل المرجع كامل','Recopiez séparément le numéro, le code et l’année tels qu’ils figurent sur le document du tribunal.','نقل الرقم والرمز والسنة كل واحد فخانتو كيف مكتوب فالوثيقة ديال المحكمة.'],
+      ['office','Sélectionner le tribunal','اختار المحكمة','Attendez le chargement de la liste après la saisie de la référence. Vérifiez s’il faut chercher en première instance ou en appel.','تسنى حتى تبان لائحة المحاكم من بعد إدخال المرجع. تأكد واش الملف فالمحكمة الابتدائية ولا فالاستئناف.'],
+      ['date','Vérifier la prochaine audience','شوف الجلسة الجاية','Comparez la date affichée à la convocation. En cas de différence ou de résultat vide, contactez le greffe.','قارن التاريخ مع الاستدعاء. إلا كان فرق ولا ما بان والو تاصل بكتابة الضبط.']
+    ]
+  },
+  propriete: {
+    theme: 'rights', title: ['Certificat de propriété', 'شهادة الملكية'], scope: ['Conservation foncière', 'المحافظة العقارية'],
+    subtitle: ['Commander, suivre et vérifier un certificat auprès de l’ANCFCC.', 'طلب شهادة الملكية وتبعها وتأكد منها فموقع المحافظة العقارية.'],
+    url: 'https://www.ancfcc.gov.ma/', tags: 'ancfcc titre foncier conservation terrain maison milkiya mohafada ملكية رسم عقاري دار أرض تحفيظ المحافظة العقارية',
+    steps: [
+      ['format','Choisir le certificat','اختار الشهادة','Dans les services en ligne, repérez « Certificat de propriété ». Le plan cadastral est un service distinct.','فالخدمات الإلكترونية قلب على شهادة الملكية. التصميم العقاري عندو خدمة بوحدو.'],
+      ['posting','Préparer les références','وجد المراجع','Gardez le titre foncier à portée de main. Comparez chaque élément de sa référence avec les champs de la commande.','خلي الرسم العقاري حداك وقارن كل جزء من المرجع مع الخانة ديالو فالطلب.'],
+      ['payment','Vérifier la commande','راجع الطلب','Relisez vos coordonnées et le montant affiché avant de payer. Conservez le code de suivi en lieu sûr.','راجع معلومات التواصل والثمن قبل ما تخلص. خبي كود التتبع فبلاصة آمنة.'],
+      ['proof','Télécharger et vérifier','نزل وتأكد','Utilisez « Suivre » pour récupérer le document et « Vérifier » pour contrôler son authenticité.','دخل للتتبع باش تنزل الوثيقة ومن بعد لخدمة التحقق باش تتأكد من صحتها.']
+    ]
+  },
+  consommateur: {
+    theme: 'rights', title: ['Litige avec un vendeur', 'مشكل مع البايع'], scope: ['Consommation', 'الاستهلاك'],
+    subtitle: ['Déposer et suivre une réclamation de consommateur après un achat.', 'دفع شكاية ديال المستهلك من بعد الشرا وتبعها.'],
+    url: 'https://www.mcinet.gov.ma/fr/content/reclamations', service: 'https://reclamation.khidmat-almostahlik.ma/', tags: 'remboursement garantie retour achat arnaque vendeur colis ecommerce khidmat mostahlik plainte consommateur شكاية المستهلك ضمان شرا سلعة تعويض توصيل',
+    steps: [
+      ['case','Choisir le bon guichet','اختار الخدمة المناسبة','Pour un achat, ouvrez la réclamation consommateur. Pour un problème avec une administration publique, consultez plutôt le guide Chikaya.','إلا كان المشكل فشرا شي حاجة دخل لشكاية المستهلك. إلا كان مع إدارة عمومية شوف دليل شكاية.'],
+      ['proof','Garder les preuves utiles','جمع ما يثبت الشرا','Préparez la date, le nom du vendeur, le reçu ou la commande et les échanges utiles. Masquez les données bancaires inutiles.','وجد التاريخ وسمية البايع والوصل ولا الطلبية والمراسلات المهمة. غطي المعلومات البنكية اللي ما محتاجينهاش.'],
+      ['send','Décrire le problème','شرح المشكل','Indiquez ce que vous avez acheté, ce qui s’est passé et la solution souhaitée. Vérifiez vos coordonnées avant l’envoi.','كتب شنو شريتي وشنو وقع وشنو الحل اللي باغي. راجع معلومات التواصل قبل الإرسال.'],
+      ['follow','Suivre la réponse','تبع الجواب','Gardez le numéro attribué pour consulter le traitement de la réclamation auprès du service auquel elle est transmise.','احتافظ برقم الشكاية باش تتبعها عند الجهة اللي تحولات ليها.']
+    ]
+  },
+  entreprise: {
+    theme: 'work', title: ['Fiche d’entreprise', 'معلومات على شركة'], scope: ['Registre du commerce', 'السجل التجاري'],
+    subtitle: ['Retrouver une entreprise et ses documents sur DirectInfo.', 'قلب على شركة والوثائق ديالها فـ DirectInfo ديال OMPIC.'],
+    url: 'https://www.directinfo.ma/', tags: 'rc ice registre commerce ompic société entreprise directinfo statuts fournisseur charika شركة مقاولة سجل تجاري مورد',
+    steps: [
+      ['posting','Chercher la raison sociale','قلب بالسمية القانونية','Relevez le nom exact sur le devis ou la facture. Utilisez les mots distinctifs dans la recherche OMPIC.','شوف السمية القانونية فالديفي ولا الفاتورة. قلب بالكلمات اللي كتميزها فموقع المكتب.'],
+      ['identity','Écarter les homonymes','فرق بين السميات المتشابهة','Comparez les références disponibles avec celles du vendeur avant de choisir une entreprise. En cas de doute, demandez-lui ses références complètes.','قارن المراجع المتوفرة مع ديال البايع قبل ما تختار الشركة. إلا شكّيتي طلب منو المراجع كاملة.'],
+      ['format','Choisir le bon document','اختار الوثيقة','Distinguez la fiche légale, les statuts et les documents financiers. Vérifiez la période couverte et le tarif avant de commander.','فرق بين البطاقة القانونية والنظام الأساسي والوثائق المالية. تأكد من الفترة والثمن قبل الطلب.']
+    ]
+  },
+  nom: {
+    theme: 'work', title: ['Certificat négatif', 'الشهادة السلبية'], scope: ['Création d’entreprise', 'تأسيس شركة'],
+    subtitle: ['Réserver un nom commercial auprès de l’OMPIC.', 'حجز السمية التجارية ديال المشروع عند OMPIC.'],
+    url: 'https://www.ompic.ma/fr/rcc/faq-rcc', service: 'https://nc.directentreprise.ma/', tags: 'certificat negatif dénomination nom commercial enseigne creation entreprise ompic société directentreprise تأسيس شركة مقاولة الاسم التجاري شهادة سلبية',
+    facts: [[['Réservation initiale', 'الحجز الأول'], ['3 mois à compter de la délivrance', '3 شهور من نهار الإصدار']]],
+    steps: [
+      ['eligible','Vérifier la nature de l’activité','شوف نوع النشاط','Vérifiez auprès de l’OMPIC que l’activité relève du registre du commerce. Préparez la dénomination ou l’enseigne à réserver.','تأكد مع المكتب باللي النشاط كيدخل فالسجل التجاري. وجد اسم الشركة ولا اسم المحل اللي باغي تحجز.'],
+      ['choices','Préparer des variantes','وجد اقتراحات','Repérez les noms proches et prévoyez des alternatives. Seule la réponse officielle confirme la disponibilité.','قلب على السميات اللي كتشبه لاقتراحك ووجد بدائل. الجواب الرسمي هو اللي كيأكد واش الاسم متوفر.'],
+      ['pay','Déposer sur DirectEntreprise','دفع فالمنصة','Vérifiez la graphie du nom et l’activité, puis suivez les instructions de dépôt et de paiement de la plateforme.','راجع الكتابة ديال الاسم والنشاط وتبع مراحل الدفع والخلاص فالمنصة.'],
+      ['date','Surveiller la date de fin','رد البال لتاريخ السالية','À réception, relevez la date d’expiration sur le certificat pour poursuivre l’immatriculation. Réserver le nom ne termine pas la création.','ملي توصلك الشهادة قيد تاريخ السالية باش تكمل التسجيل فالسجل التجاري. حجز الاسم غير مرحلة من التأسيس.']
+    ]
+  }
+};
+for (const [id, guide] of Object.entries(services)) guides[id] = { review: decemberReview, ...guide };
