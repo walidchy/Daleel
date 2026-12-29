@@ -35,6 +35,7 @@
   <script defer src="guides.js"></script>
   <script defer src="services.js"></script>
   <script defer src="tools.js"></script>
+  <script defer src="planner.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -123,6 +124,8 @@
 <header>
   <a class="brand" href="#" dir="ltr"><img src="mark.svg" width="40" height="40" alt=""><span>Daleel</span><span lang="ary">دليل</span></a>
   <div>
+    <button id="emergency" type="button"><svg aria-hidden="true"><use href="#i-phone"/></svg><span data-key="emergency"></span></button>
+    <button id="folder" type="button" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-folder-open"/></svg><span data-key="folder"></span><b id="size" hidden></b></button>
     <button id="light" type="button"><svg aria-hidden="true"><use href="#i-moon"/></svg></button>
     <button id="language" type="button"><svg aria-hidden="true"><use href="#i-languages"/></svg><span></span></button>
   </div>
@@ -133,23 +136,43 @@
   <div id="content">
     <p id="offline" role="status" hidden><svg aria-hidden="true"><use href="#i-wifi-off"/></svg><span data-key="offline"></span></p>
     <p id="lost" role="status" data-key="lost" hidden></p>
-    <a id="back" href="#" hidden><svg aria-hidden="true"><use href="#i-arrow-left"/></svg><span data-key="back"></span></a>
-    <div class="titles">
-      <h1 tabindex="-1"><span data-key="title">Quelle démarche ?</span></h1>
-      <p id="other-title"></p>
-      <p id="subtitle" data-key="subtitle"></p>
+    <div class="guide-nav" hidden>
+      <a id="back" href="#"><svg aria-hidden="true"><use href="#i-arrow-left"/></svg><span data-key="back"></span></a>
+      <button type="button" id="pin"><svg aria-hidden="true"><use href="#i-bookmark"/></svg><span></span></button>
+    </div>
+    <div class="intro">
+      <div class="titles">
+        <h1 tabindex="-1"><span data-key="title">Quelle démarche ?</span></h1>
+        <p id="other-title"></p>
+        <p id="subtitle" data-key="subtitle"></p>
+        <div class="search"><svg aria-hidden="true"><use href="#i-search"/></svg><input id="query" type="search" autocomplete="off" dir="auto"></div>
+      </div>
+      <aside id="journeys" aria-labelledby="journeys-title">
+        <div class="journey-head">
+          <svg aria-hidden="true"><use href="#i-route"/></svg>
+          <h2 id="journeys-title" data-key="journeys"></h2>
+          <button type="button" id="expand" aria-expanded="false" aria-controls="paths"><svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+        </div>
+        <div id="paths"></div>
+      </aside>
     </div>
     <div id="directory">
-      <div class="search"><svg aria-hidden="true"><use href="#i-search"/></svg><input id="query" type="search" autocomplete="off" dir="auto"></div>
-      <div id="themes" role="group"></div>
+      <div class="toolbar">
+        <div id="themes" role="group"></div>
+        <div class="view">
+          <span id="results" role="status"></span>
+          <button type="button" id="layout"><svg aria-hidden="true"><use href="#i-list-ordered"/></svg><span></span></button>
+        </div>
+      </div>
       <section id="dates" aria-labelledby="dates-title" hidden>
         <h2 id="dates-title" data-key="upcoming"></h2>
         <ul></ul>
       </section>
       <div id="cards"></div>
       <p id="empty" role="status" data-key="empty" hidden></p>
+      <button type="button" id="restore" data-key="clearFilters" hidden></button>
       <section id="numbers" aria-labelledby="numbers-title">
-        <h2 id="numbers-title" data-key="urgent"></h2>
+        <h2 tabindex="-1" id="numbers-title" data-key="urgent"></h2>
         <ul></ul>
       </section>
     </div>
@@ -217,10 +240,31 @@
         <p id="recovery" data-key="recovery"></p>
         <a data-key="home" href="https://www.passeport.ma/" target="_blank" rel="noopener noreferrer"></a>
       </details>
+      <section id="related" hidden><h2 data-key="related"></h2><div></div></section>
       <p id="caution" data-key="caution"></p>
     </div>
     <footer><span data-key="notice"></span> <span id="storage"></span></footer>
   </div>
 </main>
+<dialog id="planner" aria-labelledby="plan-title" aria-describedby="plan-hint">
+  <div class="plan-head">
+    <svg aria-hidden="true"><use href="#i-folder-open"/></svg>
+    <h2 id="plan-title" tabindex="-1"></h2>
+    <button id="close" type="button"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+  <p id="plan-hint"></p>
+  <div id="plan-summary" hidden>
+    <span></span><strong></strong>
+    <progress max="1" aria-hidden="true"></progress>
+  </div>
+  <div id="plan-items"></div>
+  <div class="plan-actions">
+    <button id="add-plan" type="button"></button>
+    <button id="export-plan" type="button"><svg aria-hidden="true"><use href="#i-download"/></svg><span data-key="sheet"></span></button>
+    <button id="export-dates" type="button"><svg aria-hidden="true"><use href="#i-calendar-check"/></svg><span data-key="agenda"></span></button>
+    <button id="browse" type="button" data-key="discover"></button>
+  </div>
+  <p id="plan-note" role="status"></p>
+</dialog>
 </body>
 </html>

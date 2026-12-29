@@ -294,3 +294,26 @@ const general = {
   caution: ['Utilisez le site officiel pour vos données personnelles. Daleel garde uniquement vos choix sur cet appareil.', 'دخل المعلومات الشخصية غير فالموقع الرسمي. دليل كيحفظ غير الاختيارات ديالك فهاد الجهاز.'],
   notice: ['Guide indépendant. Vérifiez les informations sur le site officiel.', 'دليل مستقل. تأكد من المعلومات فالموقع الرسمي.']
 };
+
+Object.assign(general, {
+  emergency: ['Urgences', 'الطوارئ'],
+  folder: ['Mon dossier', 'الملف ديالي'],
+  journeys: ['Parcours guidés', 'مسارات خطوة بخطوة'],
+  discover: ['Choisir un parcours', 'اختار مسار'],
+  related: ['Guides utiles', 'أدلة تقدر تحتاجها'],
+  pin: ['Ajouter au dossier', 'زيد للملف'],
+  pinned: ['Dans mon dossier', 'فالملف ديالي'],
+  remove: ['Retirer du dossier', 'حيد من الملف'],
+  close: ['Fermer', 'سد'],
+  sheet: ['Mes listes (.txt)', 'اللوائح ديالي (.txt)'],
+  agenda: ['Mes dates (.ics)', 'التواريخ ديالي (.ics)'],
+  planHint: ['Retrouvez la prochaine étape de chaque démarche. Retirer un guide conserve ses dates et ses cases cochées.', 'شوف شنو باقي فكل مسطرة. إلا حيدتي دليل من الملف، التواريخ والعلامات ديالو كيبقاو.'],
+  planEmpty: ['Ajoutez un guide depuis sa page ou préparez plusieurs démarches en choisissant un parcours.', 'زيد دليل من الصفحة ديالو ولا اختار مسار باش توجد عدة مساطر مرة وحدة.'],
+  progress: ['Étapes terminées', 'المراحل اللي كملتي'],
+  pick: ['Cochez les guides utiles dans votre cas.', 'علم على الأدلة اللي محتاج فالحالة ديالك.'],
+  noNew: ['Ouvrir mon dossier', 'حل الملف ديالي'],
+  include: ['Ajouter au dossier', 'زيد للملف'],
+  compact: ['Liste', 'لائحة'],
+  gallery: ['Portes', 'أبواب'],
+  clearFilters: ['Voir tous les guides', 'شوف الأدلة كاملة'],
+});

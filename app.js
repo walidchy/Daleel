@@ -5,7 +5,8 @@ const kinds = ['first', 'renew', 'local', 'abroad'];
 const people = ['adult', 'protected'];
 const storageKey = 'daleel.passport.v1';
 const listKey = (id = current) => id === 'passport' ? state.kind + '-' + state.guardian : id;
-let state = { kind: 'first', guardian: 'adult', lang: 'fr', checked: [], lists: {}, dates: {} };
+let state = { kind: 'first', guardian: 'adult', lang: 'fr', checked: [], lists: {}, dates: {}, plan: [], compact: false };
+let afterHome;
 let pendingOnly = false;
 let theme = 'every';
 let copyTimer;
@@ -27,6 +28,8 @@ try {
       lang: saved.lang,
       checked: [...new Set(saved.checked.filter(item => typeof item === 'string'))],
       lists: Object.fromEntries(Object.entries(saved.lists).filter(([, items]) => Array.isArray(items))),
+      plan: planOf(saved),
+      compact: saved.compact === true,
       dates: datesOf(saved)
     };
   }
@@ -38,6 +41,7 @@ let current;
 const isPassport = () => current === 'passport';
 
 function enter(slug) {
+  if (byId('planner').open) byId('planner').close();
   refresh();
   current = Object.hasOwn(guides, slug) ? slug : null;
   pendingOnly = false;
@@ -45,7 +49,10 @@ function enter(slug) {
   document.querySelector('.guide details').open = false;
   render();
   byId('lost').hidden = !slug || !!current || slug === 'main-content';
-  if (slug !== 'main-content') {
+  if (!current && afterHome) {
+    afterHome();
+    afterHome = null;
+  } else if (slug !== 'main-content') {
     window.scrollTo(0, 0);
     document.querySelector('h1').focus({ preventScroll: true });
   }
@@ -69,20 +76,32 @@ function route() {
 }
 
 function normalize(value) {
-  return value.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').trim();
+  return value.toLowerCase().normalize('NFD').replace(/[\p{M}ـ]/gu, '').replace(/ى/g, 'ي')
+    .replace(/[’'.,/–-]+/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+// Keep the meaningful words in everyday French and Darija queries.
+const fillers = new Set('je veux mon ma mes le la les l des de du d un une pour comment faire obtenir بغيت نخرج ديال كيفاش ندير باش ديالي bghit brit dyal kifach kifax ndir nkhrej'.split(' '));
+function searchTerms(query) {
+  const words = normalize(query).split(' ');
+  const specific = words.filter(word => !fillers.has(word));
+  return specific.length ? specific : words;
 }
 
 // Words search every guide. Without any, the chosen theme decides.
 function filterCards() {
   const query = byId('query');
   query.dir = query.value ? 'auto' : document.documentElement.dir;
-  const terms = normalize(query.value).split(/\s+/);
+  const terms = searchTerms(query.value);
   const chosen = query.value.trim() ? 'every' : theme;
   for (const card of byId('cards').children) {
     card.hidden = !(chosen === 'every' || chosen === card.dataset.theme) || !terms.every(term => card.dataset.search.includes(term));
   }
   for (const button of byId('themes').children) button.setAttribute('aria-pressed', String(button.value === chosen));
-  byId('empty').hidden = !!byId('cards').querySelector('a:not([hidden])');
+  const total = byId('cards').querySelectorAll('a:not([hidden])').length;
+  byId('empty').hidden = !!total;
+  byId('results').textContent = local([`${total} guide${total === 1 ? '' : 's'}`, `${total} ${total > 2 && total < 11 ? 'أدلة' : 'دليل'}`]);
+  byId('restore').hidden = !!total;
 }
 
 function renderThemes() {
@@ -137,7 +156,27 @@ function progressOf(id) {
   return { count: keys.filter(key => checked.includes(key)).length, total: keys.length };
 }
 
+function renderLayout() {
+  byId('cards').classList.toggle('compact', state.compact);
+  byId('layout').querySelector('use').setAttribute('href', state.compact ? '#i-grid' : '#i-list-ordered');
+  byId('layout').querySelector('span').textContent = t(state.compact ? 'gallery' : 'compact');
+}
+byId('layout').onclick = () => {
+  refresh();
+  state.compact = !state.compact;
+  store();
+  renderLayout();
+};
+byId('restore').onclick = () => {
+  byId('query').value = '';
+  theme = 'every';
+  filterCards();
+  byId('query').focus();
+};
+
 function renderDirectory() {
+  renderJourneys();
+  renderLayout();
   byId('query').placeholder = t('search');
   byId('query').setAttribute('aria-label', t('search'));
   byId('cards').replaceChildren(...Object.entries(guides).map(([id, guide]) => {
@@ -184,11 +223,11 @@ document.querySelector('.skip-link').onclick = event => {
 };
 
 const local = pair => pair[state.lang === 'fr' ? 0 : 1];
-function t(key) {
-  const guide = guides[current];
+function t(key, id = current) {
+  const guide = guides[id];
   const step = guide?.steps?.find(row => row[0] === key);
   if (step) return local(step.slice(1, 3));
-  return local(guide?.[key] || (!isPassport() && general[key]) || copy[key] || general[key]);
+  return local(guide?.[key] || (id !== 'passport' && general[key]) || copy[key] || general[key]);
 }
 
 function requirements(id = current) {
@@ -208,9 +247,9 @@ function requirements(id = current) {
   return rows;
 }
 
-function profileText() {
-  if (!isPassport()) return t('scope');
-  return [t(state.kind), t(state.guardian)].join(' · ');
+function profileText(id = current) {
+  if (id !== 'passport') return t('scope', id);
+  return [t(state.kind, id), t(state.guardian, id)].join(' · ');
 }
 
 function updateFilter() {
@@ -232,6 +271,7 @@ function refresh() {
     const saved = readRecord();
     state.lists = { ...state.lists, ...Object.fromEntries(Object.entries(saved?.lists || {}).filter(([, items]) => Array.isArray(items))) };
     state.dates = { ...state.dates, ...datesOf(saved) };
+    if (saved) state.plan = planOf(saved);
   } catch {
     persistent = false;
   }
@@ -298,7 +338,11 @@ function render() {
   });
   document.body.dataset.guide = current || '';
   byId('directory').hidden = !!current;
-  byId('back').hidden = !current;
+  document.querySelector('.guide-nav').hidden = !current;
+  document.querySelector('.search').hidden = !!current;
+  byId('journeys').hidden = !!current;
+  renderPin();
+  renderRelated();
   byId('doorway').hidden = !current;
   document.querySelector('.guide').hidden = !current;
   byId('other-title').hidden = !current;
@@ -452,18 +496,32 @@ byId('forget').onclick = () => {
   keepDate('');
   byId('day').focus();
 };
-byId('calendar').onclick = () => {
-  const { title, deadline } = guides[current];
-  const date = state.dates[current];
-  const url = byId('content').querySelector('.source a').href;
+function eventFor(id) {
+  const { title, deadline, url, service } = guides[id];
+  const date = state.dates[id];
   const yearly = !!deadline && date === nextYearly(deadline, date);
-  save(calendarFile({ id: current, date, title: 'Daleel · ' + local(title), text: checklistText(), url, yearly }), 'text/calendar', `daleel-${current}.ics`);
+  return { id, date, title: 'Daleel · ' + local(title), text: checklistText(id), url: service || url, yearly };
+}
+byId('calendar').onclick = () => {
+  save(calendarFile(eventFor(current)), 'text/calendar', `daleel-${current}.ics`);
 };
 
 function syncProgress(event) {
   if (!persistent || (event.key !== storageKey && event.key !== null)) return;
-  if (event.key === null) Object.assign(state, { lists: {}, dates: {} });
+  if (event.key === null || event.newValue === null) Object.assign(state, { lists: {}, dates: {}, plan: [] });
   refresh();
+  renderPin();
+  if (byId('planner').open) {
+    if (!choosing) showPlan();
+    else {
+      for (const input of byId('plan-items').querySelectorAll('input')) {
+        input.disabled = state.plan.includes(input.value);
+        if (input.disabled) input.checked = true;
+        input.nextElementSibling.querySelector('small').textContent = input.disabled ? t('pinned') : local(guides[input.value].subtitle);
+      }
+      updateSelection();
+    }
+  }
   if (!current) return renderDirectory();
   renderReminder();
   const saved = state.lists[listKey()] || [];
@@ -521,21 +579,24 @@ byId('reset').onclick = () => {
   }
 };
 byId('print').onclick = () => window.print();
-function checklistText() {
-  const rows = requirements().map(([key, detail]) =>
-    `${state.checked.includes(key) ? '[x]' : '[ ]'} ${t(key)} — ${detail}`
+function checklistText(id = current) {
+  const guide = guides[id];
+  const checked = state.lists[listKey(id)] || [];
+  const rows = requirements(id).map(([key, detail]) =>
+    `${checked.includes(key) ? '[x]' : '[ ]'} ${t(key, id)} — ${detail}`
   );
   return [
-    'Daleel · ' + t('title'),
-    t('subtitle'),
-    profileText(),
-    ...(guides[current].facts || []).map(([name, value]) => local(name) + ' : ' + local(value)),
-    ...(state.dates[current] ? [t('dateLabel') + ' : ' + local(longDate(state.dates[current]))] : []),
-    state.checked.length + ' / ' + rows.length,
+    'Daleel · ' + t('title', id),
+    t('subtitle', id),
+    profileText(id),
+    ...(guide.facts || []).map(([name, value]) => local(name) + ' : ' + local(value)),
+    ...(state.dates[id] ? [t('dateLabel', id) + ' : ' + local(longDate(state.dates[id]))] : []),
+    progressOf(id).count + ' / ' + rows.length,
     '', ...rows, '',
-    t('notice'),
-    t('review'),
-    document.querySelector('.source a').href
+    t('notice', id),
+    t('review', id),
+    guide.url,
+    ...(guide.service ? [guide.service] : [])
   ].join('\n');
 }
 
@@ -578,6 +639,7 @@ byId('copy').onclick = async () => {
     status.textContent = t('copyLabel');
   }, 1800);
 };
+initPlanner();
 route();
 
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
