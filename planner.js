@@ -109,7 +109,7 @@ function showPlan(path = null) {
   byId('plan-note').textContent = t(persistent ? 'saved' : 'temporary');
   byId('plan-summary').hidden = !!path || !state.plan.length;
   byId('add-plan').hidden = !path;
-  byId('export-plan').hidden = !!path || !state.plan.length;
+  byId('send-plan').hidden = byId('export-plan').hidden = !!path || !state.plan.length;
   byId('export-dates').hidden = !!path || !state.plan.some(id => datesFor(id).length);
   byId('browse').hidden = !!path;
   byId('clear-device').hidden = !!path || (!state.plan.length && !Object.values(state.dates).some(Boolean)
@@ -192,6 +192,7 @@ function initPlanner() {
   };
   byId('close').onclick = () => modal.close();
   modal.onclose = () => {
+    if (modal.open) return;
     choosing = null;
     byId('plan-items').replaceChildren();
   };

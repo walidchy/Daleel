@@ -38,6 +38,8 @@
   <script defer src="letters.js"></script>
   <script defer src="planner.js"></script>
   <script defer src="key.js"></script>
+  <script defer src="qrcode.js"></script>
+  <script defer src="transfer.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -312,10 +314,33 @@
     <button id="add-plan" type="button"></button>
     <button id="export-plan" type="button"><svg aria-hidden="true"><use href="#i-download"/></svg><span data-key="sheet"></span></button>
     <button id="export-dates" type="button"><svg aria-hidden="true"><use href="#i-calendar-check"/></svg><span data-key="agenda"></span></button>
+    <button id="send-plan" type="button" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-send"/></svg><span data-key="sendPlan"></span></button>
     <button id="browse" type="button" data-key="discover"></button>
   </div>
   <p id="plan-note" role="status"></p>
   <button id="clear-device" type="button" data-key="clearDevice"></button>
+</dialog>
+<dialog id="transfer" class="sheet" aria-labelledby="transfer-title" aria-describedby="transfer-info">
+  <div class="plan-head">
+    <h2 id="transfer-title" data-key="sendPlan" tabindex="-1"></h2>
+    <button type="button" class="dismiss" id="transfer-close"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+  <p data-key="shareIntro" id="transfer-info"></p>
+  <details id="transfer-selection">
+    <summary><span data-key="shareSelection"></span><b id="transfer-count"></b></summary>
+    <div id="transfer-list"></div>
+  </details>
+  <div id="transfer-output">
+    <canvas id="transfer-code" aria-hidden="true"></canvas>
+    <p data-key="scanPlan" id="transfer-scan"></p>
+    <input id="transfer-link" type="text" readonly dir="ltr">
+    <div class="plan-actions">
+      <button type="button" id="transfer-copy" data-key="linkCopy"></button>
+      <button type="button" id="transfer-save" data-key="shareFile"></button>
+      <button type="button" id="transfer-native" data-key="shareNative" hidden></button>
+    </div>
+  </div>
+  <p id="transfer-status" role="status"></p>
 </dialog>
 </body>
 </html>

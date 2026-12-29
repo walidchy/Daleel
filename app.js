@@ -43,13 +43,18 @@ const isPassport = () => current === 'passport';
 function enter(slug) {
   for (const dialog of document.querySelectorAll('dialog[open]')) dialog.close();
   refresh();
+  const shared = readLink(slug);
   current = Object.hasOwn(guides, slug) ? slug : null;
   pendingOnly = false;
   state.checked = state.lists[listKey()] || [];
   byId('help').open = false;
   render();
-  byId('lost').hidden = !slug || !!current || slug === 'main-content';
-  if (!current && afterHome) {
+  byId('lost').hidden = !!shared || !slug || !!current || slug === 'main-content';
+  if (shared) {
+    showPlan(shared);
+    // Keep the shared selection out of later guide navigation and reloads.
+    history.replaceState(history.state, '', location.pathname + location.search);
+  } else if (!current && afterHome) {
     afterHome();
     afterHome = null;
   } else if (slug !== 'main-content') {
@@ -563,6 +568,9 @@ function syncProgress(event) {
   if (event.key === null || event.newValue === null) Object.assign(state, { lists: {}, dates: {}, plan: [] });
   refresh();
   renderPin();
+  if (byId('transfer').open && [...byId('transfer-list').querySelectorAll('input')].some(box => !state.plan.includes(box.value))) {
+    byId('transfer').close();
+  }
   if (byId('planner').open) {
     if (!choosing) showPlan();
     else {
@@ -671,7 +679,7 @@ async function copyText(text, trigger) {
       field.setAttribute('readonly', '');
       field.style.position = 'fixed';
       field.style.opacity = '0';
-      document.body.append(field);
+      (trigger.closest('dialog') || document.body).append(field);
       try {
         field.select();
         if (!document.execCommand('copy')) throw new Error('Copy failed');
@@ -717,4 +725,5 @@ function renderContacts() {
 initDraft();
 initPlanner();
 initKey();
+initTransfer();
 route();

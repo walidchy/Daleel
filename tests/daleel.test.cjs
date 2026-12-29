@@ -13,7 +13,7 @@ let browser;
 
 // A static host that answers unknown addresses with 404.html, as the public one does.
 const server = http.createServer((req, res) => {
-  const name = req.url === '/' ? 'index.html' : req.url.split('?')[0].slice(1);
+  const name = req.url.split('?')[0].slice(1) || 'index.html';
   const type = types[/^(?:fonts\/)?[a-z0-9-]+\.([a-z0-9]+)$/.exec(name)?.[1]];
   const known = type && fs.existsSync(path.join(root, name));
   res.writeHead(known ? 200 : 404, {'Content-Type': known ? type : 'text/html'});
@@ -610,4 +610,63 @@ test('offline Darija answers skip completed registrations and the chosen guide o
   await p.click('#plan-items a');
   await p.waitForSelector('body[data-guide=aides]');
   assert.equal(await p.locator('dialog[open]').count(),0);
+});
+
+test('a selective QR link transfers only guide IDs and requires confirmation on a fresh device', async t => {
+  const p = await open(t);
+  await p.goto(app+'?private=tracking#passport');
+  await p.selectOption('#kind','renew');
+  await p.check('#items input[value=identity]');
+  await p.fill('#day','2030-05-09');
+  await p.click('#pin');
+  await home(p);
+  await p.click('[data-path=social]');
+  await p.click('#add-plan');
+  await p.click('#send-plan');
+  await p.click('#transfer-selection summary');
+  await p.uncheck('#transfer-list input[value=rsu]');
+  const href = await p.inputValue('#transfer-link');
+  assert.equal(href,app+'#liste1=AQN');
+  const [file] = await Promise.all([p.waitForEvent('download'), p.click('#transfer-save')]);
+  assert.equal(file.suggestedFilename(),'daleel-qr.png');
+  const data = fs.readFileSync(await file.path());
+  assert.equal(data.toString('hex',0,8),'89504e470d0a1a0a');
+  for (const id of ['passport','rnp','aides']) await p.uncheck('#transfer-list input[value='+id+']');
+  assert.ok(await p.isHidden('#transfer-output'));
+  assert.equal(await p.inputValue('#transfer-link'),'');
+  await p.keyboard.press('Escape');
+  assert.ok(await p.isVisible('#planner'));
+  assert.equal(await p.locator('#plan-items a').count(),4);
+
+  const recipient = await open(t);
+  await recipient.click('#pin');
+  await recipient.goto(href);
+  await recipient.waitForSelector('#plan-items input[value=rnp]');
+  assert.deepEqual(await recipient.evaluate(() => state.plan), ['passport']);
+  assert.equal(await recipient.locator('#plan-items input').count(),3);
+  assert.ok(await recipient.isDisabled('#plan-items input[value=passport]'));
+  await recipient.uncheck('#plan-items input[value=rnp]');
+  await recipient.click('#add-plan');
+  assert.deepEqual(await recipient.evaluate(() => state.plan), ['passport','aides']);
+  await recipient.click('#plan-items a[href="#passport"]');
+  await recipient.waitForSelector('body[data-guide=passport]');
+  assert.equal(await recipient.inputValue('#day'),'');
+  assert.equal(await recipient.inputValue('#kind'),'first');
+  assert.equal(await recipient.locator('#items input:checked').count(),0);
+});
+
+test('share codes stay stable for all guides and reject unknown, repeated and oversized payloads', async t => {
+  const p = await open(t);
+  const [expected,received] = await p.evaluate(() => {
+    const all = Object.keys(guides).reverse();
+    return [all, readLink(folderLink(all).split('#')[1]).guides];
+  });
+  assert.deepEqual(received, expected);
+  assert.equal(await p.evaluate(() => folderLink(['rnp','rsu','aides'])),app+'#liste1=QRN');
+  for (const value of ['', 'aA!', 'AA', '-', 'A'.repeat(200)]) {
+    await p.goto(app+'#liste1='+value);
+    await p.waitForSelector('#lost:visible');
+    assert.equal(await p.locator('dialog[open]').count(),0);
+    assert.deepEqual(await p.evaluate(() => state.plan),[]);
+  }
 });
