@@ -382,9 +382,20 @@ function renderTool() {
   const id = guides[current].tool;
   byId('tool').hidden = !id;
   if (!id) return;
-  const { title, fields, answer } = tools[id];
+  const { title, fields, answer, note } = tools[id];
+  byId('tool').querySelector('.note').textContent = note ? local(note) : t('toolNote');
   const values = entered[id] ||= Object.fromEntries(Object.entries(fields).map(([name, [, choices]]) => [name, typeof choices === 'number' ? choices : Object.keys(choices)[0]]));
   const show = () => {
+    const invalid = byId('fields').querySelector('input:invalid');
+    if (invalid) {
+      byId('sum').textContent = '—';
+      const label = local(fields[invalid.name][0]);
+      byId('sum-text').textContent = local([`${label} · Entrez une valeur entre ${invalid.min} et ${invalid.max}`,
+        `${label} · دخل عدد ما بين ${invalid.min} و${invalid.max}`]) +
+        (invalid.step === '1' ? local([' (entier)', ' (بلا فاصلة)']) : '');
+      byId('share').hidden = true;
+      return;
+    }
     const { value, text, share } = answer(values);
     byId('sum').textContent = local(value);
     byId('sum-text').textContent = local(text);
@@ -392,18 +403,19 @@ function renderTool() {
     byId('share').value = share ?? 0;
   };
   byId('tool').querySelector('legend').textContent = local(title);
-  byId('fields').replaceChildren(...Object.entries(fields).map(([name, [label, choices]]) => {
+  byId('fields').replaceChildren(...Object.entries(fields).map(([name, [label, choices, constraints]]) => {
     const row = document.createElement('label');
     const amount = typeof choices === 'number';
-    row.innerHTML = amount ? '<span></span><input type="number" min="0" step="1000" inputmode="numeric" dir="ltr">'
+    row.innerHTML = amount ? '<span></span><input type="number" required min="0" max="999999999" step="0.01" inputmode="decimal" dir="ltr">'
       : '<span></span><span class="select"><select></select><svg aria-hidden="true"><use href="#i-chevron-down"/></svg></span>';
     row.firstChild.textContent = local(label);
     const field = row.querySelector('input, select');
     field.name = name;
-    if (!amount) field.replaceChildren(...Object.entries(choices).map(([value, text]) => new Option(local(text), value)));
+    if (amount) Object.assign(field, constraints);
+    else field.replaceChildren(...Object.entries(choices).map(([value, text]) => new Option(local(text), value)));
     field.value = values[name];
     field.oninput = () => {
-      values[name] = amount ? Math.max(0, Number(field.value) || 0) : field.value;
+      values[name] = amount && field.value !== '' ? field.valueAsNumber : field.value;
       show();
     };
     return row;

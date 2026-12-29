@@ -26,8 +26,47 @@ function turnover(activity, cashed) {
 const housingAid = price => price <= 300000 ? 100000 : price <= 700000 ? 70000 : 0;
 
 // A calculator lists its fields and answers with a large value, a sentence and, where it helps, a share to draw.
-// A field with choices becomes a menu. A field with a number holds an amount in dirhams.
+// Numbers are editable, with optional HTML input constraints. A map of choices becomes a menu.
+function preciseMoney(amount) {
+  const number = amount.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  return [number + ' DH', number + ' درهم'];
+}
+
 const tools = {
+  meals: {
+    title: ['Quel budget pour vos repas ?', 'شحال غتصرف فالمطعم؟'],
+    note: ['Hors dimanches et jours fériés. Confirmez le prix sur place.', 'ما تحسبش نهار الحد والعطل الرسمية. تأكد من الثمن فالمطعم.'],
+    fields: {
+      days: [['Jours sur place', 'عدد الأيام'], 20, { min: 1, max: 366, step: 1 }],
+      meals: [['Repas par jour', 'الوجبات فالنهار'], { 1: ['Un repas', 'وجبة وحدة'], 2: ['Deux repas', 'جوج وجبات'] }],
+      price: [['Prix du repas (DH)', 'ثمن الوجبة (درهم)'], 1.40, { min: 0, max: 1000 }]
+    },
+    answer({ days, meals, price }) {
+      const count = days * meals;
+      return { value: preciseMoney(count * price), text: [`${count} repas à ${preciseMoney(price)[0]}.`, `${count} × ${preciseMoney(price)[1]} للوجبة.`] };
+    }
+  },
+  trip: {
+    title: ['Combien coûtera le trajet ?', 'بشحال غتوقف عليك الطريق؟'],
+    note: ['Valeurs d’exemple. Saisissez vos propres prix et la distance totale.', 'هاد الأرقام غير مثال. دخل الأثمنة والمسافة الكاملة ديال رحلتك.'],
+    fields: {
+      km: [['Distance totale (km)', 'المسافة كاملة (كلم)'], 240, { min: 0.1, max: 100000 }],
+      consumption: [['Litres / 100 km', 'لتر فـ100 كلم'], 6, { min: 0, max: 100 }],
+      litre: [['Prix du litre (DH)', 'ثمن اللتر (درهم)'], 12, { min: 0, max: 1000 }],
+      toll: [['Total péages (DH)', 'مجموع الپياج (درهم)'], 0, { min: 0, max: 100000 }],
+      riders: [['Personnes qui paient', 'شحال من واحد غيخلص'], 1, { min: 1, max: 100, step: 1 }]
+    },
+    answer({ km, consumption, litre, toll, riders }) {
+      const fuel = km * consumption * litre / 100;
+      const total = fuel + toll;
+      const [part, partAr] = preciseMoney(total / riders);
+      return {
+        value: preciseMoney(total),
+        text: [`Carburant ${preciseMoney(fuel)[0]} · Péages ${preciseMoney(toll)[0]} · ${part} par personne.`,
+          `الوقود ${preciseMoney(fuel)[1]} · الپياج ${preciseMoney(toll)[1]} · ${partAr} لكل واحد.`]
+      };
+    }
+  },
   vignette: {
     title: ['Combien allez-vous payer ?', 'شحال غتخلص؟'],
     fields: {
@@ -56,7 +95,7 @@ const tools = {
   },
   housing: {
     title: ['Quelle aide pour ce logement ?', 'شحال ديال الدعم لهاد الدار؟'],
-    fields: { price: [['Prix de vente (DH)', 'ثمن البيع (درهم)'], 280000] },
+    fields: { price: [['Prix de vente (DH)', 'ثمن البيع (درهم)'], 280000, { min: 0.01 }] },
     answer({ price }) {
       const aid = housingAid(+price);
       if (!aid) return { share: 1, value: ['Pas d’aide', 'ما كاينش الدعم'], text: ['Le programme s’arrête à 700 000 DH, toutes taxes comprises.', 'البرنامج كيوقف ف700 000 درهم بالضريبة.'] };
@@ -67,7 +106,8 @@ const tools = {
 
 // Dates travel as yyyy-mm-dd, without a time, so that no time zone can move them by a day.
 const isoDate = date => [date.getFullYear(), date.getMonth() + 1, date.getDate()].map(part => String(part).padStart(2, '0')).join('-');
-const isDate = value => /^\d{4}-\d\d-\d\d$/.test(value) && !Number.isNaN(Date.parse(value));
+const isDate = value => typeof value === 'string' && /^\d{4}-\d\d-\d\d$/.test(value) && value >= '2020-01-01' && value <= '2100-12-31'
+  && !Number.isNaN(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
 const daysUntil = (value, today = isoDate(new Date())) => Math.round((Date.parse(value) - Date.parse(today)) / 864e5);
 
 function longDate(value) {
@@ -92,23 +132,31 @@ function nextYearly([month, day], today = isoDate(new Date())) {
   return inYear(year) >= today ? inYear(year) : inYear(year + 1);
 }
 
-/** An iCalendar file with one all-day event and two reminders. */
-function calendarFile({ id, date, title, text, url, yearly }, now = new Date()) {
+// Use the same event IDs for single-guide and batch exports.
+function calendarFile(events, now = new Date()) {
+  const lines = [
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Daleel//Guide//FR',
+    ...[events].flat().flatMap(event => eventLines(event, now)),
+    'END:VCALENDAR'
+  ];
+  return lines.map(fold).join('\r\n') + '\r\n';
+}
+
+function eventLines({ id, date, title, text, url, yearly }, now) {
   const compact = value => value.replaceAll('-', '');
   const escape = value => value.replace(/[\\;,]/g, '\\$&').replace(/\n/g, '\\n');
   const after = new Date(Date.parse(date) + 864e5).toISOString().slice(0, 10);
   const days = daysUntil(date, isoDate(now));
   const early = yearly ? [21, 3] : days > 365 ? [180, 30] : [7, 1];
-  const lines = [
-    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Daleel//Guide//FR', 'BEGIN:VEVENT',
+  return [
+    'BEGIN:VEVENT',
     `UID:${id}-${compact(date)}@daleel`, `DTSTAMP:${now.toISOString().replace(/[-:]|\.\d+/g, '')}`,
     `DTSTART;VALUE=DATE:${compact(date)}`, `DTEND;VALUE=DATE:${compact(after)}`,
     ...(yearly ? ['RRULE:FREQ=YEARLY'] : []),
     'SUMMARY:' + escape(title), 'DESCRIPTION:' + escape(text), 'URL:' + url, 'TRANSP:TRANSPARENT',
     ...early.flatMap(lead => ['BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + escape(title), `TRIGGER:-P${lead}D`, 'END:VALARM']),
-    'END:VEVENT', 'END:VCALENDAR'
+    'END:VEVENT'
   ];
-  return lines.map(fold).join('\r\n') + '\r\n';
 }
 
 /** Calendars expect at most 75 bytes on a line. A longer one continues after a space. */
