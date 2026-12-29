@@ -2,35 +2,41 @@
 
 [![CI](https://github.com/walidchy/Daleel/actions/workflows/ci.yml/badge.svg)](https://github.com/walidchy/Daleel/actions/workflows/ci.yml)
 
-A guide to sixteen everyday procedures in Morocco, in French and Darija, grouped into four streets: **papers** (passport, national ID card, birth certificate, criminal record, consular appointment), **road and travel** (driving licence, car vignette, train), **studies and work** (after the bac, scholarship, OFPPT training, public competitions) and **aids and rights** (auto-entrepreneur, direct social aid, housing aid, complaints).
+**50 everyday procedures in Morocco, in French and Darija.** Find the right service, check the next step and take a copy of your list to the counter. Each carved door opens a little further as you tick off steps.
 
-[Open the guide](https://walidchyboub.com/demos/daleel/) · [Case study](https://walidchyboub.com/projects/daleel/)
+[Open Daleel](https://walidchyboub.com/demos/daleel/) · [Case study](https://walidchyboub.com/projects/daleel/)
 
-![Sixteen Moroccan doors along a street, one for each procedure, above the next dates to remember](docs/screenshots/directory.webp)
+![Daleel directory with search, eight journeys, seven themes and carved doors](docs/screenshots/directory.webp)
 
-Each procedure is a carved door. It opens a little further with every step you tick, and stands wide open when the list is complete.
+## Start with a situation
 
-| | |
+- **Lost your wallet?** Open *Portefeuille perdu*, select what went missing, and see how to contact your bank, report a lost ID and replace your licence.
+- **Applying for a public job?** Open [Concours publics](https://walidchyboub.com/demos/daleel/#concours) and save the filing deadline and exam day separately. Export both to your calendar.
+- **Moving away to study?** Choose *Après le bac* and keep the scholarship, university residence and meal guides that apply to you.
+- **Disputing a phone bill?** Open [Facture ou réseau](https://walidchyboub.com/demos/daleel/#telecom), describe what happened, then copy the draft to review before submitting through the appropriate channel.
+
+| Your folder | Private letter draft |
 | --- | --- |
-| ![The car vignette guide with its facts and a calculator that estimates the amount](docs/screenshots/checklist.webp) | ![The national ID card in Darija, read from right to left](docs/screenshots/darija.webp) |
-| ![The after-the-bac guide with its steps](docs/screenshots/jobs.webp) | ![The driving licence guide in night mode](docs/screenshots/night.webp) |
-
-![The directory, the vignette with its calculator, the auto-entrepreneur guide in Darija and the scholarship at night, on phones](docs/screenshots/phone.webp)
+| ![Social aid folder with progress, next steps and calendar export](docs/screenshots/folder.webp) | ![Drafting a telecom complaint locally](docs/screenshots/letter.webp) |
 
 ## What it does
 
-- Finds a procedure in either language, by theme or by a word people really use, such as "baspor", "boraq" or "lafinit".
-- Prepares each procedure step by step, with the official fees, ceilings and deadlines stated up front.
-- Adapts the passport list to eight situations: first request, renewal, loss or theft in Morocco or abroad, each with or without a legal guardian.
-- Estimates the car vignette, an auto-entrepreneur's yearly tax and the housing aid, from the official scales.
-- Keeps a date to remember (an appointment or an expiry) on the home page, and exports it to a calendar with reminders.
-- Lists the emergency numbers to call.
-- Shows both titles, because offices and papers use both languages.
-- Remembers your progress and dates in this browser. Open tabs share them.
-- Prints on one page, downloads as a text file or copies the full list with its official source.
-- Works offline after the first visit.
+- Seven themes cover identity documents, travel, education, employment and business, benefits and rights, everyday services, and banking and insurance.
+- Search in either language, including words like `lmin7a`, `bztam` and `sbitar`. Switch between the doors and a compact list.
+- Eight journeys suggest related guides. Choose only the ones you need. **Mon dossier** keeps the next step, progress and dates for each selection.
+- The adult passport checklist adapts to eight situations. A separate guide covers a child’s first application in Morocco.
+- Five calculators estimate vehicle tax, auto-entrepreneur tax, housing aid, shared driving costs and university meals. Confirm all amounts with the relevant service.
+- Export a single list or a folder as text and save calendar events with reminders. Reminders require importing the file into a calendar app. Dates are all-day events.
+- Prepare six kinds of correspondence in French or formal Arabic. Your own words stay in the language you typed. Fill in the remaining details before sending the letter yourself.
+- Open emergency contacts from the header. The SIM guide also lists carrier contacts for calling from another phone.
 
-Nothing is sent anywhere. The guide asks for no identity number and no document. The calculators run in the browser. On a shared device, clear the site data to remove your lists.
+![Compact directory in Darija at night](docs/screenshots/street-night.webp)
+
+## Privacy and offline use
+
+The guide works offline after a successful first load over HTTPS or localhost. Official websites require an internet connection. Daleel has no account or backend. Dates, selected guides and checkmarks stay in this browser and sync across its tabs. On a shared device, open **Mon dossier** to clear all three. Removing a single guide from the folder keeps its progress.
+
+Draft text is cleared when you leave a guide. It stays out of browser storage and checklist or calendar exports. Calculator inputs last only for the page session. Avoid entering identity numbers or bank details. A file you download or text you copy remains under your control.
 
 ## Run it
 
@@ -50,22 +56,24 @@ To publish it, upload everything except `tests`, `docs` and `.github` to any sta
 
 | File | What it holds |
 | --- | --- |
-| `guides.js` | Every text in both languages: the passport rules, the steps, facts, themes and emergency numbers |
-| `tools.js` | The calculators, the dates and the calendar export |
-| `doors.js` | The sixteen doors: arch, colour, carving and what waits behind them |
-| `app.js` | The page: directory, checklists, dates, calculators and exports |
-| `index.html`, `style.css` | The markup, the day and night colours and the print layout |
-| `sw.js` | The files kept for offline use. Raise the version when you add one |
+| `guides.js`, `services.js` | French and Darija guide content, sources, themes, search words and step icons |
+| `tools.js` | Five calculators and calendar file generation |
+| `doors.js` | SVG shapes, carvings and emblems for the doors |
+| `planner.js` | Guided journeys, related guides and folder actions |
+| `letters.js` | Bilingual templates and the local draft editor |
+| `app.js` | Navigation, directory, progress, date fields and exports |
+| `index.html`, `style.css` | Page structure, day and night colours, phone layout and printing |
+| `sw.js` | Offline assets and cache version |
 
-Keep the IDs of guides and steps, because bookmarks and saved progress depend on them. A new guide needs an entry in `guides` in `guides.js`, a theme, a look in `doors.js` and a picture for each step in `icons`. A guide with a sum to work out names a calculator in `tools`, and one with a yearly deadline gives its month and day.
+Keep guide and step IDs stable for bookmarks and saved lists. Each guide needs a theme, an official source, both languages, a door and an icon for every step. Use `service` when the action portal differs from the reference page. Update the portfolio copy with its own `tools/daleel.cjs` script after changing the app.
 
 ## Sources
 
-Passport requirements for adults who apply in Morocco were checked on 15 December 2026 against [passeport.ma](https://www.passeport.ma/Home/PiecesAuMaroc). The place of a loss or theft changes where it has to be declared. For minors and for applications abroad, use the official portal.
+Daleel is an independent guide. Check the linked portal for current fees, eligibility, dates and exceptions. A checklist records preparation only. The service provider handles submissions.
 
-The other fifteen guides were written on 18 and 24 December 2026 from the official portals, the national portal maroc.ma and the Moroccan press. Fees, ceilings, tariffs and dates change, so each guide links to its official site and the calculators state that their result is only an estimate. The emergency numbers follow the list published by the French embassy in Morocco. Daleel is independent and not a government service.
+The original guides date from 15–24 December 2026. On 29 December 2026 the catalogue grew from 16 to 50 and the social aid guide was updated. Reference pages include the [passport service](https://www.passeport.ma/Home/PiecesAuMaroc), [ANSS](https://anss.gov.ma/fr/etapes-de-demande-de-benefice), [ONOUSC](https://www.onousc.ma/etudiant-marocain), [Mawiidi](https://www.mawiidi.ma/), [ANRT](https://www.anrt.ma/infos-pratiques/ce-que-vous-devez-savoir/reclamations), [CMI](https://www.cmi.co.ma/fr/foire-aux-questions), [CNDP](https://www.cndp.ma/deposer-une-plainte/) and [ANCFCC](https://www.ancfcc.gov.ma/). Emergency numbers follow the list published by the French embassy in Morocco.
 
-Before you change a requirement, check it on the official site, update both languages and the date of the review.
+Before changing a requirement, check its official source, update both languages and record the review date.
 
 ## Tests
 
@@ -77,7 +85,7 @@ npx playwright-core install chromium
 node --test tests/daleel.test.cjs
 ```
 
-The tests cover all eight passport situations in both languages, progress across reloads and tabs, the themes, the calculators, the saved dates and their calendar export, the emergency numbers, print, download, offline use, the doors and every screen width from 320 px. They submit nothing. `CHROMIUM_PATH` can name an installed Chromium.
+The browser suite checks all 50 guides, the eight adult passport situations, compact layouts down to 320 px, offline access, cross-tab changes, calculators, draft privacy, folder exports, print and calendar events. Tests run locally without submitting anything to official portals. `CHROMIUM_PATH` can name an installed Chromium.
 
 ## Credits
 
