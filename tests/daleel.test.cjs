@@ -152,7 +152,7 @@ test('blocked storage and clipboard leave a usable checklist', async t => {
   assert.match(await page.textContent('#storage'), /indisponible/);
   await page.click('#copy');
   assert.match(await page.textContent('#copy'), /indisponible/);
-  assert.equal(await page.locator('textarea').count(), 0);
+  assert.equal(await page.locator('textarea:not(#draft-form textarea)').count(), 0);
 });
 
 test('two tabs share changes and keep different situations separate', async t => {
@@ -363,4 +363,197 @@ test('index.html opens from its folder without a server', async t => {
   assert.ok(await p.isVisible('#doorway [data-door=train]'));
   await p.evaluate(() => document.fonts.ready);
   assert.ok(await p.evaluate(() => document.fonts.check('700 20px Alexandria') && [...document.fonts].some(font => font.status === 'loaded')));
+});
+
+async function exportText(page, selector, name) {
+  const ready = page.waitForEvent('download');
+  await page.click(selector);
+  const file = await ready;
+  assert.equal(file.suggestedFilename(), name);
+  return fs.readFileSync(await file.path(), 'utf8');
+}
+
+test('all fifty guides, paths and online destinations are internally consistent', async t => {
+  const p = await open(t);
+  const data = await p.evaluate(() => {
+    const names = Object.keys(guides);
+    const errors = [];
+    const pair = value => Array.isArray(value) && value.length === 2 && value.every(s => typeof s === 'string' && s.trim());
+    for (const [id, g] of Object.entries(guides)) {
+      if (![g.title, g.scope, g.subtitle, themes[g.theme]].every(pair)) errors.push(id);
+      if (g.tool && !tools[g.tool]) errors.push('tool ' + id);
+      if (![g.url, g.service || g.url].every(url => new URL(url).protocol === 'https:')) errors.push('url ' + id);
+      if (id !== 'passport' && (g.steps.length < 3 || new Set(g.steps.map(row => row[0])).size !== g.steps.length ||
+          g.steps.some(row => row.length !== 5 || !row.every(s => s.trim()) || !icons[row[0]]))) errors.push('steps ' + id);
+      if (Doors.door(id).includes('undefined')) errors.push('art ' + id);
+    }
+    for (const id of [...journeys.flatMap(j => j.guides), ...Object.values(alsoUseful).flat(), ...Object.keys(letters)]) {
+      if (!names.includes(id)) errors.push('missing ' + id);
+    }
+    return [names.length, Object.keys(themes).length, journeys.length, Object.keys(tools).length, Object.keys(letters).length, errors];
+  });
+  assert.deepEqual(data, [50, 7, 8, 5, 6, []]);
+});
+
+test('French, Arabic and Latin Darija, minor typos and compact layout at 320px', async t => {
+  const p = await open(t);
+  await p.setViewportSize({width:320, height:730});
+  await home(p);
+  await p.click('#layout');
+  await p.reload();
+  await p.waitForSelector('#cards.compact');
+  for (const [term, slug] of [['bghit lmin7a','bourse'], ['bghit mo3id f sbitar','mawiidi'], ['بغيت ناخد موعد فالسبيطار','mawiidi'],
+    ['البــطاقة الوَطنية','cnie'], ['mawiidii','mawiidi'], ['certificat négatfi', 'nom'], ['bztam','opposition']]) {
+    await p.fill('#query',term);
+    assert.ok(await p.isVisible('.tile[href="#'+slug+'"]'), term);
+  }
+  await p.fill('#query','no-match-8495391');
+  await p.click('#restore');
+  assert.equal(await p.locator('.tile:visible').count(),50);
+  await p.click('#language');
+  await p.click('#expand');
+  await p.click('[data-path=lost]');
+  assert.equal(await p.locator('#plan-items label').count(),4);
+  assert.equal(await p.evaluate(() => document.documentElement.scrollWidth),320);
+  assert.ok(await p.locator('#planner').evaluate(el => el.scrollWidth <= el.clientWidth));
+  await p.keyboard.press('Escape');
+  await p.click('#emergency');
+  assert.ok(await p.isVisible('#numbers-title:focus'));
+});
+
+test('a selective journey keeps progress, avoids duplicates and exports both deadline types', async t => {
+  const p = await open(t);
+  await home(p);
+  await p.click('[data-path=jobs]');
+  await p.uncheck('#plan-items input[value=naissance]');
+  await p.uncheck('#plan-items input[value=casier]');
+  await p.click('#add-plan');
+  assert.equal(await p.locator('#plan-items a').count(),2);
+  await p.click('#plan-items a[href="#concours"]');
+  await p.check('#items input[value=posting]');
+  await p.fill('#day','2030-04-02');
+  await p.fill('#second-day','2030-04-19');
+  await p.reload();
+  assert.equal(await p.inputValue('#second-day'),'2030-04-19');
+  const single = await exportText(p,'#calendar','daleel-concours.ics');
+  assert.match(single,/UID:concours-next-20300419@daleel/);
+  await home(p);
+  assert.equal(await p.locator('#dates li').count(),2);
+  await p.click('[data-path=jobs]');
+  assert.ok(await p.isDisabled('#plan-items input[value=concours]'));
+  await p.click('#add-plan');
+  assert.equal(await p.locator('#plan-items a').count(),4);
+  assert.match(await p.innerText('#plan-items a[href="#concours"]'), /Noter les deux dates/);
+  const list = await exportText(p,'#export-plan','daleel-dossier-fr.txt');
+  assert.match(list,/\[x\] Lire l’avis complet/);
+  assert.match(list,/www.cnie.ma/);
+  assert.equal(list.match(/Daleel · Concours publics/g).length,1);
+  const dates = await exportText(p,'#export-dates','daleel-dossier.ics');
+  assert.equal(dates.match(/BEGIN:VCALENDAR/g).length,1);
+  assert.equal(dates.match(/BEGIN:VEVENT/g).length,2);
+  assert.equal(dates.match(/BEGIN:VALARM/g).length,4);
+  assert.match(dates,/DTSTART;VALUE=DATE:20300402/);
+  assert.match(dates,/DTSTART;VALUE=DATE:20300419/);
+  assert.ok(dates.split('\r\n').every(line => Buffer.byteLength(line) <= 75));
+  await p.locator('#plan-items button').first().click();
+  await p.click('#close');
+  await p.click('.tile[href="#concours"]');
+  await p.waitForSelector('#items input[value=posting]:checked');
+  await p.click('#forget-second');
+  assert.equal(await p.inputValue('#day'),'2030-04-02');
+  await p.reload();
+  assert.equal(await p.inputValue('#second-day'),'');
+});
+
+test('new calculators handle decimals, shared costs, empty amounts and invalid rider counts', async t => {
+  const p = await open(t);
+  await p.goto(app+'#autoroute');
+  await p.fill('[name=km]', '200');
+  await p.fill('[name=consumption]', '6.5');
+  await p.fill('[name=litre]', '12');
+  await p.fill('[name=toll]', '44');
+  await p.fill('[name=riders]', '4');
+  assert.match(await p.textContent('#sum'),/200,00/);
+  assert.match(await p.textContent('#sum-text'),/50,00 DH par personne/);
+  for (const bad of ['0', '-1', '1.5', '']) {
+    await p.fill('[name=riders]',bad);
+    assert.equal(await p.textContent('#sum'),'—');
+  }
+  await p.goto(app+'#restaurant');
+  await p.selectOption('[name=meals]','2');
+  assert.match(await p.textContent('#sum'),/56,00/);
+  await p.fill('[name=days]', '11');
+  await p.click('#language');
+  assert.match(await p.textContent('#sum'),/30,80 درهم/);
+  await p.goto(app+'#logement');
+  await p.waitForFunction(() => document.body.dataset.guide === 'logement');
+  await p.fill('[name=price]','');
+  assert.equal(await p.textContent('#sum'),'—');
+});
+
+test('a private letter works offline, is literal text, and never enters saved progress or checklists', async t => {
+  const p = await open(t, () => Object.defineProperty(navigator,'clipboard',{value:{writeText:s => { window.copied=s; }}}));
+  await p.waitForFunction(() => navigator.serviceWorker.controller);
+  await p.context().setOffline(true);
+  await p.goto(app+'#telecom');
+  await p.reload();
+  await p.click('#writer summary');
+  const secret = '<img src=x> private-marker';
+  await p.fill('#draft-date','2026-10-21');
+  await p.fill('#draft-facts',secret);
+  await p.fill('#draft-goal','Merci de rectifier la facture.');
+  await p.click('#draft-copy');
+  assert.match(await p.evaluate(() => window.copied), /21\/10\/2026, <img src=x> private-marker/);
+  assert.equal(await p.locator('#draft-output img').count(),0);
+  await p.selectOption('#draft-lang','ar');
+  assert.equal(await p.getAttribute('#draft-output','dir'),'rtl');
+  assert.match(await exportText(p,'#draft-file','daleel-telecom-ar.txt'), /شكاية بخصوص/);
+  await p.click('#pin');
+  assert.doesNotMatch(await p.evaluate(() => JSON.stringify(localStorage)), /private-marker/);
+  assert.doesNotMatch(await exportText(p,'#download','daleel-fr.txt'),/private-marker/);
+  await home(p);
+  assert.equal(await p.inputValue('#draft-facts'),'');
+  assert.equal(await p.innerText('#draft-output'),'');
+  await p.click('.tile[href="#telecom"]');
+  await p.click('#writer summary');
+  assert.equal(await p.inputValue('#draft-goal'),'');
+});
+
+test('folder changes and confirmed clearing are reflected across tabs, other site data is preserved', async t => {
+  const p = await open(t);
+  await p.evaluate(()=>localStorage.setItem('other-app','keep'));
+  const q = await p.context().newPage();
+  q.setDefaultTimeout(4000);
+  await q.goto(app+'#passport');
+  await p.click('#pin');
+  await q.waitForSelector('#pin[aria-pressed=true]');
+  await q.check('#items input[value=form]');
+  await q.fill('#second-day','2031-08-02');
+  await p.waitForFunction(()=>document.getElementById('second-day').value==='2031-08-02');
+  await p.click('#folder');
+  p.once('dialog', dialog=>dialog.dismiss());
+  await p.click('#clear-device');
+  assert.equal(await p.locator('#plan-items a').count(),1);
+  p.once('dialog', dialog=>dialog.accept());
+  await p.click('#clear-device');
+  await q.waitForSelector('#pin[aria-pressed=false]');
+  assert.equal(await q.inputValue('#second-day'),'');
+  assert.equal(await q.textContent('#count'),'0 / 3');
+  assert.equal(await q.evaluate(()=>localStorage.getItem('other-app')),'keep');
+});
+
+test('bad local data cannot break the folder or insert an invalid date', async t => {
+  const p = await open(t, () => {
+    localStorage.setItem('daleel.passport.v1', JSON.stringify({
+      kind:'first', guardian:'adult', checked:[], lang:'fr', lists:{}, plan:['constructor','passport','passport',null,'missing'],
+      dates:{passport:'2028-02-31', 'passport-next':['2029-01-01'], cnie:'2032-02-29'}
+    }));
+  });
+  assert.equal(await p.inputValue('#day'),'');
+  await p.click('#folder');
+  assert.equal(await p.locator('#plan-items a').count(),1);
+  await p.click('#close');
+  await home(p);
+  assert.equal(await p.locator('#dates li').count(),1);
+  assert.equal(await p.getAttribute('#dates a','href'),'#cnie');
 });
