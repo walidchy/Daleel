@@ -100,6 +100,13 @@
   };
 
   const looks = {
+    telecom: { arch: 'horseshoe', color: 'ocean', leaf: 'sun', frame: 'tiles', emblem: 'phone' },
+    portabilite: { arch: 'lobed', color: 'honey', leaf: 'scales', frame: 'band', emblem: 'arrow-left-right' },
+    eblagh: { arch: 'round', color: 'brick', leaf: 'lattice', frame: 'tiles', emblem: 'shield-alert' },
+    cndp: { arch: 'keel', color: 'mint', leaf: 'planks', frame: 'band', emblem: 'shield-check' },
+    eid: { arch: 'lobed', color: 'navy', leaf: 'rosette', frame: 'band', emblem: 'scan-face' },
+    timbre: { arch: 'horseshoe', color: 'rose', leaf: 'studs', frame: 'tiles', emblem: 'stamp' },
+
     opposition: { arch: 'keel', color: 'red', leaf: 'scales', frame: 'tiles', emblem: 'credit-card' },
     perte: { arch: 'round', color: 'coral', leaf: 'rosette', frame: 'band', emblem: 'id-card' },
     sim: { arch: 'lobed', color: 'indigo', leaf: 'sun', frame: 'band', emblem: 'phone' },

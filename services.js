@@ -252,6 +252,69 @@ const services = {
       ['submit','Confirmer la réservation','أكد الحجز','Remplissez le formulaire sur Mawiidi et confirmez. Conservez le code et l’heure exacte avec votre confirmation, hors de Daleel.','عمر الاستمارة فموعدي وأكد الحجز. خبي الكود والساعة بالضبط مع التأكيد عندك برا دليل.'],
       ['date','Gérer le rendez-vous','تبع الموعد','Gardez le jour ci-dessous. Pour consulter ou annuler le créneau, utilisez le code dans « Gérer mes rendez-vous » sur Mawiidi.','قيد النهار لتحت. باش تشوف الموعد ولا تلغيه دخل الكود فالخانة ديال تدبير المواعيد فموعدي.']
     ]
+  },
+  telecom: {
+    theme: 'daily', title: ['Facture ou réseau', 'مشكل فالفاتورة ولا الريزو'], scope: ['Télécommunications', 'الاتصالات'],
+    subtitle: ['Contester une facture ou signaler une panne persistante à son opérateur.', 'اعترض على الفاتورة ولا بلغ على مشكل مستمر فالشبكة.'],
+    url: 'https://www.anrt.ma/infos-pratiques/ce-que-vous-devez-savoir/reclamations', tags: 'anrt adsl fibre internet connexion débit facture panne réseau iam inwi orange reclamation wifi cnx connexion الريزو الويفي انترنت الفاتورة فايبر صبيب شكاية',
+    steps: [
+      ['facts','Décrire l’écart','حدد المشكل','Notez la période, l’offre souscrite et le montant contesté. Pour une panne, relevez les jours, les heures et la zone touchée.','قيد الفترة والعرض والمبلغ اللي معترض عليه. إلا كان عطب كتب الأيام والسوايع والبلاصة فين كاين المشكل.'],
+      ['send','Réclamer auprès de l’opérateur','دفع شكاية للشركة','Vérifiez les conditions et délais du contrat. Déposez la demande en agence ou adressez une lettre recommandée. Conservez une preuve.','شوف الشروط والآجال فالعقد. دفع الشكاية فالوكالة ولا صيفط رسالة مضمونة وخبي الوصل.'],
+      ['follow','Examiner le recours','شوف فين تقدر تصعد الشكاية','Après avoir épuisé les recours de l’opérateur, consultez les voies prévues au contrat et les indications de l’ANRT. Joignez les réponses reçues.','من بعد ما تجرب طرق الشكاية عند الشركة راجع العقد وتعليمات الوكالة الوطنية لتقنين المواصلات. زيد الأجوبة اللي توصلتي بها.']
+    ]
+  },
+  portabilite: {
+    theme: 'daily', title: ['Garder son numéro', 'بدل الشركة وخلي النمرة'], scope: ['Télécommunications', 'الاتصالات'],
+    subtitle: ['Changer d’opérateur mobile avec la portabilité du numéro.', 'بدل شركة الاتصالات وخلي عندك نفس النمرة.'],
+    url: 'https://www.anrt.ma/infos-pratiques/comment-effectuer-une-demande-de-portabilite', tags: 'portabilité changement opérateur téléphone mobile maroc telecom iam orange inwi changer numéro sim rio nmera نمرة نقل الرقم الهاتف تبديل الشبكة',
+    facts: [[['Demande de portage', 'طلب نقل الرقم'], ['Gratuite', 'فابور']], [['Interlocuteur', 'فين تمشي؟'], ['Nouvel opérateur', 'الشركة الجديدة']]],
+    steps: [
+      ['choices','Comparer les engagements','قارن الالتزامات','Relisez votre contrat actuel et vérifiez les frais éventuels liés à l’engagement avant de choisir une nouvelle offre.','راجع العقد الحالي وتأكد واش كاين شي مصاريف ديال الالتزام قبل ما تختار عرض جديد.'],
+      ['request','Demander le portage','طلب نقل الرقم','Adressez la demande de portabilité au nouvel opérateur. Vérifiez le numéro et les informations du titulaire avant signature.','قدم طلب نقل الرقم للشركة الجديدة. تأكد من النمرة ومعلومات صاحب الخط قبل التوقيع.'],
+      ['receipt','Garder le reçu','خبي الوصل','Obtenez l’accusé de réception. Demandez la date prévue de bascule et les instructions pour activer la nouvelle SIM.','خذ وصل الإيداع وسول على التاريخ المتوقع ديال التحويل وكيفاش تشغل البوس الجديدة.']
+    ]
+  },
+  eblagh: {
+    theme: 'daily', title: ['Signalement en ligne', 'التبليغ على محتوى مخالف'], scope: ['Internet', 'الإنترنت'],
+    subtitle: ['Signaler une escroquerie ou un contenu illicite sur E-Blagh.', 'بلغ على النصب ولا المحتوى المخالف للقانون فمنصة إبلاغ.'],
+    url: 'https://www.e-blagh.ma/reporting?lang=fr', tags: 'e-blagh eblagh signaler arnaque escroquerie harcèlement chantage fraude phishing internet police nassab نصب ابتزاز تشهير إبلاغ تبليغ احتيال',
+    facts: [[['Intervention immédiate', 'تدخل عاجل'], ['Police · 19', 'الشرطة · 19']]],
+    steps: [
+      ['case','Évaluer l’urgence','شوف واش الأمر مستعجل','Si une intervention immédiate de la police est nécessaire, appelez le 19 sans attendre le traitement du formulaire.','إلا احتاجيتي تدخل الشرطة دابا عيط لـ19 بلا ما تسنى الجواب على الاستمارة.'],
+      ['posting','Relever les faits','قيد شنو وقع','Notez la plateforme, l’adresse de la page si elle est disponible et la date. Évitez de télécharger ou de repartager le contenu.','قيد المنصة والرابط إلا كان متوفر والتاريخ. ما تنزلش المحتوى وما تعاودش تنشرو.'],
+      ['send','Effectuer le signalement','بلغ فالمنصة','Choisissez la catégorie sur E-Blagh. Décrivez ce que vous avez constaté et suivez les indications du formulaire officiel.','اختار النوع فإبلاغ. شرح شنو شفتي وتبع الخطوات ديال الاستمارة الرسمية.']
+    ]
+  },
+  cndp: {
+    theme: 'daily', title: ['Données personnelles', 'المعطيات الشخصية'], scope: ['Vie privée', 'الخصوصية'],
+    subtitle: ['Demander une rectification ou déposer une plainte auprès de la CNDP.', 'طلب تصحيح المعلومات ديالك ولا دفع شكاية للجنة الوطنية.'],
+    url: 'https://www.cndp.ma/deposer-une-plainte/', tags: 'cndp spam prospection sms protection vie privée données personnelles rectification opposition plainte معطيات شخصية رسائل إشهارية خصوصية تصحيح شكاية',
+    steps: [
+      ['office','Identifier l’organisme','حدد الجهة','Relevez le nom de l’organisme, les données concernées et la date du problème. Conservez les messages utiles sans les publier.','قيد الجهة والمعلومات المعنية والتاريخ. خبي الميساجات المهمة بلا ما تنشرها.'],
+      ['request','Formuler la demande','وضح الطلب','Selon la situation, demandez à l’organisme l’accès à vos données, leur rectification ou l’arrêt de l’utilisation contestée. Gardez une copie.','حسب الحالة طلب من الجهة تشوف المعلومات ديالك ولا تصححها ولا توقف الاستعمال اللي كتعترض عليه. خبي نسخة.'],
+      ['send','Choisir le canal de plainte','اختار كيفاش تدفع الشكاية','Si vos droits ne sont pas respectés, la CNDP propose le dépôt en ligne, par courriel ou sur place. Préparez une chronologie et les réponses reçues.','إلا ما تحترموش الحقوق ديالك، تقدر تدفع للجنة فالموقع ولا بالإيميل ولا مباشرة. رتب الوقائع والأجوبة بالتاريخ.']
+    ]
+  },
+  eid: {
+    theme: 'daily', title: ['Identité numérique', 'هويتي الرقمية'], scope: ['Accès en ligne', 'الدخول للخدمات'],
+    subtitle: ['Ajouter sa CNIE sur son téléphone avec Mon Identité Numérique.', 'زيد البطاقة الوطنية فالتيليفون بتطبيق هويتي الرقمية.'],
+    url: 'https://www.identitenumerique.ma/faq.html', service: 'https://www.identitenumerique.ma/', tags: 'mon e-id eid e id nfc cnie identité numérique houwiyati application digitale تفعيل البطاقة هويتي الرقمية تطبيق',
+    steps: [
+      ['identity','Préparer le téléphone et la carte','وجد التيليفون والبطاقة','Suivez les liens de téléchargement du portail officiel. Vérifiez la compatibilité du téléphone avec la lecture de votre document.','تبع روابط التطبيق فالبوابة الرسمية. تأكد واش التيليفون يقدر يقرا الوثيقة ديالك.'],
+      ['login','Ajouter la carte','زيد البطاقة','Dans l’application, choisissez le type de document puis suivez les instructions de lecture. Vous pouvez renseigner votre e-mail ou votre numéro.','اختار نوع الوثيقة فالتطبيق وتبع تعليمات القراءة. تقدر تزيد الإيميل ولا النمرة ديالك.'],
+      ['fingerprints','Terminer la vérification','كمل التحقق','Pour le contrôle du visage, choisissez un éclairage uniforme. Vérifiez ensuite le nom du service et les autorisations demandées à chaque connexion.','للتحقق من الوجه اختار بلاصة الضو فيها متساوي. فكل دخول شوف سميت الخدمة والصلاحيات اللي كاتطلب.']
+    ]
+  },
+  timbre: {
+    theme: 'papers', title: ['E-timbre du passeport', 'تمبر الباسبور'], scope: ['Paiement en ligne', 'الخلاص أونلاين'],
+    subtitle: ['Obtenir le code à utiliser sur le formulaire de demande de passeport.', 'خذ الكود اللي كتحتاج فاستمارة طلب الباسبور.'],
+    url: 'https://www.passeport.ma/Home/EtimbreEnligne', tags: 'e timbre etimbre passeport acheter code tanbr tambre timbri تمبر تنبر باسبور جواز السفر كود',
+    facts: [[['Code', 'الكود'], ['16 chiffres', '16 رقم']]],
+    steps: [
+      ['form','Partir de passeport.ma','بدا من موقع الباسبور','Depuis la rubrique d’achat de l’e-timbre, ouvrez le lien proposé par le portail officiel.','دخل لخانة شراء التمبر الإلكتروني واستعمل الرابط اللي حاط الموقع الرسمي.'],
+      ['pay','Contrôler le paiement','راجع الخلاص','Vérifiez le type de timbre, les coordonnées et le montant avant de payer. Conservez le justificatif, surtout si le code tarde à arriver.','تأكد من نوع التمبر ومعلومات التواصل والثمن قبل ما تخلص. خبي الوصل خصوصا إلا تأخر الكود.'],
+      ['receipt','Reporter les 16 chiffres','نقل 16 رقم','Vérifiez que vous avez le code e-timbre et non la référence bancaire. Utilisez-le uniquement sur la demande officielle.','تأكد بلي عندك كود التمبر وماشي مرجع البنك. استعملو غير فالطلب الرسمي.']
+    ]
   }
 };
 for (const [id, guide] of Object.entries(services)) guides[id] = { review: decemberReview, ...guide };
