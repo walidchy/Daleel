@@ -35,6 +35,7 @@
   <script defer src="guides.js"></script>
   <script defer src="services.js"></script>
   <script defer src="tools.js"></script>
+  <script defer src="letters.js"></script>
   <script defer src="planner.js"></script>
   <script defer src="app.js"></script>
 </head>
@@ -183,6 +184,25 @@
       </p>
       <dl id="facts"></dl>
       <div id="contacts" hidden><h2 data-key="operators"></h2><div></div></div>
+      <details id="writer" hidden>
+        <summary data-key="draft"></summary>
+        <p data-key="privacy"></p>
+        <form id="draft-form" autocomplete="off">
+          <label><span data-key="draftLang"></span><select id="draft-lang"><option value="fr" lang="fr">Français</option><option value="ar" lang="ar">العربية</option></select></label>
+          <label><span data-key="draftDate"></span><input type="date" id="draft-date"></label>
+          <label><span data-key="draftFacts"></span><textarea rows="3" maxlength="2400" dir="auto" id="draft-facts"></textarea></label>
+          <label><span data-key="draftGoal"></span><textarea rows="2" maxlength="900" dir="auto" id="draft-goal"></textarea></label>
+        </form>
+        <h2 data-key="preview"></h2>
+        <p data-key="previewNote"></p>
+        <div id="draft-output"></div>
+        <div class="actions">
+          <button id="draft-copy" type="button" data-key="copyDraft"></button>
+          <button id="draft-file" type="button" data-key="download"></button>
+          <button id="draft-clear" type="button" data-key="clearDraft"></button>
+        </div>
+        <p id="draft-status" role="status"></p>
+      </details>
       <fieldset id="tool" hidden>
         <legend></legend>
         <div id="fields"></div>
@@ -236,7 +256,7 @@
         <button id="download" type="button"><svg aria-hidden="true"><use href="#i-download"/></svg><span data-key="download"></span></button>
         <button id="copy" type="button"><svg aria-hidden="true"><use href="#i-copy"/></svg><span data-key="copyLabel" role="status"></span></button>
       </div>
-      <details>
+      <details id="help">
         <summary data-key="help"></summary>
         <p id="recovery" data-key="recovery"></p>
         <a data-key="home" href="https://www.passeport.ma/" target="_blank" rel="noopener noreferrer"></a>

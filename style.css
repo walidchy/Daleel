@@ -462,3 +462,17 @@ body:has(dialog[open]) { overflow: hidden }
 #contacts > div > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: 10px 0; border-bottom: 1px solid var(--line) }
 #contacts a { color: var(--blue); text-underline-offset: 4px }
 #contacts a:last-child { font-size: .875rem; color: var(--muted) }
+
+#writer { padding: 16px 18px; border-radius: 14px; background: var(--soft) }
+#writer summary { width: 100%; color: var(--blue); font-weight: 600 }
+#writer h2 { font-size: 1.0625rem }
+#draft-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 14px; margin: 20px 0 }
+#draft-form label { display: grid; grid-template-columns: minmax(0, 1fr); align-content: end; gap: 4px }
+#draft-form :is(select, input, textarea), #draft-output { width: 100%; min-width: 0; border: 1px solid var(--field); background: var(--paper); color: var(--ink); padding: 11px; font: inherit; font-size: 1rem; border-radius: 10px }
+#draft-form select { appearance: auto }
+#draft-form label:has(textarea) { grid-column: 1/-1 }
+#draft-form textarea { resize: vertical }
+#draft-output { margin-top: 12px; font-size: .9375rem; white-space: pre-wrap; overflow-wrap: anywhere }
+#writer .actions { margin-top: 12px }
+#writer #draft-copy { background: var(--blue); color: var(--on-blue); border-color: transparent }
+#draft-status:empty { display: none }

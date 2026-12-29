@@ -46,7 +46,7 @@ function enter(slug) {
   current = Object.hasOwn(guides, slug) ? slug : null;
   pendingOnly = false;
   state.checked = state.lists[listKey()] || [];
-  document.querySelector('.guide details').open = false;
+  byId('help').open = false;
   render();
   byId('lost').hidden = !slug || !!current || slug === 'main-content';
   if (!current && afterHome) {
@@ -343,6 +343,7 @@ function render() {
   byId('journeys').hidden = !!current;
   renderPin();
   renderRelated();
+  renderDraft();
   byId('doorway').hidden = !current;
   document.querySelector('.guide').hidden = !current;
   byId('other-title').hidden = !current;
@@ -371,7 +372,7 @@ function render() {
   document.querySelector('.primary').href = isPassport()
     ? 'https://www.passeport.ma/FormDemande/FormDemande' : guides[current].service || source.href;
   byId('options').hidden = !isPassport();
-  document.querySelector('.guide details a').hidden = !isPassport();
+  byId('help').querySelector('a').hidden = !isPassport();
   byId('recovery').hidden = isPassport();
   byId('caution').hidden = isPassport();
   for (const [id, options] of [['kind', kinds], ['guardian', people]]) {
@@ -610,10 +611,7 @@ function save(text, type, name) {
 }
 byId('download').onclick = () => save('\ufeff' + checklistText(), 'text/plain', `daleel-${state.lang}.txt`);
 
-byId('copy').onclick = async () => {
-  const text = checklistText();
-  const status = byId('copy').querySelector('span');
-  clearTimeout(copyTimer);
+async function copyText(text, trigger) {
   try {
     if (navigator.clipboard?.writeText) {
       await navigator.clipboard.writeText(text);
@@ -629,17 +627,24 @@ byId('copy').onclick = async () => {
         if (!document.execCommand('copy')) throw new Error('Copy failed');
       } finally {
         field.remove();
-        byId('copy').focus();
+        trigger.focus();
       }
     }
-    status.textContent = t('copied');
+    return true;
   } catch {
-    status.textContent = t('copyUnavailable');
+    return false;
   }
+}
+byId('copy').onclick = async () => {
+  const text = checklistText();
+  const status = byId('copy').querySelector('span');
+  clearTimeout(copyTimer);
+  status.textContent = t(await copyText(text, byId('copy')) ? 'copied' : 'copyUnavailable');
   copyTimer = window.setTimeout(() => {
     status.textContent = t('copyLabel');
   }, 1800);
 };
+initDraft();
 initPlanner();
 route();
 
