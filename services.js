@@ -315,6 +315,73 @@ const services = {
       ['pay','Contrôler le paiement','راجع الخلاص','Vérifiez le type de timbre, les coordonnées et le montant avant de payer. Conservez le justificatif, surtout si le code tarde à arriver.','تأكد من نوع التمبر ومعلومات التواصل والثمن قبل ما تخلص. خبي الوصل خصوصا إلا تأخر الكود.'],
       ['receipt','Reporter les 16 chiffres','نقل 16 رقم','Vérifiez que vous avez le code e-timbre et non la référence bancaire. Utilisez-le uniquement sur la demande officielle.','تأكد بلي عندك كود التمبر وماشي مرجع البنك. استعملو غير فالطلب الرسمي.']
     ]
+  },
+  mineur: {
+    theme: 'papers', title: ['Passeport d’un enfant', 'باسبور القاصر'], scope: ['Dépôt au Maroc', 'الطلب فالمغرب'],
+    subtitle: ['Préparer une première demande pour un mineur selon son âge.', 'وجد أول طلب ديال الباسبور لولدك ولا بنتك على حساب السن.'],
+    url: 'https://www.passeport.ma/Home/PiecesAuMaroc?typePasseport=bio', service: 'https://www.passeport.ma/FormDemande/FormDemande', tags: 'passeport baspor passport mineur enfant bebe bébé nourrisson 12 ans wldi bnti بنتي ولدي قاصر طفل رضيع دراري جواز السفر',
+    steps: [
+      ['form','Signer la demande','وقع الطلب','Un parent ou, à défaut, le représentant légal remplit, date et signe la demande avec un e-timbre à 16 chiffres.','الأب ولا الأم، وإلا الممثل القانوني، كيعمر الطلب وكيدير التاريخ وكيوقّع باستعمال تمبر إلكتروني ديال 16 رقم.'],
+      ['identity','Choisir les pièces selon l’âge','وجد الوثائق حسب السن','Dès 12 ans, copie de la CNIE valide du mineur. Avant 12 ans, extrait ou copie intégrale de naissance de moins de trois mois, ou copie du livret de famille avec présentation du livret.','من 12 عام، نسخة من البطاقة الوطنية الصالحة ديال القاصر. قبل 12 عام، عقد الازدياد ولا نسخة كاملة ما فاتوش 3 شهور، ولا نسخة من كناش الحالة المدنية مع إظهار الأصل.'],
+      ['place','Vérifier la résidence','راجع السكن','Avant 12 ans, si l’enfant ne vit pas avec ses parents ou son représentant légal, ajoutez une preuve de résidence de moins de trois mois.','إلا كان أقل من 12 عام وما ساكنش مع الوالدين ولا الممثل القانوني، زيد ما يثبت السكن ما فاتوش 3 شهور.'],
+      ['authority','Justifier la représentation','ثبت النيابة','Préparez une copie de la CNIE des parents marocains. Pour un parent étranger, copie de la carte d’immatriculation au Maroc ou du passeport valide. Un autre représentant justifie son identité et sa qualité.','وجد نسخة من البطاقة ديال الوالدين المغاربة. للأب ولا الأم الأجانب نسخة من بطاقة التسجيل فالمغرب ولا باسبور صالح. أي ممثل آخر يثبت الهوية والصفة ديالو.'],
+      ['photo','Joindre la photo','زيد التصويرة','Photo récente de face, 35 × 45 mm, traits visibles, fond bleu clair, blanc ou gris clair. Pour un renouvellement ou une perte, consultez les pièces supplémentaires sur le portail.','تصويرة جديدة من القدام، 35 × 45 ملم، الوجه باين والخلفية زرقا فاتحة ولا بيضا ولا رمادية فاتحة. للتجديد ولا الضياع راجع الوثائق الزايدة فالموقع.']
+    ]
+  },
+  cpge: {
+    theme: 'school', title: ['Classes préparatoires', 'الأقسام التحضيرية'], scope: ['Après le bac', 'من بعد الباك'],
+    subtitle: ['Candidater aux CPGE publiques avec un baccalauréat marocain.', 'دفع للأقسام التحضيرية العمومية بالباك المغربي.'],
+    url: 'https://www.cpge.ac.ma/cpgepages/cont/accescpgepublics.aspx', service: 'https://www.cpge.ac.ma/', tags: 'cpge prépa prepa classes préparatoires grandes écoles mpsi pcsi ect ta7diriya الأقسام التحضيرية تحضيرية بريبا',
+    steps: [
+      ['posting','Lire la circulaire de votre année','قرا المذكرة ديال عامك','Pour la voie du bac marocain, vérifiez l’année du diplôme, la limite d’âge, la série et les éventuelles conditions de mention.','إلا عندك باك مغربي شوف سنة الباك والسن المطلوب والشعبة واش خاص شي ميزة.'],
+      ['account','Activer son accès Massar','فعل مسار','Vérifiez votre connexion à Moutamadris avant l’ouverture des candidatures. Utilisez la rubrique CPGE indiquée dans le guide annuel.','جرب الدخول لمتمدرس قبل ما يتحل الترشيح. دخل لخانة الأقسام التحضيرية اللي فدليل هاد العام.'],
+      ['choices','Relire les choix','راجع الاختيارات','Vérifiez les filières accessibles avec votre série et les centres proposés. Relisez les choix avant validation et conservez la confirmation.','شوف الشعب اللي تقدر تدفع ليها حسب الباك والمراكز المقترحة. راجع الاختيارات قبل التأكيد وخبي الوصل.'],
+      ['date','Suivre les listes','تبع اللوائح','Notez la date des résultats et les délais d’inscription de votre liste. Consultez les instructions du centre en cas d’admission.','قيد تاريخ النتائج وآجال التسجيل ديال اللائحة ديالك. إلا تقبلتي شوف تعليمات المركز.']
+    ]
+  },
+  baclibre: {
+    theme: 'school', title: ['Bac libre', 'الباك الحر'], scope: ['Examens', 'الامتحانات'],
+    subtitle: ['Préparer une candidature individuelle au baccalauréat.', 'وجد الترشيح ديالك لاجتياز الباك كمترشح حر.'],
+    url: 'https://www.men.gov.ma/index.php/Annonces041026_01', service: 'https://candidaturesbac.men.gov.ma/', tags: 'bac libre candidat libre candidature baccalauréat bac 7or l7or bac hor الباك حر باك احرار الترشيح أحرار باكالوريا',
+    facts: [[['Calendrier', 'التواريخ'], ['Selon la session', 'حسب الدورة']]],
+    steps: [
+      ['entry','Vérifier la session','تأكد من الدورة','Consultez le communiqué du ministère pour la session visée. Vérifiez les conditions liées à votre scolarité, aux tentatives précédentes et à la filière.','قرا بلاغ الوزارة ديال الدورة اللي باغي. راجع شروط المستوى الدراسي والمحاولات السابقة والشعبة.'],
+      ['login','Préparer son accès','وجد الدخول','Suivez les instructions d’identification du portail des candidatures. Gardez votre CNIE et le téléphone utilisé pour l’identité numérique à portée de main.','تبع تعليمات الدخول لبوابة الترشيحات. وجد البطاقة الوطنية والتيليفون اللي فيه هويتي الرقمية.'],
+      ['apply','Valider le dossier','أكد الملف','Vérifiez l’académie et les options choisies. Joignez les documents demandés pour votre situation et assurez-vous que la candidature est validée.','راجع الأكاديمية والاختيارات. زيد الوثائق المطلوبة حسب حالتك وتأكد بلي الترشيح تأكد فالمنصة.'],
+      ['decision','Vérifier le statut','تبع النتيجة','Gardez votre référence et vérifiez les listes et le calendrier de réclamation publiés pour la session.','خبي المرجع ديالك وشوف اللوائح وفترة الشكايات المعلنة لهاد الدورة.']
+    ]
+  },
+  jawaz: {
+    theme: 'road', title: ['Recharger Jawaz', 'تعبئة جواز'], scope: ['Autoroutes', 'الطريق السيار'],
+    subtitle: ['Approvisionner le pass de télépéage avant de prendre la route.', 'عمر جواز ديال الپياج قبل ما تشد الطريق.'],
+    url: 'https://www.adm.co.ma/fr/faq/comment-recharger-mon-pass-jawaz', service: 'https://www.jawaz.ma/', tags: 'jawaz pass recharge télépéage adm autoroute péage jawaz jawaz.ma جواز لوطوروت تعبئة البياج',
+    steps: [
+      ['registration','Retrouver le numéro du pass','قلب على رقم جواز','Repérez le numéro du pass à recharger. Si vous avez plusieurs véhicules, comparez le numéro avant de continuer.','شوف النمرة ديال جواز اللي باغي تعمر. إلا عندك كثر من طوموبيل راجع النمرة قبل ما تكمل.'],
+      ['method','Choisir un point de recharge','اختار طريقة التعبئة','Utilisez Jawaz, une agence ADM ou un partenaire bancaire ou de paiement figurant dans la liste d’ADM.','عمر فموقع جواز ولا وكالة الطرق السيارة ولا من عند شريك بنكي ولا ديال الأداء فاللائحة الرسمية.'],
+      ['payment','Vérifier la recharge','تأكد من التعبئة','Vérifiez le numéro et le montant avant validation. Conservez la preuve et contrôlez le solde avant de relancer une opération.','راجع النمرة والمبلغ قبل التأكيد. خبي الوصل وتأكد من الرصيد قبل ما تعاود شي عملية.']
+    ]
+  },
+  cadastre: {
+    theme: 'rights', title: ['Plan cadastral', 'التصميم العقاري'], scope: ['Cadastre', 'المسح العقاري'],
+    subtitle: ['Commander le plan d’un titre foncier en ligne sur l’ANCFCC.', 'طلب التصميم ديال الرسم العقاري أونلاين.'],
+    url: 'https://www.ancfcc.gov.ma/Plancadastralpage', tags: 'ancfcc plan cadastral cadastre titre foncier terrain dessin parcelle بلان تصميم الرسم العقاري أرض المسح العقاري',
+    steps: [
+      ['format','Vérifier le format demandé','تأكد من الشكل المطلوب','Demandez au destinataire le format du plan et le nombre d’exemplaires nécessaires.','سول الجهة اللي طلبات التصميم على القياس والعدد ديال النسخ.'],
+      ['office','Identifier le titre','حدد الرسم العقاري','Sélectionnez le cadastre et le type de titre. Recopiez le numéro et l’indice, y compris l’indice spécial s’il figure sur votre titre.','اختار مصلحة المسح ونوع الرسم. نقل الرقم والرمز وحتى الرمز الخاص إلا كان فالرسم ديالك.'],
+      ['submit','Vérifier le récapitulatif','راجع الملخص','Ajoutez le titre à la commande. Relisez la liste des titres, le format, les quantités et vos coordonnées avant de poursuivre.','زيد الرسم للطلب. راجع لائحة الرسوم والقياس وعدد النسخ ومعلومات التواصل قبل ما تكمل.'],
+      ['track','Suivre la livraison','تبع الوثيقة','Gardez la référence et utilisez les fonctions de suivi et de vérification du plan cadastral depuis l’accueil de l’ANCFCC.','خبي المرجع واستعمل التتبع والتحقق ديال التصميم العقاري فالصفحة الرئيسية ديال الوكالة.']
+    ]
+  },
+  mohafadati: {
+    theme: 'rights', title: ['Alertes Mohafadati', 'تنبيهات محافظتي'], scope: ['Suivi foncier', 'تتبع العقار'],
+    subtitle: ['Être averti des inscriptions effectuées sur son titre foncier.', 'توصّل بتنبيه على التقييدات اللي كتدار فالرسم العقاري ديالك.'],
+    url: 'https://www.ancfcc.gov.ma/Conditions/conditions-generales-utilisation-Ar.html', service: 'https://www.ancfcc.gov.ma/', tags: 'ancfcc mohafadati mouhafadati notification alerte sms terrain foncier propriétaire محافظتي تنبيه عقار تقييد رسم عقاري',
+    facts: [[['Alertes', 'التنبيهات'], ['SMS au Maroc et e-mail', 'ميساج فالمغرب وإيميل']]],
+    steps: [
+      ['rights','Vérifier les conditions','شوف الشروط','Sur l’accueil de l’ANCFCC, ouvrez Mohafadati pour les propriétaires. Consultez les conditions et téléchargez le formulaire indiqué.','فموقع الوكالة اختار محافظتي الخاصة بالملاك. قرا الشروط ونزل الاستمارة المطلوبة.'],
+      ['register','Vérifier les coordonnées','راجع معلومات التواصل','Préparez les références de vos titres, un numéro mobile au Maroc et un e-mail que vous consultez. Suivez les consignes de validation.','وجد مراجع الرسوم ورقم تيليفون فالمغرب وإيميل كتستعملو. تبع تعليمات التأكيد.'],
+      ['update','Garder les alertes actives','خلي التنبيهات خدامة','Si votre numéro ou votre e-mail change, suivez la procédure de mise à jour. Contactez la conservation concernée pour toute inscription inconnue.','إلا بدلتي النمرة ولا الإيميل تبع طريقة التحيين. إلا جاك تنبيه بتقييد ما عرفتيهش تاصل بالمحافظة المعنية.']
+    ]
   }
 };
 for (const [id, guide] of Object.entries(services)) guides[id] = { review: decemberReview, ...guide };

@@ -100,6 +100,13 @@
   };
 
   const looks = {
+    mineur: { arch: 'round', color: 'mint', leaf: 'studs', frame: 'tiles', emblem: 'users-round' },
+    cpge: { arch: 'horseshoe', color: 'saffron', leaf: 'rosette', frame: 'band', emblem: 'school' },
+    baclibre: { arch: 'lobed', color: 'ocean', leaf: 'lattice', frame: 'tiles', emblem: 'file-pen-line' },
+    jawaz: { arch: 'keel', color: 'olive', leaf: 'panels', frame: 'band', emblem: 'car' },
+    cadastre: { arch: 'round', color: 'green', leaf: 'scales', frame: 'tiles', emblem: 'map-pinned' },
+    mohafadati: { arch: 'horseshoe', color: 'honey', leaf: 'planks', frame: 'band', emblem: 'bell-plus' },
+
     telecom: { arch: 'horseshoe', color: 'ocean', leaf: 'sun', frame: 'tiles', emblem: 'phone' },
     portabilite: { arch: 'lobed', color: 'honey', leaf: 'scales', frame: 'band', emblem: 'arrow-left-right' },
     eblagh: { arch: 'round', color: 'brick', leaf: 'lattice', frame: 'tiles', emblem: 'shield-alert' },
