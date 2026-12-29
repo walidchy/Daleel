@@ -476,3 +476,15 @@ body:has(dialog[open]) { overflow: hidden }
 #writer .actions { margin-top: 12px }
 #writer #draft-copy { background: var(--blue); color: var(--on-blue); border-color: transparent }
 #draft-status:empty { display: none }
+#second-day { min-height: 48px; padding: 0 14px; border: 1.5px solid var(--field); border-radius: 12px; background: var(--paper) }
+#forget-second { width: 48px; padding: 0 }
+.two-dates .when > label { position: static; clip-path: none; width: 108px; height: auto }
+.two-dates .when > input { width: 178px; max-width: 100% }
+#countdown { white-space: pre-line }
+#themes button { font-size: .9rem; padding-inline: 12px }
+@media screen and (max-width: 640px) {
+  .two-dates .when > label { width: 100% }
+  .two-dates .when > input { flex: 1 1 155px }
+}
+#planner #clear-device { padding-inline: 0; min-height: 36px; border: 0; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; font-size: .8125rem }
+#planner #clear-device:hover { color: var(--ink) }

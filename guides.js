@@ -35,8 +35,8 @@ const copy = {
   ready: ['La porte est ouverte. Vérifiez une dernière fois les exigences sur le portail officiel.', 'الباب محلول. شوف الشروط مرة أخيرة فالموقع الرسمي.'],
   lost: ['Ce guide n’existe pas. Choisissez une porte ci-dessous.', 'هاد الدليل ما كاينش. اختار شي باب من هاد الأبواب.'],
   night: ['Mode nuit', 'الوضع الليلي'],
-  dateTitle: ['Une date à ne pas oublier', 'تاريخ ما خاصكش تنساه'],
-  dateText: ['Rendez-vous, échéance ou expiration. Daleel la garde sur cet appareil et l’affiche à l’accueil.', 'موعد، آخر أجل ولا تاريخ السالية. دليل كيخبيه فهاد الجهاز وكيبينو ليك فالصفحة الأولى.'],
+  dateTitle: ['Dates à retenir', 'تواريخ ما خاصكش تنساها'],
+  dateText: ['Les dates sont conservées sur cet appareil et visibles à l’accueil. Exportez-les pour recevoir les rappels de votre calendrier.', 'التواريخ كيبقاو فهاد الجهاز وكيبانوا فالصفحة الأولى. زيدهم للكاليندري باش توصلك التذكيرات.'],
   dateLabel: ['Date', 'التاريخ'],
   dateSave: ['Ajouter au calendrier', 'زيدو للكاليندري'],
   dateClear: ['Effacer la date', 'مسح التاريخ'],
@@ -297,6 +297,8 @@ const general = {
 };
 
 Object.assign(general, {
+  clearDevice: ['Effacer mon dossier, mes dates et ma progression', 'مسح الملف والتواريخ والتقدم ديالي'],
+  clearConfirm: ['Effacer les guides enregistrés, les dates et toutes les cases cochées dans ce navigateur ? Cette action est définitive.', 'واش نمسحو الملف والتواريخ والعلامات ديال جميع الأدلة فهاد المتصفح؟ ما يمكنش ترجعهم.'],
   emergency: ['Urgences', 'الطوارئ'],
   folder: ['Mon dossier', 'الملف ديالي'],
   journeys: ['Parcours guidés', 'مسارات خطوة بخطوة'],

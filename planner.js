@@ -3,7 +3,7 @@ const journeys = [
   {
     id: 'studies', icon: 'school', title: ['Après le bac', 'من بعد الباك'],
     hint: ['Selon votre formation, préparez aussi la bourse, le logement et les repas.', 'على حساب التكوين ديالك، وجد حتى المنحة والسكن والمطعم.'],
-    guides: ['postbac', 'formation', 'bourse', 'cite', 'restaurant']
+    guides: ['postbac', 'cpge', 'formation', 'bourse', 'cite', 'restaurant']
   },
   {
     id: 'social', icon: 'users-round', title: ['Aide sociale', 'الدعم الاجتماعي'],
@@ -18,7 +18,7 @@ const journeys = [
   {
     id: 'travel', icon: 'plane', title: ['Voyage à l’étranger', 'السفر للخارج'],
     hint: ['Vérifiez vos papiers et votre départ. Le guide passeport concerne les adultes qui déposent au Maroc.', 'راجع الأوراق ووقت السفر. دليل الباسبور خاص بالكبار اللي غيدفعو الطلب فالمغرب.'],
-    guides: ['cnie', 'passport', 'vol', 'consulat']
+    guides: ['cnie', 'timbre', 'passport', 'mineur', 'vol', 'consulat']
   },
   {
     id: 'company', icon: 'building-2', title: ['Créer une société', 'تأسيس شركة'],
@@ -28,14 +28,28 @@ const journeys = [
   {
     id: 'home', icon: 'house', title: ['Achat immobilier', 'شرا دار'],
     hint: ['Consultez les critères de l’aide au logement et les démarches de la conservation foncière.', 'شوف شروط دعم السكن ومساطر المحافظة العقارية.'],
-    guides: ['logement', 'propriete']
+    guides: ['logement', 'propriete', 'cadastre', 'mohafadati']
+  },
+  {
+    id: 'lost', icon: 'wallet', title: ['Portefeuille perdu', 'ضاع ليا البزطام'],
+    hint: ['Commencez par bloquer la carte bancaire si elle a disparu. Sélectionnez uniquement ce que vous avez perdu.', 'إلا ضاعت البطاقة البنكية وقفها دابا. اختار غير الحوايج اللي ضاعو ليك.'],
+    guides: ['opposition', 'perte', 'permis', 'sim']
+  },
+  {
+    id: 'jobs', icon: 'file-check', title: ['Concours public', 'مباراة توظيف'],
+    hint: ['L’avis de concours fixe les pièces à fournir. Gardez les documents demandés et notez séparément le dépôt et l’épreuve.', 'الإعلان ديال المباراة كيحدد الوثائق. خلي غير المطلوب وقيد آخر أجل للدفع وتاريخ الامتحان كل واحد بوحدو.'],
+    guides: ['concours', 'cnie', 'casier', 'naissance']
   }
 ];
 const alsoUseful = {
+  passport: ['timbre', 'mineur'], mineur: ['naissance', 'timbre', 'passport'], cnie: ['perte', 'eid'],
+  opposition: ['mediation'], eid: ['cnie', 'perte'], baclibre: ['eid', 'massar'],
+  telecom: ['consommateur', 'portabilite'], portabilite: ['telecom'], sim: ['telecom', 'eblagh'],
+  eblagh: ['cndp', 'consommateur'], cndp: ['eblagh', 'telecom'], jawaz: ['autoroute'],
   concours: ['casier', 'cnie'], bourse: ['rnp', 'rsu'], massar: ['postbac', 'formation'],
   nationalite: ['naissance', 'apostille'], apostille: ['naissance', 'casier'],
   consommateur: ['entreprise', 'chikaya'], chikaya: ['consommateur'],
-  autoroute: ['permis', 'vignette'], permis: ['infractions', 'mutation'],
+  autoroute: ['jawaz', 'permis', 'vignette'], permis: ['eid', 'infractions', 'mutation'],
   infractions: ['permis'], autoentrepreneur: ['entreprise'], train: ['vol', 'autoroute']
 };
 const planOf = record => Array.isArray(record?.plan)
@@ -74,6 +88,7 @@ function renderPin() {
   byId('size').hidden = !state.plan.length;
   byId('folder').title = t('folder');
   byId('emergency').title = t('emergency');
+  byId('emergency').setAttribute('aria-label', t('emergency'));
 }
 function changePlan(add, remove) {
   refresh();
@@ -95,8 +110,10 @@ function showPlan(path = null) {
   byId('plan-summary').hidden = !!path || !state.plan.length;
   byId('add-plan').hidden = !path;
   byId('export-plan').hidden = !!path || !state.plan.length;
-  byId('export-dates').hidden = !!path || !state.plan.some(id => state.dates[id]);
+  byId('export-dates').hidden = !!path || !state.plan.some(id => datesFor(id).length);
   byId('browse').hidden = !!path;
+  byId('clear-device').hidden = !!path || (!state.plan.length && !Object.values(state.dates).some(Boolean)
+    && !Object.values(state.lists).some(list => list.length));
   const items = byId('plan-items');
   if (path) {
     items.replaceChildren(...path.guides.map(id => {
@@ -131,10 +148,10 @@ function showPlan(path = null) {
       link.firstChild.textContent = count + '/' + total;
       link.querySelector('strong').textContent = local(guides[id].title);
       link.querySelector('small').textContent = next ? t(next[0], id) : t('complete');
-      if (state.dates[id]) {
+      for (const reminder of datesFor(id)) {
         const date = document.createElement('time');
-        date.dateTime = state.dates[id];
-        date.textContent = local(longDate(date.dateTime)) + ' · ' + local(distance(daysUntil(date.dateTime)));
+        date.dateTime = reminder.date;
+        date.textContent = reminder.label + ' · ' + local(longDate(date.dateTime)) + ' · ' + local(distance(daysUntil(date.dateTime)));
         link.lastChild.append(date);
       }
       const remove = row.lastChild;
@@ -162,10 +179,17 @@ function selection() {
 function updateSelection() {
   const count = selection().length;
   byId('add-plan').disabled = !count && !state.plan.length;
-  byId('add-plan').textContent = count ? t('include') + ' (' + count + ')' : t('noNew');
+  byId('add-plan').textContent = count || !state.plan.length ? t('include') + ' (' + count + ')' : t('noNew');
 }
 function initPlanner() {
   const modal = byId('planner');
+  byId('clear-device').onclick = () => {
+    if (!confirm(t('clearConfirm'))) return;
+    Object.assign(state, { plan: [], checked: [], lists: {}, dates: {} });
+    store();
+    modal.close();
+    render();
+  };
   byId('close').onclick = () => modal.close();
   modal.onclose = () => {
     choosing = null;
@@ -182,8 +206,8 @@ function initPlanner() {
     save('\ufeff' + text, 'text/plain', `daleel-dossier-${state.lang}.txt`);
   };
   byId('export-dates').onclick = () => {
-    const dates = state.plan.filter(id => state.dates[id]).sort((a, b) => state.dates[a].localeCompare(state.dates[b]));
-    if (dates.length) save(calendarFile(dates.map(id => eventFor(id))), 'text/calendar', 'daleel-dossier.ics');
+    const dates = state.plan.flatMap(datesFor).sort((a, b) => a.date.localeCompare(b.date));
+    if (dates.length) save(calendarFile(dates.map(eventFor)), 'text/calendar', 'daleel-dossier.ics');
   };
   byId('expand').onclick = () => {
     const expanded = byId('expand').getAttribute('aria-expanded') !== 'true';

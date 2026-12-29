@@ -29,7 +29,7 @@ const services = {
   cite: {
     theme: 'school', title: ['Cité universitaire', 'الحي الجامعي'], scope: ['Vie étudiante', 'الحياة الجامعية'],
     subtitle: ['Préparer une demande de logement étudiant auprès de l’ONOUSC.', 'وجد طلب السكن فالحي الجامعي.'],
-    url: 'https://www.onousc.ma/etudiant-marocain', service: 'https://logement.onousc.ma/', tags: 'hay jami3i l7ay cité universitaire campus internat logement sakan onousc السكن الجامعي الحي الجامعي ليحي',
+    url: 'https://www.onousc.ma/etudiant-marocain', service: 'https://logement.onousc.ma/', tags: 'hay jami3i ljami3i l7ay cité universitaire campus internat logement sakan onousc السكن الجامعي الحي الجامعي ليحي',
     facts: [[['Public', 'الفئة'], ['Étudiants marocains', 'الطلبة المغاربة']], [['Sélection', 'الانتقاء'], ['Critères sociaux', 'حسب الوضعية الاجتماعية']]],
     steps: [
       ['eligible','Vérifier les conditions','راجع الشروط','Vérifiez que vous résidez hors de la ville d’études, sans emploi, et que votre établissement supérieur public n’a pas d’internat.','تأكد بلي ساكن خارج المدينة فين كتقرا وما خدامش، وأن المؤسسة العمومية ديال التعليم العالي ديالك ما فيهاش داخلية.'],
@@ -186,7 +186,7 @@ const services = {
   opposition: {
     theme: 'bank', title: ['Carte bancaire perdue', 'ضاعت ليا البطاقة البنكية'], scope: ['Opposition', 'توقيف البطاقة'],
     subtitle: ['Faire opposition sans attendre en cas de perte, de vol ou d’usage frauduleux.', 'إلا ضاعت الكارطة ولا تسرقات ولا شي حد استعملها بلا إذن، طلب توقفها دابا.'],
-    url: 'https://www.cmi.co.ma/fr/foire-aux-questions', tags: 'carte bancaire vol perdu bloquer opposition cb cmi banque portefeuille bztam da3t carte guichet ضاعت ليا لكارط سرقة بزطام البنكة كارت گيشي',
+    url: 'https://www.cmi.co.ma/fr/foire-aux-questions', tags: 'carte bancaire vol perdu bloquer opposition cb cmi banque portefeuille bztam lbztam da3t carte guichet ضاع ضاعت ليا لكارط سرقة البزطام البنكة كارت گيشي',
     steps: [
       ['rights','Faire opposition immédiatement','وقف البطاقة دابا','Appelez votre banque par son canal officiel. Le CMI peut aussi traiter l’opposition pour les banques de sa liste. Vérifiez la prise en charge sur sa page.','تاصل بالبنك ديالك من القناة الرسمية دابا. حتى مركز النقديات يقدر يوقف البطاقة إلا كان البنك فاللائحة ديالو. تأكد من الموقع.'],
       ['proof','Noter la confirmation','قيد التأكيد','Demandez la référence et l’heure de l’opposition. Ne communiquez aucun code secret ou code reçu par SMS.','طلب المرجع وقيد فوقاش توقفات البطاقة. ما تعطي لحد لا الكود السري لا كود الميساج.'],
@@ -197,7 +197,7 @@ const services = {
   perte: {
     theme: 'papers', title: ['CNIE perdue ou volée', 'ضياع البطاقة الوطنية'], scope: ['Identité', 'الهوية'],
     subtitle: ['Signaler la disparition de la carte et préparer son remplacement.', 'صرّح بضياع لاكارط ولا السرقة ووجد طلب التعويض.'],
-    url: 'https://www.identitenumerique.ma/faq.html', service: 'https://www.cnie.ma/', tags: 'perte vol portefeuille cin cnie duplicata da3t day3a tser9at bztam lacarte ضاعت ليا لاكارط البزطام تسرقات البطاقة الوطنية',
+    url: 'https://www.identitenumerique.ma/faq.html', service: 'https://www.cnie.ma/', tags: 'perte vol portefeuille cin cnie duplicata da3t day3a tser9at bztam lbztam lkart carte lacarte ضاعت ليا لاكارط البزطام تسرقات البطاقة الوطنية ضاع',
     steps: [
       ['case','Signaler immédiatement la perte ou le vol','صرح بالضياع ولا السرقة دابا','Adressez-vous au commissariat, surtout si vous craignez un usage frauduleux de la carte. À l’étranger, contactez aussi le consulat marocain.','توجه للكوميسارية خصوصا إلا خفتي شي حد يستعمل البطاقة ديالك. إلا كنت فالخارج تاصل حتى بالقنصلية المغربية.'],
       ['receipt','Conserver la trace du signalement','خبي ما يثبت التصريح','Notez la date et le lieu du signalement. Conservez le document remis et demandez quelles démarches complémentaires sont nécessaires.','قيد النهار وفين صرّحتي. خبي الورقة اللي عطاوك وسول شنو باقي خاصك تدير.'],
@@ -244,7 +244,7 @@ const services = {
   mawiidi: {
     theme: 'daily', title: ['Rendez-vous à l’hôpital', 'موعد فالسبيطار'], scope: ['Santé', 'الصحة'],
     subtitle: ['Réserver, consulter ou annuler un rendez-vous dans un hôpital public sur Mawiidi.', 'خود موعد فالسبيطار العمومي وشوفو ولا لغيه فموعدي.'],
-    url: 'https://www.mawiidi.ma/index.php?lang=fr&page=citoyen.Accueil', tags: 'hopital rdv consultation médecin mawiidi mawidi sbitar spitar si7a santé sante موعدي صحتي موعد سبيطار مستشفى طبيب الصحة',
+    url: 'https://www.mawiidi.ma/index.php?lang=fr&page=citoyen.Accueil', tags: 'hopital rdv consultation médecin mawiidi mawidi maw3id mo3id sbitar spitar si7a santé sante موعدي صحتي موعد سبيطار مستشفى طبيب الصحة',
     facts: [[['Gestion du rendez-vous', 'تدبير الموعد'], ['Code de réservation', 'كود الحجز']]],
     steps: [
       ['medical','Choisir la prestation','اختار الخدمة','Pour une consultation programmée, vérifiez l’hôpital et le service indiqués sur vos documents, puis cherchez la prestation proposée.','للموعد المبرمج شوف السبيطار والمصلحة اللي فالوراق ديالك وقلب على الخدمة المناسبة.'],
@@ -331,7 +331,7 @@ const services = {
   cpge: {
     theme: 'school', title: ['Classes préparatoires', 'الأقسام التحضيرية'], scope: ['Après le bac', 'من بعد الباك'],
     subtitle: ['Candidater aux CPGE publiques avec un baccalauréat marocain.', 'دفع للأقسام التحضيرية العمومية بالباك المغربي.'],
-    url: 'https://www.cpge.ac.ma/cpgepages/cont/accescpgepublics.aspx', service: 'https://www.cpge.ac.ma/', tags: 'cpge prépa prepa classes préparatoires grandes écoles mpsi pcsi ect ta7diriya الأقسام التحضيرية تحضيرية بريبا',
+    url: 'https://www.cpge.ac.ma/cpgepages/cont/accescpgepublics.aspx', service: 'https://www.cpge.ac.ma/', tags: 'cpge prépa classes préparatoires grandes écoles mpsi pcsi ect ta7diriya الأقسام التحضيرية تحضيرية بريبا',
     steps: [
       ['posting','Lire la circulaire de votre année','قرا المذكرة ديال عامك','Pour la voie du bac marocain, vérifiez l’année du diplôme, la limite d’âge, la série et les éventuelles conditions de mention.','إلا عندك باك مغربي شوف سنة الباك والسن المطلوب والشعبة واش خاص شي ميزة.'],
       ['account','Activer son accès Massar','فعل مسار','Vérifiez votre connexion à Moutamadris avant l’ouverture des candidatures. Utilisez la rubrique CPGE indiquée dans le guide annuel.','جرب الدخول لمتمدرس قبل ما يتحل الترشيح. دخل لخانة الأقسام التحضيرية اللي فدليل هاد العام.'],
@@ -342,7 +342,7 @@ const services = {
   baclibre: {
     theme: 'school', title: ['Bac libre', 'الباك الحر'], scope: ['Examens', 'الامتحانات'],
     subtitle: ['Préparer une candidature individuelle au baccalauréat.', 'وجد الترشيح ديالك لاجتياز الباك كمترشح حر.'],
-    url: 'https://www.men.gov.ma/index.php/Annonces041026_01', service: 'https://candidaturesbac.men.gov.ma/', tags: 'bac libre candidat libre candidature baccalauréat bac 7or l7or bac hor الباك حر باك احرار الترشيح أحرار باكالوريا',
+    url: 'https://www.men.gov.ma/index.php/Annonces041026_01', service: 'https://candidaturesbac.men.gov.ma/', tags: 'bac libre candidat libre candidature baccalauréat bac 7or l7or lbac bac hor الباك حر باك احرار الترشيح أحرار باكالوريا',
     facts: [[['Calendrier', 'التواريخ'], ['Selon la session', 'حسب الدورة']]],
     steps: [
       ['entry','Vérifier la session','تأكد من الدورة','Consultez le communiqué du ministère pour la session visée. Vérifiez les conditions liées à votre scolarité, aux tentatives précédentes et à la filière.','قرا بلاغ الوزارة ديال الدورة اللي باغي. راجع شروط المستوى الدراسي والمحاولات السابقة والشعبة.'],

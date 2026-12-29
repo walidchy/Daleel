@@ -246,6 +246,13 @@
           <input id="day" type="date" min="2020-01-01" max="2100-12-31">
           <button id="suggest" type="button" hidden></button>
           <button id="forget" type="button" hidden><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+        </div>
+        <div class="when" id="second-date" hidden>
+          <label for="second-day"></label>
+          <input id="second-day" type="date" min="2020-01-01" max="2100-12-31">
+          <button id="forget-second" type="button" hidden><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+        </div>
+        <div class="when">
           <button id="calendar" type="button"><svg aria-hidden="true"><use href="#i-bell-plus"/></svg><span data-key="dateSave"></span></button>
         </div>
         <p id="countdown" role="status"></p>
@@ -286,6 +293,7 @@
     <button id="browse" type="button" data-key="discover"></button>
   </div>
   <p id="plan-note" role="status"></p>
+  <button id="clear-device" type="button" data-key="clearDevice"></button>
 </dialog>
 </body>
 </html>

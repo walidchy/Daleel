@@ -11,7 +11,7 @@ let pendingOnly = false;
 let theme = 'every';
 let copyTimer;
 let persistent = true;
-// An erased date stays as an empty text, so that a second tab cannot bring it back.
+// Keep empty strings for cleared dates in older saved records.
 const datesOf = record => Object.fromEntries(Object.entries(record?.dates || {}).filter(([, date]) => date === '' || isDate(date)));
 function readRecord() {
   const value = localStorage.getItem(storageKey);
@@ -81,11 +81,22 @@ function normalize(value) {
 }
 
 // Keep the meaningful words in everyday French and Darija queries.
-const fillers = new Set('je veux mon ma mes le la les l des de du d un une pour comment faire obtenir بغيت نخرج ديال كيفاش ندير باش ديالي bghit brit dyal kifach kifax ndir nkhrej'.split(' '));
+const fillers = new Set('je veux mon ma mes le la les l des de du d un une pour comment faire obtenir بغيت نخرج ناخد ناخذ نطلب نحجز ديال كيفاش ندير باش ديالي bghit brit dyal kifach kifax ndir nkhrej nakhod nakhd nkhrj n5rej f lya liya'.split(' '));
 function searchTerms(query) {
-  const words = normalize(query).split(' ');
+  const words = normalize(query).replace(/^(j ai |je voudrais |بغيت نعرف |بغيت ندفع |bghit ndfe3 )/, '').split(' ');
   const specific = words.filter(word => !fillers.has(word));
   return specific.length ? specific : words;
+}
+
+// One omitted, extra, replaced or transposed letter.
+function nearWord(term, word) {
+  if (Math.abs(term.length - word.length) > 1) return false;
+  let i = 0;
+  while (i < term.length && term[i] === word[i]) i++;
+  if (term.length > word.length) return term.slice(i + 1) === word.slice(i);
+  if (word.length > term.length) return word.slice(i + 1) === term.slice(i);
+  return term.slice(i + 1) === word.slice(i + 1) ||
+    (term[i] === word[i + 1] && word[i] === term[i + 1] && term.slice(i + 2) === word.slice(i + 2));
 }
 
 // Words search every guide. Without any, the chosen theme decides.
@@ -94,9 +105,13 @@ function filterCards() {
   query.dir = query.value ? 'auto' : document.documentElement.dir;
   const terms = searchTerms(query.value);
   const chosen = query.value.trim() ? 'every' : theme;
-  for (const card of byId('cards').children) {
-    card.hidden = !(chosen === 'every' || chosen === card.dataset.theme) || !terms.every(term => card.dataset.search.includes(term));
-  }
+  // Prefer exact vocabulary. A nearby spelling is considered only when no guide matches.
+  const cards = [...byId('cards').children];
+  const broad = cards.filter(card => terms.every(term => card.dataset.search.includes(term)));
+  const matches = broad.length ? broad : cards.filter(card =>
+    terms.every(term => card.dataset.search.includes(term) ||
+      (term.length >= 5 && card.dataset.search.split(' ').some(word => nearWord(term, word)))));
+  for (const card of cards) card.hidden = !matches.includes(card) || !(chosen === 'every' || chosen === card.dataset.theme);
   for (const button of byId('themes').children) button.setAttribute('aria-pressed', String(button.value === chosen));
   const total = byId('cards').querySelectorAll('a:not([hidden])').length;
   byId('empty').hidden = !!total;
@@ -122,17 +137,16 @@ function renderThemes() {
 
 // The dates kept in the guides, nearest first. Those that have passed close the list.
 function renderDates() {
-  const dates = Object.entries(state.dates).filter(([id, date]) => date && Object.hasOwn(guides, id))
-    .map(([id, date]) => ({ id, date, days: daysUntil(date) }))
+  const dates = Object.keys(guides).flatMap(datesFor)
     .sort((a, b) => (a.days < 0) - (b.days < 0) || a.days - b.days);
   byId('dates').hidden = !dates.length;
-  byId('dates').querySelector('ul').replaceChildren(...dates.map(({ id, date, days }) => {
+  byId('dates').querySelector('ul').replaceChildren(...dates.map(({ id, date, days, label }) => {
     const item = document.createElement('li');
     item.innerHTML = '<a><strong></strong><span></span><b></b></a>';
     const link = item.firstChild;
     link.href = '#' + id;
     link.className = days < 0 ? 'past' : days < 8 ? 'soon' : '';
-    link.children[0].textContent = local(guides[id].title);
+    link.children[0].textContent = local(guides[id].title) + (milestones[id] ? ' · ' + label : '');
     link.children[1].textContent = local(longDate(date));
     link.children[2].textContent = local(distance(days));
     return item;
@@ -174,19 +188,28 @@ byId('restore').onclick = () => {
   byId('query').focus();
 };
 
+const directoryCards = new Map();
 function renderDirectory() {
   renderJourneys();
   renderLayout();
   byId('query').placeholder = t('search');
   byId('query').setAttribute('aria-label', t('search'));
-  byId('cards').replaceChildren(...Object.entries(guides).map(([id, guide]) => {
-    const card = document.createElement('a');
+  // The door artwork contains many SVG paths. Keep it across visits and update only progress and labels.
+  for (const [id, guide] of Object.entries(guides)) {
+    const card = directoryCards.get(id) || document.createElement('a');
     const { count, total } = progressOf(id);
-    card.className = 'tile';
-    card.href = '#' + id;
-    card.dataset.theme = guide.theme;
-    card.dataset.search = normalize([guide.tags, ...guide.title, ...guide.scope, ...guide.subtitle].join(' '));
-    card.innerHTML = Doors.door(id, count / total) + '<span class="caption"><strong></strong><span class="other"></span><span class="about"></span></span>';
+    if (!directoryCards.has(id)) {
+      card.className = 'tile';
+      card.href = '#' + id;
+      card.dataset.theme = guide.theme;
+      card.dataset.search = normalize([guide.tags, ...guide.title, ...guide.scope, ...guide.subtitle].join(' '));
+      card.innerHTML = Doors.door(id, count / total) + '<span class="caption"><strong></strong><span class="other"></span><span class="about"></span></span>';
+      directoryCards.set(id, card);
+      byId('cards').append(card);
+    } else {
+      card.firstElementChild.style.setProperty('--open', count / total);
+      card.querySelector('b')?.remove();
+    }
     card.querySelector('strong').textContent = local(guide.title);
     showOther(card.querySelector('.other'), guide.title);
     card.querySelector('.about').textContent = local(guide.subtitle);
@@ -195,8 +218,7 @@ function renderDirectory() {
       badge.textContent = count === total ? t('complete') : `${count} / ${total} · ${local(['Reprendre', 'كمل'])}`;
       card.querySelector('.caption').append(badge);
     }
-    return card;
-  }));
+  }
   renderThemes();
   renderDates();
   renderNumbers();
@@ -269,9 +291,10 @@ function refresh() {
   if (!persistent) return;
   try {
     const saved = readRecord();
-    state.lists = { ...state.lists, ...Object.fromEntries(Object.entries(saved?.lists || {}).filter(([, items]) => Array.isArray(items))) };
-    state.dates = { ...state.dates, ...datesOf(saved) };
-    if (saved) state.plan = planOf(saved);
+    if (!saved) return;
+    state.lists = Object.fromEntries(Object.entries(saved.lists || {}).filter(([, items]) => Array.isArray(items)));
+    state.dates = datesOf(saved);
+    state.plan = planOf(saved);
   } catch {
     persistent = false;
   }
@@ -351,9 +374,9 @@ function render() {
   refreshConnection();
   if (!current) {
     renderDirectory();
-    byId('storage').textContent = '';
     refresh();
     store();
+    byId('storage').textContent = persistent ? '' : t('temporary');
     return;
   }
   if (byId('doorway').firstElementChild?.dataset.door !== current) {
@@ -469,43 +492,69 @@ function renderTool() {
   show();
 }
 
+// Preserve the original date key. Only the second milestone needs a new storage slot.
+const applications = [['Dépôt', 'دفع الملف'], ['Résultats', 'النتائج']];
+const documentDates = [['Rendez-vous', 'الموعد'], ['Expiration', 'تاريخ السالية']];
+const milestones = {
+  passport: documentDates, cnie: documentDates, permis: documentDates, mineur: documentDates,
+  concours: [applications[0], ['Épreuve', 'الامتحان']],
+  postbac: applications, cpge: applications, cite: applications, bourse: applications, baclibre: applications
+};
+function datesFor(id) {
+  return (milestones[id] || [copy.dateLabel]).flatMap((pair, index) => {
+    const key = index ? id + '-next' : id;
+    const date = state.dates[key];
+    return date ? [{ id, key, date, label: local(pair), days: daysUntil(date) }] : [];
+  });
+}
 function renderReminder() {
   const { deadline } = guides[current];
-  const date = state.dates[current] || '';
-  byId('day').value = date;
-  byId('calendar').disabled = !date;
-  byId('forget').hidden = !date;
-  byId('forget').setAttribute('aria-label', t('dateClear'));
-  byId('forget').title = t('dateClear');
-  byId('countdown').textContent = date ? `${local(distance(daysUntil(date)))} · ${local(longDate(date))}` : '';
-  byId('suggest').hidden = !deadline || !!date;
+  const dates = datesFor(current);
+  const labels = milestones[current] || [copy.dateLabel];
+  byId('second-date').hidden = !milestones[current];
+  byId('reminder').classList.toggle('two-dates', !!milestones[current]);
+  for (const [index, pair] of labels.entries()) {
+    const field = byId(index ? 'second-day' : 'day');
+    const button = byId(index ? 'forget-second' : 'forget');
+    field.value = state.dates[index ? current + '-next' : current] || '';
+    field.labels[0].textContent = local(pair);
+    button.hidden = !field.value;
+    button.title = t('dateClear') + ' · ' + local(pair);
+    button.setAttribute('aria-label', button.title);
+  }
+  byId('calendar').disabled = !dates.length;
+  byId('countdown').textContent = dates.map(({ label, days, date }) =>
+    (milestones[current] ? label + ' · ' : '') + local(distance(days)) + ' · ' + local(longDate(date))).join('\n');
+  byId('suggest').hidden = !deadline || !!byId('day').value;
   if (deadline) byId('suggest').textContent = local(longDate(nextYearly(deadline)));
 }
 
-function keepDate(date) {
+function keepDate(date, suffix = '') {
   refresh();
-  state.dates[current] = isDate(date) ? date : '';
+  state.dates[current + suffix] = isDate(date) ? date : '';
   store();
   renderReminder();
   byId('storage').textContent = t(persistent ? 'saved' : 'temporary');
 }
-byId('day').onchange = event => keepDate(event.target.value);
+for (const [input, clear, suffix] of [['day', 'forget', ''], ['second-day', 'forget-second', '-next']]) {
+  byId(input).onchange = event => keepDate(event.target.value, suffix);
+  byId(clear).onclick = () => {
+    keepDate('', suffix);
+    byId(input).focus();
+  };
+}
 byId('suggest').onclick = () => {
   keepDate(nextYearly(guides[current].deadline));
   byId('calendar').focus();
 };
-byId('forget').onclick = () => {
-  keepDate('');
-  byId('day').focus();
-};
-function eventFor(id) {
+function eventFor({ id, key, date, label }) {
   const { title, deadline, url, service } = guides[id];
-  const date = state.dates[id];
   const yearly = !!deadline && date === nextYearly(deadline, date);
-  return { id, date, title: 'Daleel · ' + local(title), text: checklistText(id), url: service || url, yearly };
+  const summary = 'Daleel · ' + local(title) + (milestones[id] ? ' · ' + label : '');
+  return { id: key, date, title: summary, text: checklistText(id), url: service || url, yearly };
 }
 byId('calendar').onclick = () => {
-  save(calendarFile(eventFor(current)), 'text/calendar', `daleel-${current}.ics`);
+  save(calendarFile(datesFor(current).map(eventFor)), 'text/calendar', `daleel-${current}.ics`);
 };
 
 function syncProgress(event) {
@@ -592,7 +641,7 @@ function checklistText(id = current) {
     t('subtitle', id),
     profileText(id),
     ...(guide.facts || []).map(([name, value]) => local(name) + ' : ' + local(value)),
-    ...(state.dates[id] ? [t('dateLabel', id) + ' : ' + local(longDate(state.dates[id]))] : []),
+    ...datesFor(id).map(({ label, date }) => label + ' · ' + local(longDate(date))),
     progressOf(id).count + ' / ' + rows.length,
     '', ...rows, '',
     t('notice', id),
@@ -644,10 +693,6 @@ byId('copy').onclick = async () => {
     status.textContent = t('copyLabel');
   }, 1800);
 };
-initDraft();
-initPlanner();
-route();
-
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   navigator.serviceWorker.register('./sw.js').catch(() => {
     // Private browsing can disable the cache. The online guide remains usable.
@@ -667,3 +712,7 @@ function renderContacts() {
     return row;
   }));
 }
+
+initDraft();
+initPlanner();
+route();
