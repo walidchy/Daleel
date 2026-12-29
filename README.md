@@ -6,10 +6,18 @@
 
 [Open Daleel](https://walidchyboub.com/demos/daleel/) · [Case study](https://walidchyboub.com/projects/daleel/)
 
-![Daleel directory with search, eight journeys, seven themes and carved doors](docs/screenshots/directory.webp)
+![Daleel directory with a key below the search box, eight journeys, seven themes and carved doors](docs/screenshots/directory.webp)
 
 ## Start with a situation
 
+Don’t know what the service is called? Tap the gold key under the search bar. Pick one of ten situations, answer the follow-up questions and open the suggested guides in order. You can go back to change an answer, or save the result to **Mon dossier**. The questions work offline.
+
+| Find the right door | Ask at the counter |
+| --- | --- |
+| ![Two guides suggested for a missing bank card and national ID](docs/screenshots/key.webp) | ![A question about a passport application in Darija and French](docs/screenshots/counter.webp) |
+
+- **Helping someone on another phone?** In **Mon dossier**, choose *Partager les guides*, check which topics to include and show the QR code or copy the link. Try the [social aid selection](https://walidchyboub.com/demos/daleel/#liste1=QRN). The recipient reviews the guides before adding any of them.
+- **At the counter?** Tap *Au guichet* on any guide. Show a question in Darija and French, copy it or save a PNG. Six follow-ups cover missing papers, originals, fees, a receipt, a return visit and a written reply.
 - **Lost your wallet?** Open *Portefeuille perdu*, select what went missing, and see how to contact your bank, report a lost ID and replace your licence.
 - **Applying for a public job?** Open [Concours publics](https://walidchyboub.com/demos/daleel/#concours) and save the filing deadline and exam day separately. Export both to your calendar.
 - **Moving away to study?** Choose *Après le bac* and keep the scholarship, university residence and meal guides that apply to you.
@@ -34,7 +42,9 @@
 
 ## Privacy and offline use
 
-The guide works offline after a successful first load over HTTPS or localhost. Official websites require an internet connection. Daleel has no account or backend. Dates, selected guides and checkmarks stay in this browser and sync across its tabs. On a shared device, open **Mon dossier** to clear all three. Removing a single guide from the folder keeps its progress.
+The guide works offline after a successful first load over HTTPS or localhost. Official websites require an internet connection. Daleel has no account or backend. Your folder, dates and checkmarks are stored in this browser and sync across its tabs. On a shared device, open **Mon dossier** to clear all three. Removing a single guide from the folder keeps its progress.
+
+Sharing is optional. Anyone with the link or QR can read the selected guide topics. The link includes their ordered IDs in the URL fragment. It leaves out dates, answers, passport settings, checkmarks and drafts. The QR is drawn locally. A new device needs an internet connection for its first visit. If you open the app from a local file, links point to the public demo.
 
 Draft text is cleared when you leave a guide. It stays out of browser storage and checklist or calendar exports. Calculator inputs last only for the page session. Avoid entering identity numbers or bank details. A file you download or text you copy remains under your control.
 
@@ -60,12 +70,15 @@ To publish it, upload everything except `tests`, `docs` and `.github` to any sta
 | `tools.js` | Five calculators and calendar file generation |
 | `doors.js` | SVG shapes, carvings and emblems for the doors |
 | `planner.js` | Guided journeys, related guides and folder actions |
+| `key.js` | Situation choices, search suggestions and ordered recommendations |
+| `counter.js` | Bilingual questions, follow-ups and local PNG rendering |
+| `transfer.js`, `qrcode.js` | Stable link codes, selection preview and local QR generation |
 | `letters.js` | Bilingual templates and the local draft editor |
 | `app.js` | Navigation, directory, progress, date fields and exports |
 | `index.html`, `style.css` | Page structure, day and night colours, phone layout and printing |
 | `sw.js` | Offline assets and cache version |
 
-Keep guide and step IDs stable for bookmarks and saved lists. Each guide needs a theme, an official source, both languages, a door and an icon for every step. Use `service` when the action portal differs from the reference page. Update the portfolio copy with its own `tools/daleel.cjs` script after changing the app.
+Keep guide and step IDs stable for bookmarks and saved lists. Never reorder the transfer codebook. For new guides, append a code, add a route in the key and write a counter question in both languages. Each guide needs a theme, an official source, both languages, a door and an icon for every step. Use `service` when the action portal differs from the reference page. Update the portfolio copy with its own `tools/daleel.cjs` script after changing the app.
 
 ## Sources
 
@@ -85,8 +98,8 @@ npx playwright-core install chromium
 node --test tests/daleel.test.cjs
 ```
 
-The browser suite checks all 50 guides, the eight adult passport situations, compact layouts down to 320 px, offline access, cross-tab changes, calculators, draft privacy, folder exports, print and calendar events. Tests run locally without submitting anything to official portals. `CHROMIUM_PATH` can name an installed Chromium.
+The browser suite checks all 50 guides, the eight adult passport situations, compact layouts down to 320 px, offline access, cross-tab changes, calculators, draft privacy, folder exports, print and calendar events. It also checks that the key reaches every guide, the transfer format rejects invalid codes, and the bilingual question cards export offline. Tests run locally without submitting anything to official portals. `CHROMIUM_PATH` can name an installed Chromium.
 
 ## Credits
 
-The doors are drawn in code for this project. [Alexandria](https://github.com/Gue3bara/Alexandria) and [Readex Pro](https://github.com/ThomasJockin/readexpro) are used under the SIL Open Font License, and icons come from [Lucide](https://lucide.dev/license) under the ISC license.
+The QR encoder is [qrcode-generator 2.0.4](https://github.com/kazuhikoarase/qrcode-generator) by Kazuhiko Arase, bundled with its MIT license. The doors are drawn in code for this project. [Alexandria](https://github.com/Gue3bara/Alexandria) and [Readex Pro](https://github.com/ThomasJockin/readexpro) are used under the SIL Open Font License, and icons come from [Lucide](https://lucide.dev/license) under the ISC license.
