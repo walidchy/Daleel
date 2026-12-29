@@ -68,3 +68,100 @@ Object.assign(general, {
   counterDone: ['Question copiée', 'تنسخ السؤال'],
   counterError: ['Copiez le texte directement ou faites une capture d’écran.', 'نسخ النص مباشرة ولا خذ لقطة للشاشة.']
 });
+
+// Draw only the public guide title and selected question. Size to real glyph
+// measurements to preserve Arabic joining and allow for fallback fonts.
+async function exportCounter(slug, pair) {
+  await document.fonts.ready;
+  const card = document.createElement('canvas');
+  card.width = 1080;
+  const ctx = card.getContext('2d');
+  const headings = guides[slug].title;
+  const parts = [];
+  let y = 72;
+  function lines(text, rtl, size, weight, color) {
+    const font = weight + ' ' + size + 'px Readex, sans-serif';
+    ctx.font = font;
+    ctx.direction = rtl ? 'rtl' : 'ltr';
+    let line = '';
+    for (const word of text.split(' ')) {
+      const extension = line ? line + ' ' + word : word;
+      if (ctx.measureText(extension).width > 920 && line) {
+        parts.push({ text:line, y, font, rtl, color });
+        line = word;
+        y += size * 1.55;
+      } else line = extension;
+    }
+    parts.push({ text:line, y, font, rtl, color });
+    y += size * 1.55;
+  }
+  lines('Daleel  ·  دليل', false, 40, 650, '#2157bc');
+  y += 68;
+  lines(headings[1], true, 36, 550, '#2157bc');
+  y += 20;
+  lines(pair[1], true, 62, 550, '#102347');
+  y += 45;
+  const rule = y;
+  y += 65;
+  lines(headings[0], false, 36, 550, '#2157bc');
+  y += 20;
+  lines(pair[0], false, 55, 550, '#102347');
+  card.height = Math.ceil(y + 70);
+  ctx.fillStyle = '#f4f7ff';
+  ctx.fillRect(0, 0, card.width, card.height);
+  ctx.fillStyle = '#1b4fae';
+  ctx.fillRect(0, 0, card.width, 20);
+  ctx.fillStyle = '#ffb52e';
+  ctx.fillRect(80, rule, 920, 5);
+  ctx.textBaseline = 'top';
+  for (const { text, y, font, rtl, color } of parts) {
+    ctx.fillStyle = color;
+    ctx.font = font;
+    ctx.direction = rtl ? 'rtl' : 'ltr';
+    ctx.textAlign = 'start';
+    ctx.fillText(text, rtl ? 1000 : 80, y, 920);
+  }
+  const link = document.createElement('a');
+  link.download = 'daleel-' + slug + '-guichet.png';
+  link.href = card.toDataURL();
+  link.click();
+}
+
+function initCounter() {
+  const modal = byId('counter');
+  const choices = byId('phrases');
+  const status = byId('counter-status');
+  let selected;
+  function select(pair, button) {
+    selected = pair;
+    for (const item of choices.children) item.setAttribute('aria-pressed', String(button === item));
+    byId('phrase-fr').textContent = pair[0];
+    byId('phrase-ary').textContent = pair[1];
+    status.textContent = '';
+    modal.scrollTop = 0;
+  }
+  byId('show-counter').onclick = () => {
+    byId('counter-close').setAttribute('aria-label', t('close'));
+    byId('counter-title').textContent = local(guides[current].title);
+    const options = [[general.counterAsk, requests[current]], ...followUps];
+    choices.replaceChildren(...options.map(([caption, pair]) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = local(caption);
+      button.onclick = () => select(pair, button);
+      return button;
+    }));
+    select(options[0][1], choices.firstChild);
+    modal.showModal();
+    byId('counter-title').focus({ preventScroll: true });
+  };
+  byId('counter-close').onclick = () => modal.close();
+  byId('counter-copy').onclick = async event => {
+    const phrase = selected;
+    const ok = await copyText(phrase.join('\n\n'), event.currentTarget);
+    if (phrase === selected) status.textContent = t(ok ? 'counterDone' : 'counterError');
+  };
+  byId('counter-image').onclick = () => exportCounter(current, selected).catch(() => {
+    status.textContent = t('counterError');
+  });
+}

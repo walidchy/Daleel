@@ -40,6 +40,7 @@
   <script defer src="key.js"></script>
   <script defer src="qrcode.js"></script>
   <script defer src="transfer.js"></script>
+  <script defer src="counter.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -146,6 +147,7 @@
     <p id="lost" role="status" data-key="lost" hidden></p>
     <div class="guide-nav" hidden>
       <a id="back" href="#"><svg aria-hidden="true"><use href="#i-arrow-left"/></svg><span data-key="back"></span></a>
+      <button type="button" id="show-counter" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-messages-square"/></svg><span data-key="counterLabel"></span></button>
       <button type="button" id="pin"><svg aria-hidden="true"><use href="#i-bookmark"/></svg><span></span></button>
     </div>
     <div class="intro">
@@ -341,6 +343,22 @@
     </div>
   </div>
   <p id="transfer-status" role="status"></p>
+</dialog>
+<dialog class="sheet" id="counter" aria-labelledby="counter-title">
+  <div class="plan-head">
+    <h2 id="counter-title" tabindex="-1"></h2>
+    <button type="button" id="counter-close" class="dismiss"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+  <div id="phrase" aria-live="polite" aria-atomic="true">
+    <p dir="rtl" lang="ary" id="phrase-ary"></p>
+    <p dir="ltr" lang="fr" id="phrase-fr"></p>
+  </div>
+  <div id="phrases" role="group" aria-labelledby="counter-title"></div>
+  <div class="plan-actions">
+    <button id="counter-image" type="button"><svg aria-hidden="true"><use href="#i-download"/></svg><span data-key="counterImage"></span></button>
+    <button id="counter-copy" type="button" data-key="counterCopy"></button>
+  </div>
+  <p id="counter-status" role="status"></p>
 </dialog>
 </body>
 </html>

@@ -670,3 +670,36 @@ test('share codes stay stable for all guides and reject unknown, repeated and ov
     assert.deepEqual(await p.evaluate(() => state.plan),[]);
   }
 });
+
+test('every counter question has two scripts, stays usable offline and exports the selected phrase as PNG', async t => {
+  const p = await open(t);
+  const [expected,translated] = await p.evaluate(() => [
+    Object.keys(guides).sort(),
+    Object.keys(requests).filter(key => /[a-z]/i.test(requests[key][0]) && /[\u0600-\u06ff]/.test(requests[key][1])).sort()
+  ]);
+  assert.deepEqual(expected, translated);
+  await p.waitForFunction(() => navigator.serviceWorker.controller);
+  await p.context().setOffline(true);
+  await p.reload();
+  await p.setViewportSize({width:320,height:600});
+  await p.click('#language');
+  await p.click('#show-counter');
+  assert.match(await p.innerText('#phrase-fr'),/passeport/);
+  assert.equal(await p.locator('#phrases button').count(),7);
+  assert.ok(await p.locator('#counter').evaluate(el => el.scrollWidth <= el.clientWidth));
+  await p.locator('#phrases button').last().click();
+  assert.match(await p.innerText('#phrase-ary'),/الكتابة/);
+  assert.match(await p.innerText('#phrase-fr'),/écrit/);
+  const [file] = await Promise.all([p.waitForEvent('download'),p.click('#counter-image')]);
+  assert.equal(file.suggestedFilename(),'daleel-passport-guichet.png');
+  const data = fs.readFileSync(await file.path());
+  assert.equal(data.toString('hex',0,8),'89504e470d0a1a0a');
+  assert.equal(data.readUInt32BE(16),1080);
+  await p.click('#counter-close');
+  await home(p);
+  await p.click('.tile[href="#train"]');
+  await p.click('#show-counter');
+  assert.match(await p.innerText('#phrase-fr'),/quai/);
+  await p.keyboard.press('Escape');
+  assert.ok(await p.isVisible('#show-counter:focus'));
+});

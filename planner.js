@@ -83,6 +83,7 @@ function renderPin() {
   const pinned = state.plan.includes(current);
   byId('pin').setAttribute('aria-pressed', String(pinned));
   byId('pin').title = t(pinned ? 'remove' : 'pin');
+  byId('pin').setAttribute('aria-label', byId('pin').title);
   byId('pin').querySelector('span').textContent = t(pinned ? 'pinned' : 'pin');
   byId('size').textContent = state.plan.length;
   byId('size').hidden = !state.plan.length;

@@ -726,4 +726,5 @@ initDraft();
 initPlanner();
 initKey();
 initTransfer();
+initCounter();
 route();

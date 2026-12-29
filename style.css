@@ -349,13 +349,13 @@ body[data-guide=""] .intro { display: grid; grid-template-columns: minmax(0, 1fr
 .journey-head h2 { font-size: 1.125rem; color: var(--ink) }
 .journey-head > svg { height: 23px; width: 23px }
 #paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 15px }
-#paths button, #layout, #pin, #restore, #related a, #planner button, #expand { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 42px; padding: 0 13px; border: 1px solid var(--line); border-radius: 11px; background: var(--paper); font-size: .9375rem; font-weight: 500; line-height: 1.35 }
+#paths button, #layout, #pin, #show-counter, #restore, #related a, #planner button, #expand { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 42px; padding: 0 13px; border: 1px solid var(--line); border-radius: 11px; background: var(--paper); font-size: .9375rem; font-weight: 500; line-height: 1.35 }
 #paths button { padding-block: 7px; text-align: start; justify-content: start }
-#paths button svg, #layout svg, #pin svg, #planner button svg, #expand svg { width: 18px; height: 18px; flex-shrink: 0 }
+#paths button svg, #layout svg, #pin svg, #show-counter svg, #planner button svg, #expand svg { width: 18px; height: 18px; flex-shrink: 0 }
 #paths svg { color: var(--blue) }
 #paths svg:last-child { margin-inline-start: auto; width: 15px; color: var(--muted) }
 [dir=rtl] #paths svg:last-child { transform: scaleX(-1) }
-#paths button:hover, #layout:hover, #pin:hover, #related a:hover, #planner button:hover { border-color: var(--blue); color: var(--blue) }
+#paths button:hover, #layout:hover, #pin:hover, #show-counter:hover, #related a:hover, #planner button:hover { border-color: var(--blue); color: var(--blue) }
 #expand { display: none }
 .toolbar { justify-content: space-between; flex-wrap: wrap }
 #themes { margin-top: 0 }
@@ -369,7 +369,7 @@ body[data-guide=""] .intro { display: grid; grid-template-columns: minmax(0, 1fr
 .compact .tile .door { margin: 0 }
 .compact .caption { padding: 0 }
 .compact .caption .about { display: block }
-.guide-nav { justify-content: space-between; flex-wrap: wrap; margin-bottom: 16px; gap: 4px }
+.guide-nav { container-type: inline-size; justify-content: space-between; flex-wrap: wrap; margin-bottom: 16px; gap: 4px }
 #pin, #related a { color: var(--blue); text-decoration: none }
 #pin[aria-pressed=true] { background: var(--soft); border-color: var(--blue) }
 #pin[aria-pressed=true] svg { fill: currentColor }
@@ -540,3 +540,30 @@ dialog::backdrop { background: #07163396 }
 #transfer-link { display: block; margin-top: 12px; padding: 10px; width: 100%; font-size: 1rem; border: 1px solid var(--line); background: var(--soft); border-radius: 10px }
 #transfer-copy { background: var(--blue); color: var(--on-blue) }
 #transfer-status:not(:empty) { margin-top: 10px; color: var(--blue) }
+
+/* Bilingual counter card */
+#show-counter { color: var(--blue); margin-inline-start: auto; margin-inline-end: 4px; background: var(--soft) }
+#phrase { background: var(--soft); border-radius: 16px; padding: 22px; margin-block: 18px }
+#phrase p { color: var(--ink); font-weight: 500; font-size: clamp(1.14rem, .82rem + 2vw, 1.44rem); text-wrap: pretty; line-height: 1.5; text-align: start }
+#phrase #phrase-ary { font-size: clamp(1.35rem, .95rem + 2vw, 1.7rem); line-height: 1.66 }
+#phrase-fr::before { display: block; content: ''; width: 36px; height: 3px; background: var(--sun); margin: 15px auto }
+#phrases { display: flex; flex-wrap: wrap; gap: 7px }
+#phrases button { min-height: 42px; padding: 6px 12px; font-size: .9rem; border-radius: 22px }
+#phrases button[aria-pressed=true] { color: var(--blue); border-color: var(--blue); background: var(--soft) }
+#counter .plan-actions { margin-top: 10px }
+#counter-image { color: var(--on-blue); background: var(--blue) }
+#counter-status:not(:empty) { color: var(--blue); text-align: center; margin-top: 10px }
+@container (max-width: 492px) {
+  #pin { padding: 0; width: 42px }
+  #pin span { display: none }
+  #show-counter { font-size: .875rem; padding-inline: 10px; gap: 6px }
+}
+@container (max-width: 339px) {
+  #back span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  #back { min-width: 40px }
+}
+@media (max-width: 440px) {
+  #phrase { margin-block: 12px; padding: 14px }
+  #counter .plan-actions { margin-top: 16px }
+  #counter .plan-actions button { margin-top: 0 }
+}
