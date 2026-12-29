@@ -263,7 +263,8 @@ const icons = {
 
 const themes = {
   papers: ['Papiers', 'الأوراق'], road: ['Route et voyages', 'الطريق والسفر'],
-  school: ['Études', 'القراية'], work: ['Emploi et entreprise', 'الخدمة والمقاولة'], rights: ['Aides et droits', 'الدعم والحقوق']
+  school: ['Études', 'القراية'], work: ['Emploi et entreprise', 'الخدمة والمقاولة'], rights: ['Aides et droits', 'الدعم والحقوق'],
+  daily: ['Vie pratique', 'الحياة اليومية'], bank: ['Banque et assurance', 'البنك والتأمين']
 };
 
 // Emergency numbers, as the French embassy in Morocco publishes them.
@@ -317,3 +318,4 @@ Object.assign(general, {
   gallery: ['Portes', 'أبواب'],
   clearFilters: ['Voir tous les guides', 'شوف الأدلة كاملة'],
 });
+general.operators = ['Appeler depuis un autre téléphone', 'عيط من تيليفون آخر'];

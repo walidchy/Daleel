@@ -182,6 +182,76 @@ const services = {
       ['pay','Déposer sur DirectEntreprise','دفع فالمنصة','Vérifiez la graphie du nom et l’activité, puis suivez les instructions de dépôt et de paiement de la plateforme.','راجع الكتابة ديال الاسم والنشاط وتبع مراحل الدفع والخلاص فالمنصة.'],
       ['date','Surveiller la date de fin','رد البال لتاريخ السالية','À réception, relevez la date d’expiration sur le certificat pour poursuivre l’immatriculation. Réserver le nom ne termine pas la création.','ملي توصلك الشهادة قيد تاريخ السالية باش تكمل التسجيل فالسجل التجاري. حجز الاسم غير مرحلة من التأسيس.']
     ]
+  },
+  opposition: {
+    theme: 'bank', title: ['Carte bancaire perdue', 'ضاعت ليا البطاقة البنكية'], scope: ['Opposition', 'توقيف البطاقة'],
+    subtitle: ['Faire opposition sans attendre en cas de perte, de vol ou d’usage frauduleux.', 'إلا ضاعت الكارطة ولا تسرقات ولا شي حد استعملها بلا إذن، طلب توقفها دابا.'],
+    url: 'https://www.cmi.co.ma/fr/foire-aux-questions', tags: 'carte bancaire vol perdu bloquer opposition cb cmi banque portefeuille bztam da3t carte guichet ضاعت ليا لكارط سرقة بزطام البنكة كارت گيشي',
+    steps: [
+      ['rights','Faire opposition immédiatement','وقف البطاقة دابا','Appelez votre banque par son canal officiel. Le CMI peut aussi traiter l’opposition pour les banques de sa liste. Vérifiez la prise en charge sur sa page.','تاصل بالبنك ديالك من القناة الرسمية دابا. حتى مركز النقديات يقدر يوقف البطاقة إلا كان البنك فاللائحة ديالو. تأكد من الموقع.'],
+      ['proof','Noter la confirmation','قيد التأكيد','Demandez la référence et l’heure de l’opposition. Ne communiquez aucun code secret ou code reçu par SMS.','طلب المرجع وقيد فوقاش توقفات البطاقة. ما تعطي لحد لا الكود السري لا كود الميساج.'],
+      ['deposit','Confirmer la perte ou le vol','أكد الضياع ولا السرقة','Après une opposition téléphonique au CMI pour perte ou vol, confirmez par écrit à votre agence avec la déclaration de police. Vérifiez les consignes de votre banque.','إلا وقفتي البطاقة بالتيليفون مع مركز النقديات بسبب الضياع ولا السرقة، أكد كتابيا فالوكالة ومعاك تصريح الشرطة. راجع التعليمات ديال البنك.'],
+      ['posting','Contrôler les débits','راجع العمليات','Comparez les dernières opérations avec vos achats. Signalez sans délai tout débit inconnu à votre banque.','قارن العمليات الأخيرة مع داكشي اللي شريتي. إلا بان شي اقتطاع ما عرفتيهش بلغ البنك دغيا.']
+    ]
+  },
+  perte: {
+    theme: 'papers', title: ['CNIE perdue ou volée', 'ضياع البطاقة الوطنية'], scope: ['Identité', 'الهوية'],
+    subtitle: ['Signaler la disparition de la carte et préparer son remplacement.', 'صرّح بضياع لاكارط ولا السرقة ووجد طلب التعويض.'],
+    url: 'https://www.identitenumerique.ma/faq.html', service: 'https://www.cnie.ma/', tags: 'perte vol portefeuille cin cnie duplicata da3t day3a tser9at bztam lacarte ضاعت ليا لاكارط البزطام تسرقات البطاقة الوطنية',
+    steps: [
+      ['case','Signaler immédiatement la perte ou le vol','صرح بالضياع ولا السرقة دابا','Adressez-vous au commissariat, surtout si vous craignez un usage frauduleux de la carte. À l’étranger, contactez aussi le consulat marocain.','توجه للكوميسارية خصوصا إلا خفتي شي حد يستعمل البطاقة ديالك. إلا كنت فالخارج تاصل حتى بالقنصلية المغربية.'],
+      ['receipt','Conserver la trace du signalement','خبي ما يثبت التصريح','Notez la date et le lieu du signalement. Conservez le document remis et demandez quelles démarches complémentaires sont nécessaires.','قيد النهار وفين صرّحتي. خبي الورقة اللي عطاوك وسول شنو باقي خاصك تدير.'],
+      ['request','Demander le remplacement','طلب التعويض','Ouvrez les procédures sur cnie.ma, choisissez le cas de perte ou de vol et vérifiez les pièces avant votre déplacement.','دخل للمساطر فموقع البطاقة الوطنية واختار الضياع ولا السرقة وراجع شنو خاصك قبل ما تمشي.']
+    ]
+  },
+  sim: {
+    theme: 'daily', title: ['Téléphone perdu ou volé', 'ضياع التيليفون'], scope: ['Ligne mobile', 'الخط الهاتفي'],
+    subtitle: ['Suspendre la ligne puis demander une nouvelle SIM avec le même numéro.', 'وقف الخط وطلب بوس جديدة بنفس النمرة.'],
+    url: 'https://www.orange.ma/Assistance/Mobile-vole2', tags: 'vol perte suspendre recuperer bloquer ligne carte sim inwi orange iam maroc telecom jawal telephone portable da3 telephone puce portabl ضاع ليا تسرق الهاتف تيليفون بورتابل بوس شريحة انوي اتصالات المغرب اورنج',
+    contacts: [
+      ['Orange', '0663121121', 'https://www.orange.ma/Assistance/Mobile-vole2'],
+      ['inwi', '0529000220', 'https://inwi.ma/fr/nous-contacter'],
+      ['Maroc Telecom · Jawal', '0801000888', 'https://selfcare.iam.ma/Pages/FAQ.aspx'],
+      ['Maroc Telecom · Forfait', '0801000777', 'https://selfcare.iam.ma/Pages/FAQ.aspx']
+    ],
+    steps: [
+      ['method','Demander la suspension de la ligne','طلب توقيف الخط','Depuis un autre téléphone, contactez immédiatement votre opérateur. Précisez le numéro perdu et demandez une confirmation de suspension.','عيط دابا للشركة ديالك من تيليفون آخر. قول ليهم النمرة اللي ضاعت وطلب تأكيد توقيف الخط.'],
+      ['rights','Vérifier les accès liés au téléphone','راجع الحسابات المرتبطة بالتيليفون','Si une application bancaire était accessible, prévenez la banque via son service officiel. La suspension de la SIM ne verrouille pas le téléphone.','إلا كان ممكن الدخول لتطبيق البنك، خبر البنك من القناة الرسمية. توقيف البوس ما كيسدش التيليفون.'],
+      ['pickup','Récupérer le numéro','رجع النمرة','Demandez à votre opérateur les justificatifs et le tarif du remplacement. Avant de quitter l’agence, vérifiez que la nouvelle SIM fonctionne.','سول الشركة على الوثائق والثمن باش تبدل البوس. جرب الجديدة قبل ما تخرج من الوكالة.']
+    ]
+  },
+  mediation: {
+    theme: 'bank', title: ['Litige bancaire', 'مشكل مع البنك'], scope: ['Médiation', 'الوساطة'],
+    subtitle: ['Préparer une réclamation bancaire et, si besoin, une demande de médiation.', 'وجد شكاية للبنك وإلا بقى المشكل شوف كيفاش تطلب الوساطة.'],
+    url: 'https://cmmb.ma/wp-content/uploads/2025/01/3-RELATIONS-BANQUES-CLIENT-TRAITEMENT-DES-RECLAMATIONS.pdf', service: 'https://cmmb.ma/site-form/demandes_mediation_v2.php', tags: 'banque cmmb frais prélèvement débit crédit virement compte litige reclamation مع البنك اقتطاع تحويل فلوس حساب شكاية',
+    steps: [
+      ['facts','Isoler le problème','حدد المشكل','Relevez les dates, le montant et la référence de chaque opération concernée. Précisez ce que vous souhaitez obtenir.','قيد التاريخ والمبلغ والمرجع ديال كل عملية عندها علاقة بالمشكل وحدد شنو باغي.'],
+      ['send','Saisir d’abord la banque','بدا بالبنك ديالك','Déposez une réclamation auprès de l’établissement concerné. Gardez l’accusé de réception, les justificatifs et la réponse.','دفع الشكاية للمؤسسة المعنية. خبي وصل الاستلام والوثائق والجواب.'],
+      ['case','Vérifier les conditions de médiation','شوف شروط الوساطة','Si le problème persiste, vérifiez les délais et les conditions du Centre marocain de médiation bancaire dans le guide officiel.','إلا بقى المشكل شوف الآجال والشروط ديال المركز المغربي للوساطة البنكية فالدليل الرسمي.'],
+      ['submit','Présenter la demande au CMMB','دفع طلب الوساطة','Identifiez l’établissement, décrivez le litige, chiffrez votre demande et joignez les échanges utiles sur le formulaire du Centre.','حدد المؤسسة وشرح الخلاف والمبلغ اللي كتطلب وزيد المراسلات المهمة فالاستمارة ديال المركز.']
+    ]
+  },
+  assurance: {
+    theme: 'bank', title: ['Réclamation assurance', 'شكاية التأمين'], scope: ['Assurances', 'التأمينات'],
+    subtitle: ['Suivre un litige avec son assureur et saisir l’ACAPS si nécessaire.', 'تبع المشكل مع شركة التأمين وإلا احتاجيتي دفع الشكاية للهيئة.'],
+    url: 'https://www.acaps.ma/fr/actualites/lacaps-met-en-service-sa-nouvelle-plateforme-numerique-de-traitement-des-reclamations', service: 'https://reclamation-assurance.acaps.ma/', tags: 'acaps litige assurance sinistre indemnisation assureur accident تأمين تعويض حادثة لاسورانس شكاية',
+    steps: [
+      ['papers','Réunir les références','جمع المراجع','Préparez la police d’assurance, le numéro de sinistre s’il existe et la chronologie des échanges.','وجد عقد التأمين ورقم الملف إلا كان ورتب المراسلات بالتاريخ.'],
+      ['send','Réclamer auprès de l’assureur','تاصل بشركة التأمين','Exposez le désaccord à votre assureur. Conservez sa réponse et examinez le recours au Médiateur de l’Assurance si votre situation le permet.','شرح المشكل للشركة وخبي الجواب ديالها. شوف واش تقدر تلجأ لوسيط التأمين حسب الحالة ديالك.'],
+      ['follow','Déposer ou suivre auprès de l’ACAPS','دفع ولا تبع فالهيئة','Si le différend persiste, utilisez la plateforme des réclamations assurance. Suivez un dossier existant sans le redéposer.','إلا بقى الخلاف دخل لمنصة الشكايات ديال التأمين. إلا سبق دفعتي الطلب تبعو بلا ما تعاود تدفع.']
+    ]
+  },
+  mawiidi: {
+    theme: 'daily', title: ['Rendez-vous à l’hôpital', 'موعد فالسبيطار'], scope: ['Santé', 'الصحة'],
+    subtitle: ['Réserver, consulter ou annuler un rendez-vous dans un hôpital public sur Mawiidi.', 'خود موعد فالسبيطار العمومي وشوفو ولا لغيه فموعدي.'],
+    url: 'https://www.mawiidi.ma/index.php?lang=fr&page=citoyen.Accueil', tags: 'hopital rdv consultation médecin mawiidi mawidi sbitar spitar si7a santé sante موعدي صحتي موعد سبيطار مستشفى طبيب الصحة',
+    facts: [[['Gestion du rendez-vous', 'تدبير الموعد'], ['Code de réservation', 'كود الحجز']]],
+    steps: [
+      ['medical','Choisir la prestation','اختار الخدمة','Pour une consultation programmée, vérifiez l’hôpital et le service indiqués sur vos documents, puis cherchez la prestation proposée.','للموعد المبرمج شوف السبيطار والمصلحة اللي فالوراق ديالك وقلب على الخدمة المناسبة.'],
+      ['time','Choisir le créneau','اختار الوقت','Consultez les disponibilités. Vérifiez le jour, l’heure et le lieu avant de vous identifier.','شوف المواعيد المتوفرة وتأكد من النهار والساعة والمكان قبل ما تعمر معلوماتك.'],
+      ['submit','Confirmer la réservation','أكد الحجز','Remplissez le formulaire sur Mawiidi et confirmez. Conservez le code et l’heure exacte avec votre confirmation, hors de Daleel.','عمر الاستمارة فموعدي وأكد الحجز. خبي الكود والساعة بالضبط مع التأكيد عندك برا دليل.'],
+      ['date','Gérer le rendez-vous','تبع الموعد','Gardez le jour ci-dessous. Pour consulter ou annuler le créneau, utilisez le code dans « Gérer mes rendez-vous » sur Mawiidi.','قيد النهار لتحت. باش تشوف الموعد ولا تلغيه دخل الكود فالخانة ديال تدبير المواعيد فموعدي.']
+    ]
   }
 };
 for (const [id, guide] of Object.entries(services)) guides[id] = { review: decemberReview, ...guide };

@@ -202,7 +202,7 @@ test('directory search in both languages and independent progress across all gui
   await p.setViewportSize({width:320,height:780});
   await home(p);
   const links = await p.locator('.tile').evaluateAll(nodes => nodes.map(n => n.hash));
-  assert.equal(links.length,32);
+  assert.equal(links.length,38);
   for (const term of ['قطار','train']) {
     await p.fill('#query',term);
     assert.equal(await p.locator('.tile:visible').getAttribute('href'),'#train');
@@ -254,7 +254,7 @@ test('every step has a picture, both titles and a way back from a wrong address'
   await p.goto(app+'#unknown');
   await p.waitForFunction(() => !document.body.dataset.guide);
   assert.match(await p.textContent('#lost'),/n’existe pas/);
-  assert.equal(await p.locator('.tile:visible').count(),32);
+  assert.equal(await p.locator('.tile:visible').count(),38);
   await p.fill('#query','boraq');
   await p.press('#query','Enter');
   await p.waitForFunction(() => document.body.dataset.guide === 'train');
@@ -271,7 +271,7 @@ test('a theme narrows the street and a search ignores it', async t => {
   assert.equal(await p.locator('.tile:visible').getAttribute('href'), '#passport');
   assert.equal(await p.getAttribute('#themes [aria-pressed=true]', 'value'), 'every');
   await p.fill('#query', '');
-  assert.equal(await p.locator('.tile:visible').count(), 32);
+  assert.equal(await p.locator('.tile:visible').count(), 38);
 });
 
 test('a calculator answers and keeps its values across languages', async t => {

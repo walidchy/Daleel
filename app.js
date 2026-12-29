@@ -362,6 +362,7 @@ function render() {
   }
   showOther(byId('other-title'), guides[current].title);
   renderFacts();
+  renderContacts();
   renderTool();
   renderReminder();
   const source = document.querySelector('.source a');
@@ -646,4 +647,18 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   navigator.serviceWorker.register('./sw.js').catch(() => {
     // Private browsing can disable the cache. The online guide remains usable.
   });
+}
+
+function renderContacts() {
+  const contacts = guides[current].contacts || [];
+  byId('contacts').hidden = !contacts.length;
+  byId('contacts').querySelector('div').replaceChildren(...contacts.map(([label, number, source]) => {
+    const row = document.createElement('div');
+    row.innerHTML = '<a dir="ltr"></a><a target="_blank" rel="noopener noreferrer"></a>';
+    row.firstChild.href = 'tel:' + number;
+    row.firstChild.textContent = label + ' · ' + number.replace(/(..)(?=.)/g, '$1 ');
+    row.lastChild.href = source;
+    row.lastChild.textContent = t('source');
+    return row;
+  }));
 }

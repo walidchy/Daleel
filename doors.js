@@ -100,6 +100,13 @@
   };
 
   const looks = {
+    opposition: { arch: 'keel', color: 'red', leaf: 'scales', frame: 'tiles', emblem: 'credit-card' },
+    perte: { arch: 'round', color: 'coral', leaf: 'rosette', frame: 'band', emblem: 'id-card' },
+    sim: { arch: 'lobed', color: 'indigo', leaf: 'sun', frame: 'band', emblem: 'phone' },
+    mediation: { arch: 'horseshoe', color: 'sky', leaf: 'lattice', frame: 'tiles', emblem: 'landmark' },
+    assurance: { arch: 'round', color: 'violet', leaf: 'planks', frame: 'tiles', emblem: 'shield-check' },
+    mawiidi: { arch: 'keel', color: 'teal', leaf: 'panels', frame: 'band', emblem: 'stethoscope' },
+
     rnp: { arch: 'keel', color: 'ocean', leaf: 'studs', frame: 'tiles', emblem: 'fingerprint' },
     rsu: { arch: 'round', color: 'rose', leaf: 'lattice', frame: 'band', emblem: 'users-round' },
     cite: { arch: 'horseshoe', color: 'teal', leaf: 'sun', frame: 'tiles', emblem: 'building-2' },
