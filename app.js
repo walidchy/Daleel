@@ -41,7 +41,7 @@ let current;
 const isPassport = () => current === 'passport';
 
 function enter(slug) {
-  if (byId('planner').open) byId('planner').close();
+  for (const dialog of document.querySelectorAll('dialog[open]')) dialog.close();
   refresh();
   current = Object.hasOwn(guides, slug) ? slug : null;
   pendingOnly = false;
@@ -103,6 +103,7 @@ function nearWord(term, word) {
 function filterCards() {
   const query = byId('query');
   query.dir = query.value ? 'auto' : document.documentElement.dir;
+  suggestKey(query.value);
   const terms = searchTerms(query.value);
   const chosen = query.value.trim() ? 'every' : theme;
   // Prefer exact vocabulary. A nearby spelling is considered only when no guide matches.
@@ -363,7 +364,7 @@ function render() {
   byId('directory').hidden = !!current;
   document.querySelector('.guide-nav').hidden = !current;
   document.querySelector('.search').hidden = !!current;
-  byId('journeys').hidden = !!current;
+  byId('journeys').hidden = byId('unlock').hidden = !!current;
   renderPin();
   renderRelated();
   renderDraft();
@@ -715,4 +716,5 @@ function renderContacts() {
 
 initDraft();
 initPlanner();
+initKey();
 route();

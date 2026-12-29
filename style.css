@@ -381,8 +381,8 @@ body[data-guide=""] .intro { display: grid; grid-template-columns: minmax(0, 1fr
 
 /* Personal folder and journey picker */
 body:has(dialog[open]) { overflow: hidden }
-#planner { width: min(560px, 100% - 24px); max-width: none; max-height: 88dvh; padding: 24px; border: 0; border-radius: 22px; color: var(--ink); background: var(--paper); overscroll-behavior: contain; box-shadow: 0 22px 80px #0003 }
-#planner::backdrop { background: #07163396 }
+dialog { width: min(560px, 100% - 24px); max-width: none; max-height: 88dvh; padding: 24px; border: 0; border-radius: 22px; color: var(--ink); background: var(--paper); overscroll-behavior: contain; box-shadow: 0 22px 80px #0003 }
+dialog::backdrop { background: #07163396 }
 .plan-head > svg { width: 28px; height: 28px; color: var(--blue) }
 #plan-title { font-size: 1.42rem; outline: none }
 #planner #close, #plan-items button { width: 42px; flex: none; padding: 0; margin-inline-start: auto; background: var(--soft); border-color: transparent }
@@ -438,7 +438,7 @@ body:has(dialog[open]) { overflow: hidden }
   .view { justify-content: space-between; margin-top: 8px }
   #layout { min-height: 36px; font-size: .875rem }
   #cards { margin-top: 13px }
-  #planner { padding: 16px }
+  dialog { padding: 16px }
   #plan-items > *, #plan-items a { gap: 9px }
   #plan-items > * { padding: 9px }
   #paths { grid-template-columns: 1fr }
@@ -456,7 +456,7 @@ body:has(dialog[open]) { overflow: hidden }
   #language { padding-inline: 6px }
 }
 @media print {
-  .guide-nav, #related, #planner, #journeys, .toolbar, .search { display: none !important }
+  .guide-nav, #related, dialog, #unlock, #journeys, .toolbar, .search { display: none !important }
 }
 #contacts { margin-top: 22px }
 #contacts > div > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: 10px 0; border-bottom: 1px solid var(--line) }
@@ -488,3 +488,40 @@ body:has(dialog[open]) { overflow: hidden }
 }
 #planner #clear-device { padding-inline: 0; min-height: 36px; border: 0; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; font-size: .8125rem }
 #planner #clear-device:hover { color: var(--ink) }
+
+/* The key offers another way in when the name of the service is unfamiliar. */
+#unlock { display: flex; align-items: center; gap: 9px; margin-top: 9px; padding: 0 4px; border: 0; background: transparent; color: var(--blue); font-weight: 500; text-align: start; font-size: .96rem; min-height: 44px }
+#unlock svg:first-child, .sheet .plan-head > svg { width: 28px; height: 28px; color: #79500e }
+#unlock svg:last-child, .sheet button svg, #key-list a > svg { width: 18px; height: 18px }
+#unlock:hover span { text-decoration: underline; text-underline-offset: 4px }
+[dir=rtl] :is(#unlock, #key-list button, #key-list a) > svg:last-child { transform: scaleX(-1) }
+.sheet h2 { margin: 17px 0 8px; font: 600 1.5rem/1.35 Alexandria, sans-serif; letter-spacing: -.02em; text-wrap: balance }
+.sheet h2:focus { outline: none }
+.sheet .plan-head { color: var(--blue); line-height: 1.4 }
+.sheet p, #key-list small { color: var(--muted); font-size: .9375rem }
+.sheet button, #key-list label, #key-list a { display: flex; gap: 10px; align-items: center; background: var(--paper); border: 1px solid var(--line); border-radius: 13px; color: var(--ink); font-weight: 500; line-height: 1.45; min-height: 48px; text-align: start; padding: 11px 14px; cursor: pointer; text-decoration: none }
+.sheet button:not(:disabled):hover, #key-list label:hover, #key-list a:hover, #key-list label:has(:checked) { border-color: var(--blue); background: var(--soft); color: var(--blue) }
+.sheet .dismiss { width: 42px; min-height: 42px; flex: none; margin-inline-start: auto; padding: 0; justify-content: center; background: var(--soft); border-color: transparent }
+.sheet .solid { background: var(--blue); color: var(--on-blue); justify-content: center; width: 100%; margin-top: 16px }
+.sheet button:disabled { opacity: .48; cursor: default }
+.sheet .plan-actions button { margin-top: 12px; justify-content: center; font-size: .9rem }
+#key-list { display: grid; gap: 8px; margin-top: 18px }
+#key-list.key-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+#key-list .door { width: 47px; flex-shrink: 0 }
+#key-list small { display: block; margin-top: 4px; font-weight: 400 }
+#key-list input { margin: 0; flex: none; width: 20px; height: 20px; accent-color: var(--blue) }
+#key-list button > svg:first-child { color: var(--blue); width: 22px; height: 22px }
+#key-list :is(button, a) > svg:last-child { margin-inline-start: auto; color: var(--blue) }
+#key-list.key-grid button { font-size: .94rem; padding: 12px; min-height: 69px }
+@media (max-width: 550px) {
+  #key-list.key-grid { grid-template-columns: 1fr }
+  #key-list.key-grid button { min-height: 50px }
+  #unlock { margin-top: 4px; font-size: .9rem }
+  .sheet h2 { font-size: 1.25rem }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #unlock svg:first-child { transition: transform .3s }
+  #unlock:hover svg:first-child { transform: rotate(25deg) }
+  #key-list > * { animation: key-in .22s ease-out }
+  @keyframes key-in { from { opacity: 0; transform: translateY(5px) } }
+}

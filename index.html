@@ -37,11 +37,16 @@
   <script defer src="tools.js"></script>
   <script defer src="letters.js"></script>
   <script defer src="planner.js"></script>
+  <script defer src="key.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
 <!-- Icons: Lucide, ISC license -->
 <svg width="0" height="0" class="symbols" aria-hidden="true">
+  <symbol id="i-key" viewBox="0 0 32 32">
+    <path d="M20 2h4l2 3 4 1v5l-2 2v4l-5 1-2 2-5-2L6 28H2v-5l4-4 3 1-1-3 5-5-1-4 4-3Z" fill="#ffcf65" stroke-width="1.6"/>
+    <circle cx="21" cy="10" r="3.3" stroke-width="1.6" fill="#fff"/>
+  </symbol>
   <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M5 5q0-2 2-2h10q2 0 2 2v16l-7-4-7 4Z"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
   <symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></symbol>
@@ -147,6 +152,9 @@
         <p id="other-title"></p>
         <p id="subtitle" data-key="subtitle"></p>
         <div class="search"><svg aria-hidden="true"><use href="#i-search"/></svg><input id="query" type="search" autocomplete="off" dir="auto"></div>
+        <button id="unlock" type="button" aria-haspopup="dialog" hidden>
+          <svg aria-hidden="true"><use href="#i-key"/></svg><span></span><svg aria-hidden="true"><use href="#i-arrow"/></svg>
+        </button>
       </div>
       <aside id="journeys" aria-labelledby="journeys-title">
         <div class="journey-head">
@@ -274,6 +282,20 @@
     <footer><span data-key="notice"></span> <span id="storage"></span></footer>
   </div>
 </main>
+<dialog id="key" class="sheet" aria-labelledby="key-title">
+  <div class="plan-head">
+    <svg aria-hidden="true"><use href="#i-key"/></svg><strong id="key-caption"></strong>
+    <button class="dismiss" type="button" id="key-close"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+  <h2 id="key-title" tabindex="-1"></h2>
+  <p id="key-hint"></p>
+  <div id="key-list"></div>
+  <button type="button" class="solid" id="key-next"></button>
+  <div class="plan-actions">
+    <button type="button" id="key-back" data-key="keyBack"></button>
+    <button type="button" id="key-retry" data-key="keyRetry"></button>
+  </div>
+</dialog>
 <dialog id="planner" aria-labelledby="plan-title" aria-describedby="plan-hint">
   <div class="plan-head">
     <svg aria-hidden="true"><use href="#i-folder-open"/></svg>

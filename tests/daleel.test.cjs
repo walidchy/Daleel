@@ -557,3 +557,57 @@ test('bad local data cannot break the folder or insert an invalid date', async t
   assert.equal(await p.locator('#dates li').count(),1);
   assert.equal(await p.getAttribute('#dates a','href'),'#cnie');
 });
+
+test('the key reaches every guide, preserves the choice on back and clears it on close', async t => {
+  const p = await open(t);
+  await home(p);
+  const coverage = await p.evaluate(() => {
+    const seen = new Set();
+    function visit(id, trail = []) {
+      if (trail.includes(id)) throw Error('cycle: ' + id);
+      for (const [fr, ary, target] of questions[id].choices) {
+        if (!fr || !ary) throw Error('missing translation ' + id);
+        if (Array.isArray(target)) target.forEach(key => seen.add(key));
+        else visit(target, [...trail, id]);
+      }
+    }
+    situations.forEach(([id]) => visit(id));
+    return [[...seen].sort(), Object.keys(guides).sort()];
+  });
+  assert.deepEqual(coverage[0], coverage[1]);
+  await p.fill('#query', 'da3 liya bztam');
+  await p.click('#unlock');
+  assert.ok(await p.isDisabled('#key-next'));
+  await p.check('#key-list [value=perte]');
+  await p.check('#key-list [value=opposition]');
+  await p.click('#key-next');
+  assert.deepEqual(await p.locator('#key-list a').evaluateAll(nodes => nodes.map(a => a.hash)), ['#opposition','#perte']);
+  await p.click('#key-back');
+  assert.equal(await p.locator('#key-list :checked').count(), 2);
+  await p.keyboard.press('Escape');
+  await p.click('#unlock');
+  assert.equal(await p.locator('#key-list :checked').count(), 0);
+  assert.deepEqual(await p.evaluate(() => state.plan), []);
+});
+
+test('offline Darija answers skip completed registrations and the chosen guide opens on a narrow screen', async t => {
+  const p = await open(t);
+  await p.waitForFunction(() => navigator.serviceWorker.controller);
+  await p.context().setOffline(true);
+  await p.reload();
+  await home(p);
+  await p.setViewportSize({width:320,height:640});
+  await p.click('#language');
+  await p.click('#unlock');
+  for (const name of ['family','aid','household','aides']) {
+    assert.ok(await p.locator('#key').evaluate(d => d.scrollWidth <= d.clientWidth));
+    await p.click('#key-list [value="'+name+'"]');
+  }
+  assert.equal(await p.locator('#key-list a').count(),1);
+  assert.equal(await p.getAttribute('#key-list a','href'),'#aides');
+  await p.click('#key-next');
+  assert.deepEqual(await p.evaluate(() => state.plan), ['aides']);
+  await p.click('#plan-items a');
+  await p.waitForSelector('body[data-guide=aides]');
+  assert.equal(await p.locator('dialog[open]').count(),0);
+});
